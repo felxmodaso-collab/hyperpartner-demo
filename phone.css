@@ -1,0 +1,121 @@
+/* HyperPartner demo module v14 — the phone and the tablet (up to 1099 px). Loaded after module.css and lead.css. */
+/* ---------- phone and tablet (up to 1099 px): one stage on one screen. The document lives in a window of a fixed height (it follows
+   the scanner line, then comes to the finding); the robot's card is a sheet that slides up from the bottom of the window and grows.
+   A tablet gets the same window and not the two desktop columns: in a column of 768–1099 px the 640 px sheet would be scaled
+   to 0,6–0,83, its body type to 8–11,6 px (measured 13.11.2026), the window keeps it at 15 px.
+   The scene must never catch the finger: the window of the document is not a scroll area (the script moves it itself; overflow
+   hidden lets it), so a vertical swipe over the scene scrolls the page; the robot's card scrolls inside only when it does not fit,
+   and without overscroll containment — at its end the gesture goes on to the page ---------- */
+.e-peek{display:none}
+@media (max-width:1099px){
+  /* the strip of tabs is wider than the screen: its right edge fades, so it reads as one that scrolls on; the last tab can be
+     scrolled clear of the fade (an empty end of the strip) */
+  .seg{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,.08));mask-image:linear-gradient(90deg,#000 calc(100% - 40px),rgba(0,0,0,.08))}
+  .seg::after{content:"";flex:none;width:32px}
+  /* the window of the stage */
+  .stage{position:relative;display:block;height:460px;height:min(640px,max(460px,calc(100dvh - 250px)));border-radius:16px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-sheet)}
+  .col-doc{display:block;height:100%;overflow:hidden;padding-bottom:70%}
+  /* «Весь документ»: the card is lowered and the document is read by hand; at its end the gesture goes on to the page */
+  .scene.peek .col-doc{overflow-y:auto;scrollbar-width:none}
+  .scene.peek .col-doc::-webkit-scrollbar{display:none}
+  .sheet{border-radius:0;box-shadow:none}
+  .stage>.hud{top:40%;max-width:calc(100% - 20px)}
+  .cur,.sel{display:none}
+  /* the robot's card: a sheet over the document. Over its title bar the document stays seen — the line of the finding and
+     the line over it (120 px of the window) */
+  .engine{--ep:20px;position:absolute;left:0;right:0;bottom:0;--g:14px;max-height:calc(100% - 120px);overflow-y:auto;scrollbar-width:none;padding:0 var(--ep) 18px;border-radius:18px 18px 0 0;box-shadow:0 -20px 44px -20px rgba(8,30,20,.6);transform:translateY(103%)}
+  .engine::-webkit-scrollbar{display:none}
+  .engine::before{display:none}
+  .scene[data-lay="duo"] .engine{transform:none;transition:transform .7s var(--ease)}
+  .scene.peek[data-lay="duo"] .engine{transform:translateY(calc(100% - 52px))}
+  /* the handle of the card: the step on the left, a button on the right — «Весь документ» lowers the card (an arrow down),
+     «К проверке» raises it (an arrow up). The whole bar is the zone of the tap, 52 px high */
+  .e-peek{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% + 2 * var(--ep));min-height:52px;margin:0 calc(-1 * var(--ep)) -4px;padding:8px calc(var(--ep) - 4px) 6px var(--ep);background:linear-gradient(180deg,#1B3A33 75%,rgba(27,58,51,0));color:var(--cream);text-align:left}
+  .e-peek b{min-width:0;overflow:hidden;font-size:16px;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+  .e-peek span{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:3px 12px 3px 14px;border:1px solid rgba(255,255,255,.42);border-radius:var(--r-pill);background:rgba(255,255,255,.12);font-size:14px;line-height:1.2;font-weight:600;color:var(--cream);transition:background-color .25s var(--ease)}
+  .e-peek:hover span{background:rgba(255,255,255,.2)}
+  .e-peek span::after{content:"";flex:none;width:12px;height:12px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .e-peek .b::after{transform:rotate(180deg)}
+  .e-peek .b,.scene.peek .e-peek .a{display:none}
+  .scene.peek .e-peek .b{display:inline-flex}
+  /* the place of the comparison: a value takes the rest of its row and goes over to the next line by words; when less than
+     nine letters are left beside its name it goes under it whole (360 and 320 px) */
+  .r-cmp div{flex-direction:row;flex-wrap:wrap;column-gap:12px}
+  .r-cmp div+div{margin-top:2px}
+  .r-cmp dt{flex:none}
+  .r-cmp dd{flex:1 1 9em;min-width:0;text-align:right;white-space:normal}
+  /* a number of a 1С document is never broken at its hyphen (the script wraps it in .nw) */
+  .r-src .nw{white-space:nowrap}
+}
+/* a tablet: the two lane blocks stand side by side over the window, the card has more room around its parts */
+@media (min-width:700px) and (max-width:1099px){
+  .race{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .engine{--ep:24px;--g:16px}
+}
+/* ---------- a phone proper (up to 699 px): the two lane blocks stand side by side; the robot's checks are chips. Type here is
+   14–16 px: two blocks in a row leave no room for 18 ---------- */
+@media (max-width:699px){
+  .hero{padding:14px 0 2px}
+  .eyb{display:none}
+  .hero h1{margin-top:0;font-size:24px;line-height:1.14}
+  .hero .sub{display:none}
+  .seg-wrap{padding:8px var(--gut) 10px}
+  .seg{padding:4px;border-radius:14px}
+  .seg .pill{top:4px;bottom:4px;border-radius:10px}
+  .tab{display:flex;align-items:baseline;gap:7px;padding:9px 13px 10px;border-radius:10px}
+  /* a tab is 39 px high to the eye; its zone of the tap takes the padding of the strip over and under it (47 px) */
+  .tab::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+  .tab small{font-size:10.5px;letter-spacing:.1em}
+  .tab span{font-size:16px}
+  .scene{padding:10px;border-radius:20px}
+  .flow{display:none}
+  .race{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+  .lane{grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:1px;align-content:start;min-height:0;padding:10px 12px 13px;border-radius:14px}
+  .lane.bot{grid-template-columns:minmax(0,1fr) auto}
+  .lane .av{display:none}
+  .lane .who b{grid-area:1/1;min-height:2.5em;font-size:15px;line-height:1.25}
+  .lane .tm{grid-area:2/1/3/3;min-height:1.25em;font-size:20px;text-align:left}
+  .lane .tm small{font-size:14px}
+  .lane.bot .tm{min-width:0}
+  .lane .who span{grid-area:3/1/4/3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:3.9em;font-size:13.5px;line-height:1.3}
+  .lane .tr{height:4px}
+  /* «Повторить» is a 28 px circle to the eye; its zone of the tap is 44 px (it stays inside the padding of the block) */
+  .again{position:relative;grid-area:1/2;align-self:start;width:28px;height:28px}
+  .again::after{content:"";position:absolute;inset:-8px;border-radius:var(--r-round)}
+  .again svg{width:15px;height:15px}
+  /* the window: the lane blocks and the window stand on one screen of a phone; 30 px taller than in v14 before, so that the strip
+     of the document over the card (120 px) takes nothing from the result */
+  .stage{height:450px;height:min(600px,max(440px,calc(100dvh - 362px)))}
+  .engine{--ep:12px;--g:10px;padding-bottom:14px}
+  .scene.peek[data-lay="duo"] .engine{transform:translateY(calc(100% - 48px))}
+  .e-peek{min-height:48px}
+  .e-peek b{font-size:15px}
+  .e-peek span{padding:3px 10px 3px 12px;font-size:13.5px}
+  .e-acc{gap:4px 6px;font-size:14px}
+  .e-acc i{min-height:26px;padding:1px 9px}
+  /* the checks are chips: a name and a tick; the finding is the title bar of the result */
+  .log{gap:6px}
+  .log.has{display:flex;flex-wrap:wrap}
+  .log li{flex:none;flex-wrap:nowrap;gap:6px;min-height:28px;padding:2px 9px 2px 11px;border-radius:var(--r-pill)}
+  .log b{font-size:13.5px}
+  .log li:not(.err) .st{min-height:0;padding:0;background:none;font-size:0}
+  .log li:not(.err) .st em{gap:0}
+  .log li:not(.err) .st svg{width:13px;height:13px}
+  .log li.now .st{width:16px;height:16px}
+  .log li.err{flex:1 1 100%;min-height:38px;margin-top:2px;padding:5px 7px 5px 14px;border-radius:12px}
+  .log li.err b{font-size:15px}
+  .log li.err .st{min-height:26px;padding:1px 10px;font-size:14px}
+  .r-card{padding:10px 14px 0}
+  .r-h{font-size:15px}
+  .r-big{font-size:26px}
+  .r-cap{margin-top:0;font-size:14px}
+  .r-src{margin-top:7px;padding-top:7px;font-size:14px}
+  .r-src p{font-size:13px}
+  .r-cmp{margin-top:2px}
+  .r-cmp div+div{margin-top:0}
+  .r-acts{gap:1px;margin:9px -14px 0;padding:7px 14px 8px;font-size:14px}
+  .r-acts svg{width:13px;height:13px}
+  .r-go{margin:0 -14px;padding:8px 14px 9px;font-size:14px}
+}

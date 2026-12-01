@@ -1,4 +1,4 @@
-/* HyperPartner demo module v13 — the page around the paper.
+/* HyperPartner demo module v14 — the page around the paper.
    Language of hyperpartner.ru and its brand book: paper canvas #F5F4F0, IBM Plex Sans 400/600, mint accent in headings,
    forest cards with a soft glow, clay as the second accent — here it marks the finding and nothing else.
    Space: an 8 px step (8 / 12 / 16 / 24 / 28 / 40 / 56 / 96 / 120), a 1240 px frame, one pedestal under the scene,
@@ -42,7 +42,7 @@ i,em{font-style:normal}
 .btn-hdr:hover{background:#fff}
 .btn-hdr .s{display:none}
 .wrap{max-width:calc(var(--frame) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut) 96px}
-.hero{padding:40px 0 34px;text-align:center}
+.hero{padding:44px 0 34px;text-align:center}
 .eyb span{display:inline-flex;align-items:center;min-height:30px;padding:4px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-deep)}
 .hero h1{margin-top:12px;font-size:clamp(30px,3.4vw,50px);font-weight:400;line-height:1.06;letter-spacing:-.03em}
 .hero h1 .ln{display:block}
@@ -50,7 +50,7 @@ i,em{font-style:normal}
 .hero .sub{max-width:1100px;margin:14px auto 0;color:var(--ink-2)}
 
 /* ---------- department and document: one control, the dark plate slides to the chosen one ---------- */
-.seg-wrap{position:sticky;top:0;z-index:30;display:flex;justify-content:center;margin:0 calc(-1 * var(--gut));padding:10px var(--gut) 12px;background:var(--paper)}
+.seg-wrap{position:sticky;top:0;z-index:30;display:flex;justify-content:center;margin:0 calc(-1 * var(--gut));padding:10px var(--gut) 18px;background:var(--paper)}
 .seg{position:relative;display:flex;gap:2px;max-width:100%;padding:5px;border:1px solid var(--hair);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(8,30,20,.04);overflow-x:auto;scrollbar-width:none}
 .seg::-webkit-scrollbar{display:none}
 .seg .pill{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:13px;background:var(--forest);transition:transform .5s var(--ease),width .5s var(--ease);pointer-events:none}
@@ -61,49 +61,57 @@ i,em{font-style:normal}
 .tab[aria-selected="true"] small{color:var(--mint-bright)}
 
 /* ---------- the scene: one warm pedestal under everything ---------- */
-.scene{position:relative;padding:32px;border-radius:28px;
+.scene{position:relative;padding:36px 40px 40px;border-radius:28px;
   background:radial-gradient(95% 85% at 84% 4%,#f3e3d3 0%,rgba(243,227,211,0) 55%),radial-gradient(85% 85% at 4% 98%,#e9e2d6 0%,rgba(233,226,214,0) 60%),linear-gradient(135deg,#f1ede5,#ebe4d9)}
-/* the race: the person over the document, the robot over its work; each lane — who, what he does now, the clock, the track */
-.race{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0 24px;margin-bottom:16px}
-.lane{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;column-gap:10px;row-gap:4px;align-items:center}
-.lane .av{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--r-round);background:rgba(30,29,26,.09);color:var(--ink)}
-.lane .av svg{width:21px;height:21px}
+/* the race: two blocks, each heads its column — the person, a white card over the white sheet; the digital employee, a forest card
+   over its forest card. In a block: who, what he does now, the clock; the track is the bottom edge of the block */
+.race{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0 24px;margin-bottom:20px}
+.lane{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;row-gap:3px;align-items:center;align-content:center;min-height:106px;padding:18px 22px 22px;border:1px solid var(--hair);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(8,30,20,.04),0 22px 40px -30px rgba(40,28,18,.5);overflow:hidden}
+.lane .av{grid-area:1/1/3/2;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-round);background:rgba(30,29,26,.08);color:var(--ink)}
+.lane .av svg{width:24px;height:24px}
 /* the digital employee carries the mark of HyperPartner from the brand book */
-.lane .av img{display:block;width:19px;height:auto;margin-left:1px}
-.lane.bot .av{background:var(--forest)}
+.lane .av img{display:block;width:22px;height:auto;margin-left:1px}
 .lane .who{display:contents}
-.lane .av{grid-area:1/1}
-.lane .who b{grid-area:1/2;font-weight:600}
-.lane .who span{grid-area:2/1/3/-1;min-height:1.4em;color:var(--ink-2)}
+.lane .who b{grid-area:1/2;font-weight:600;line-height:1.25}
+.lane .who span{grid-area:2/2/3/-1;min-height:1.4em;line-height:1.4;color:var(--ink-2)}
 .lane .who span.fin{color:var(--clay-deep);font-weight:600}
-.lane.bot .who span.ok{color:var(--mint-deep);font-weight:600}
-.lane .tm{grid-area:1/3;min-height:1.4em;font-weight:600;white-space:nowrap;text-align:right}
-.lane .tm small{font-size:inherit;font-weight:400;color:var(--ink-2)}
-.lane.bot .tm{color:var(--mint-deep)}
-.lane .tm svg{display:inline-block;width:18px;height:18px;margin-right:4px;vertical-align:-3px}
-.lane .tr{grid-area:3/1/4/-1;display:block;margin-top:4px;height:6px;border-radius:4px;background:rgba(30,29,26,.1);overflow:hidden}
-.lane .tr i{display:block;height:100%;border-radius:4px;transform-origin:0 50%;transform:scaleX(0)}
-.lane.hum .tr i{background:rgba(30,29,26,.6)}
-.lane.bot .tr i{background:linear-gradient(90deg,var(--mint-bright),var(--mint-deep))}
-/* one quiet control: run the comparison again */
-.lane.bot{grid-template-columns:36px minmax(0,1fr) auto auto}
-.again{grid-area:1/4;display:inline-flex;align-items:center;gap:6px;height:32px;margin-left:6px;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:var(--r-pill);background:rgba(255,255,255,.7);transition:background .25s var(--ease),opacity .3s var(--ease)}
-.again:hover{background:#fff}
+.lane .tm{grid-area:1/3;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.lane .tm small{font-size:18px;font-weight:400;letter-spacing:-.01em;color:var(--ink-2)}
+.lane .tm svg{display:inline-block;width:20px;height:20px;margin-right:5px;vertical-align:-2px}
+.lane .tr{position:absolute;left:0;right:0;bottom:0;display:block;height:5px;background:rgba(30,29,26,.08);overflow:hidden}
+.lane .tr i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0)}
+.lane.hum .tr i{background:rgba(30,29,26,.55)}
+.lane.bot{grid-template-columns:44px minmax(0,1fr) auto auto;border-color:transparent;color:var(--cream);
+  background:radial-gradient(120% 160% at 88% -30%,rgba(31,156,132,.3),transparent 60%),linear-gradient(180deg,var(--forest),var(--forest-deep));
+  box-shadow:0 22px 40px -28px rgba(8,30,20,.7),inset 0 0 0 1px rgba(255,255,255,.07)}
+.lane.bot .av{background:rgba(255,255,255,.1)}
+.lane.bot .who span{color:var(--cream-2)}
+.lane.bot .who span.fin{color:#F3B592}
+.lane.bot .who span.ok{color:#9BE6D4;font-weight:600}
+.lane.bot .tm{color:#9BE6D4}
+.lane.bot .tr{background:rgba(255,255,255,.12)}
+.lane.bot .tr i{background:linear-gradient(90deg,var(--mint-deep),var(--mint-bright))}
+/* one quiet control, a round button: run the comparison again (its name is in aria-label and in the hint) */
+.again{grid-area:1/4;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:var(--cream);transition:background .25s var(--ease),opacity .3s var(--ease)}
+.again:hover{background:rgba(255,255,255,.18)}
 .again svg{width:18px;height:18px}
 .scene:not([data-phase="done"]) .again{opacity:0;pointer-events:none}
+.again span{display:none}
 
 /* ---------- the stage: the document on the left, the robot's work on the right ---------- */
-.stage{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:24px;align-items:stretch}
-.col-doc{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.stage{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:24px;align-items:start}
+.col-doc{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
 .sheet-scroll{max-width:100%}
 .sheetbox{position:relative}
 .sheet{position:absolute;left:0;top:0;width:640px;overflow:hidden;border-radius:4px;background:var(--sheet);box-shadow:var(--shadow-sheet);transform-origin:0 0}
 /* the path of the document, one row over the stage: it arrives, its data are depersonalised, the digital employee gets it.
    The third step stands exactly over the robot's card. A step has no number: a ring (waiting), a beating dot (now), a tick (done). */
-.flow{display:grid;grid-template-columns:auto minmax(0,1fr) calc((100% - 24px) * .44);column-gap:24px;margin-bottom:12px}
+.flow{display:grid;grid-template-columns:auto minmax(0,1fr) calc((100% - 24px) * .44);column-gap:24px;margin-bottom:18px}
 .flow li{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 11px;border:1px solid transparent;border-radius:var(--r-pill);color:var(--ink-2);transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease)}
 .flow li i{flex:none;position:relative;width:22px;height:22px;border:1.5px solid rgba(30,29,26,.32);border-radius:var(--r-round);transition:background-color .35s var(--ease),border-color .35s var(--ease)}
 .flow li span{line-height:1.2}
+.flow li small{font-size:inherit;font-weight:400;color:var(--ink-2);white-space:nowrap}
+.flow li small:empty{display:none}
 .flow li+li::before{content:"";position:absolute;left:-20px;top:50%;width:15px;height:12px;margin-top:-6px;background:rgba(30,29,26,.45);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 12'%3E%3Cpath d='M1 6h12M9 1.5 13.5 6 9 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 12'%3E%3Cpath d='M1 6h12M9 1.5 13.5 6 9 10.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -114,17 +122,51 @@ i,em{font-style:normal}
 .flow li.done i{border-color:var(--mint-deep);background:var(--mint-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.5 7.4-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
 @keyframes beat{50%{transform:scale(.5)}}
 
-/* personal data: a grey hatched mask with the word «обезличено» on a white plate wipes in from the left; grey — the filter is not the robot */
+/* personal data: a dense dark mask with the word «ОБЕЗЛИЧЕНО» wipes in from the left. On the white sheet it is seen at a glance;
+   it is neither mint (the robot) nor clay (the finding) */
 .pii{position:relative;display:inline-block;vertical-align:bottom}
-.pii .raw{display:inline-block;transition:opacity .15s linear .16s}
+.pii .raw{display:inline-block;transition:opacity .1s linear}
 .pii.masked .raw{opacity:0}
-.pii .rd{position:absolute;left:-3px;right:-3px;top:-1px;bottom:-1px;min-width:8em;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(15,30,25,.34);border-radius:4px;background-color:#D9D5CC;background-image:repeating-linear-gradient(-45deg,rgba(15,30,25,.26) 0,rgba(15,30,25,.26) 2px,transparent 2px,transparent 7px);clip-path:inset(0 100% 0 0);transition:clip-path .42s var(--ease)}
+.pii .rd{position:absolute;left:-4px;right:-4px;top:-2px;bottom:-2px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:3px;background-color:#1D2422;background-image:radial-gradient(rgba(255,255,255,.2) .7px,transparent 1.1px);background-size:4px 4px;box-shadow:0 1px 3px rgba(15,30,25,.4);clip-path:inset(0 100% 0 0);transition:clip-path .42s var(--ease),background-color .45s var(--ease)}
 .pii.masked .rd{clip-path:inset(0)}
 .pii .rd svg{display:none}
-.pii .rd em{padding:0 .45em;border-radius:3px;background:#fff;font-family:var(--font);font-size:1em;line-height:1.2;font-weight:600;letter-spacing:0;color:#23221F;white-space:nowrap}
+.sheet.scan .pii .rd{background-color:#4A5350}
+.pii .rd em{padding:0 .4em;font-family:var(--font);font-size:.92em;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap}
+/* a short fragment: the word is set tighter (and, if it still does not fit, smaller — by the script), the mask keeps the width of the fragment */
+.pii .rd em.tight{padding:0 .2em;letter-spacing:.01em}
 .doc.mail .pii .rd em{font-size:.8em}
 /* the scanner line of the depersonalisation */
 .beam{position:absolute;left:0;right:0;top:0;height:96px;opacity:0;pointer-events:none;border-bottom:3px solid var(--mint-bright);background:linear-gradient(180deg,rgba(39,180,153,0) 0%,rgba(39,180,153,.12) 62%,rgba(39,180,153,.34) 100%);box-shadow:0 8px 20px rgba(39,180,153,.36)}
+/* the line on the sheet while its personal data are being covered: a dark plate in the middle of the sheet names the process
+   and blinks; when the scanner has passed, it says that it is done and leaves. It never moves */
+.hud{position:absolute;left:50%;top:50%;z-index:5;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 24px);padding:14px 24px 14px 14px;border:1px solid rgba(39,180,153,.75);border-radius:18px;background:rgba(13,31,27,.95);color:var(--cream);box-shadow:0 26px 50px -18px rgba(8,30,20,.75),0 0 0 6px rgba(39,180,153,.14);opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .3s var(--ease),transform .3s var(--ease),background-color .3s var(--ease);pointer-events:none}
+.hud.on{opacity:1;transform:translate(-50%,-50%)}
+.hud-i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-round);background:rgba(39,180,153,.2);color:var(--mint-bright)}
+.hud-i svg{grid-area:1/1;width:24px;height:24px;transition:opacity .25s var(--ease)}
+.hud-i .ok{opacity:0}
+.hud p{display:grid;gap:2px;min-width:0}
+.hud b{font-size:18px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.hud span{font-size:18px;line-height:1.3;color:var(--cream-2)}
+.hud span:empty{display:none}
+.hud.on:not(.done) b{animation:blink .9s ease-in-out infinite}
+.hud.on:not(.done) .hud-i{animation:hudp .9s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+@keyframes hudp{50%{box-shadow:0 0 0 7px rgba(39,180,153,.16)}}
+.hud.done{background:var(--mint-deep);border-color:var(--mint-bright)}
+.hud.done .hud-i{background:rgba(255,255,255,.18);color:#fff}
+.hud.done .lk{opacity:0}
+.hud.done .ok{opacity:1}
+/* what the person has selected with his mouse: the usual selection of text, drawn over the sheet */
+.sel{position:absolute;left:0;top:0;z-index:4;width:0;height:0;border-radius:2px;background:rgba(38,118,255,.3);opacity:0;pointer-events:none;transition:width 0ms cubic-bezier(.4,0,.3,1),opacity .15s linear}
+/* the person works on the sheet itself: his cursor with his role; the way and its duration are set by the script */
+.cur{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:flex-start;pointer-events:none;transition:transform 0ms cubic-bezier(.45,.05,.3,1);will-change:transform}
+.cur>*{opacity:0;transition:opacity .4s var(--ease)}
+.cur.on>*{opacity:1}
+.cur svg{flex:none;width:22px;height:26px;margin:-2px 0 0 -3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.32))}
+.cur b{position:absolute;left:12px;top:24px;display:flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 3px;border:1px solid rgba(30,29,26,.16);border-radius:var(--r-pill);background:#fff;color:var(--ink);font-size:16px;line-height:1;font-weight:600;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(30,29,26,.5);transition:opacity .4s var(--ease),transform 0ms cubic-bezier(.45,.05,.3,1),top .3s var(--ease)}
+/* over a mask or the finding the label would hide them: there it stands over the arrow */
+.cur.up b{top:-34px}
+.cur b::before{content:"";flex:none;width:22px;height:22px;border-radius:var(--r-round);background:rgba(30,29,26,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8.5' r='4' fill='%231E1D1A'/%3E%3Cpath d='M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3' fill='%231E1D1A'/%3E%3C/svg%3E") center/15px no-repeat}
 
 /* after the hand-off: the whole sheet steps back, the places the robot checks come forward one by one and stay —
    dark text on a white plate with a mint (checked) or clay (finding) edge and the number of the check */
@@ -135,8 +177,12 @@ i,em{font-style:normal}
 .doc .nd{border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .doc .lit{--ink:#17201D;--mute:#4F4C46;--rule:#8E8B85;position:relative;z-index:2;color:var(--ink);background-color:#fff;box-shadow:-3px 0 0 var(--mint),0 6px 16px -4px rgba(11,34,26,.2),0 0 0 1px rgba(11,34,26,.1)}
 .doc .nd.lit,.doc .k.lit{padding:2px 6px;margin:-2px -6px}
+.doc.mail .k.lit{padding:2px 4px;margin:-2px -4px}
 .doc .lit.err{background-color:#FFF3EC;box-shadow:0 0 0 2px var(--clay-deep),0 8px 20px -4px rgba(176,94,55,.4)}
-.doc .lit.err,.log li.err{animation:errp 1.1s var(--ease) 2}
+.doc .lit.err{animation:errp 1.1s var(--ease) 2}
+/* a finding inside running text (a clause of a contract, a line of a certificate): filled and underlined like a marker,
+   one look on one line and on four — a frame would be drawn around every line apart */
+.doc .nd.lit.err{background-color:#FFE1CF;box-shadow:inset 0 -2px 0 var(--clay-deep);border-radius:2px}
 @keyframes errp{from{outline:2px solid rgba(203,122,82,.8);outline-offset:0}to{outline:2px solid rgba(203,122,82,0);outline-offset:10px}}
 .doc .fi-tb td.lit.err{box-shadow:inset 0 0 0 2px var(--clay-deep);font-weight:700}
 .doc .fa-tb td.lit{background-color:#E4F4EF;box-shadow:none}
@@ -150,27 +196,23 @@ i,em{font-style:normal}
 .engine::before,.lead-card::before{content:"";position:absolute;inset:8px;border-radius:16px;padding:1px;pointer-events:none;
   background:linear-gradient(165deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 50%,rgba(255,255,255,.12));
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0)}
-.engine{min-width:0;min-height:680px;display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:24px}
+.engine{--g:24px;min-width:0;display:flex;flex-direction:column;gap:var(--g);padding:32px;border-radius:24px}
 .engine>*{position:relative}
 .engine>.sr{position:absolute}
 /* what the robot is connected to: every conclusion below comes from these sources and from the document */
 .e-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--cream-2)}
 .e-acc span{margin-right:2px}
 .e-acc i{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-pill);background:rgba(255,255,255,.07);color:var(--cream);white-space:nowrap}
-/* until the hand-off the card says that the robot has no document yet; the place of the checks stays empty under it */
-.engine .e-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 44px;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
-.e-wait b{font-size:24px;line-height:1.2;font-weight:600}
-.e-wait span{max-width:400px;color:var(--cream-2)}
-.engine.wait .e-wait{opacity:1}
-.onec-box{transition:opacity .35s var(--ease)}
-.engine.wait .onec-box{opacity:.12}
-.engine.got{animation:got .9s var(--ease)}
+/* until the hand-off nothing is said over the card: the robot's lane reads «ждёт документ», the coming checks lie out of focus */
 @keyframes got{from{outline:3px solid rgba(39,180,153,.95);outline-offset:0}to{outline:3px solid rgba(39,180,153,0);outline-offset:12px}}
 
 /* the checks come one by one while the robot goes over the sheet; their places are kept from the start */
-.log{display:grid;gap:12px}
-.log li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:46px;padding:7px 8px 7px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.05);opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease)}
-.log li.show{opacity:1;transform:none}
+/* the checks come in one by one and the card grows with each (class has — at least one is in); measure — the card as it will be in the end */
+.log{display:none;gap:12px}
+.log.has,.engine.measure .log{display:grid}
+.log li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:46px;padding:7px 8px 7px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.05);transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.log li:not(.show){display:none}
+.engine.measure .log li{display:flex}
 .log b{font-weight:600;line-height:1.25}
 .log .st{position:relative;display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:var(--r-pill);background:rgba(39,180,153,.2);color:#9BE6D4;font-size:16px;white-space:nowrap;transition:background-color .3s var(--ease),color .3s var(--ease)}
 .log .st em{display:inline-flex;align-items:center;gap:6px}
@@ -182,16 +224,23 @@ i,em{font-style:normal}
 .log li.err{border-color:transparent;background:linear-gradient(120deg,var(--clay),var(--clay-deep))}
 .log li.err .st{background:var(--cream);color:var(--clay-deep);font-weight:600}
 @keyframes spin{to{transform:rotate(360deg)}}
-.scene.mail .log{display:none}
+.scene.mail .log,.scene.mail .engine.measure .log{display:none}
 
 /* the result: a light card on the dark one — the brightest thing in the scene */
-.res{margin-top:auto;opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.res.show{opacity:1;transform:none}
-.r-card{padding:18px 20px;border-radius:16px;background:var(--paper);color:var(--ink)}
+/* before the result is ready its place is kept: an empty outlined plate of the same size */
+/* the finding and the result are one block: the last row of the checks (the finding) is the title bar of the result card */
+.res{margin-top:calc(-1 * var(--g));transition:filter .35s var(--ease),opacity .35s var(--ease)}
+.scene.mail .res{margin-top:0}
+.scene:not(.mail)[data-phase="done"] .log li:last-child{border-radius:12px 12px 0 0}
+.scene:not(.mail) .r-card{border-radius:0 0 16px 16px}
+.res:not(.show){display:none}
+.engine.measure .res{display:block}
+.res:not(.show) .r-card>*{visibility:hidden}
+.r-card{padding:18px 20px 0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;transition:background-color .45s var(--ease),box-shadow .45s var(--ease)}
+.res.show .r-card>*{animation:rowIn .45s var(--ease) both}
 /* one sentence that ends with the number */
 .r-h{font-weight:600;line-height:1.25}
 .r-big{display:inline-block;font-size:clamp(38px,3vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.03em;color:var(--clay-deep);white-space:nowrap;vertical-align:baseline}
-.r-card.ok .r-big{color:var(--mint-deep)}
 .r-cap{margin-top:2px;color:var(--ink-2)}
 /* where the conclusion comes from, and the two records side by side */
 .r-src{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
@@ -200,14 +249,30 @@ i,em{font-style:normal}
 .r-cmp div{display:flex;justify-content:space-between;gap:16px}
 .r-cmp dd{font-weight:600;text-align:right;white-space:nowrap}
 .r-cmp .bad dd{color:var(--clay-deep)}
-.r-acts{display:grid;gap:2px;margin-top:16px;color:var(--cream)}
+/* what the robot did next: the footer of the same card */
+.r-acts{display:grid;gap:3px;margin:14px -20px 0;padding:12px 20px 14px;border-top:1px solid #DDD6C9;background:#EAE5DA}
 .r-acts li{display:flex;align-items:baseline;gap:8px;line-height:1.3}
-.r-acts svg{flex:none;width:15px;height:15px;color:var(--mint-bright);transform:translateY(2px)}
+.r-acts svg{flex:none;width:15px;height:15px;color:var(--mint-deep);transform:translateY(2px)}
+/* a way from the result to the form under the scene */
+.r-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:11px 20px 12px;border-top:1px solid #DDD6C9;background:#EAE5DA;color:var(--mint-deep);font-weight:600;line-height:1.3;text-decoration:none;transition:color .25s var(--ease)}
+.r-go:hover{color:var(--forest)}
+.r-go svg{flex:none;width:18px;height:18px}
+/* the mail: the 1С window is the only light thing in the card, so the result under it stays dark */
+.r-card.ok{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--cream)}
+.r-card.ok .r-big{color:var(--mint-bright)}
+.r-card.ok .r-cap{color:var(--cream-2)}
+.r-card.ok .r-acts{border-top-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.r-card.ok .r-acts svg{color:var(--mint-bright)}
+.r-card.ok .r-go{border-top-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--mint-bright)}
+.r-card.ok .r-go:hover{color:#fff}
 
 .doc{--doc-ink:var(--ink);--doc-mute:var(--mute);--doc-rule:var(--rule)}
 /* the mail: the 1C order (a program window) lives in the same card, the result under it */
 .onec-box{display:none;position:relative}
 .scene.mail .onec-box{display:block}
+/* the 1С window opens in the card after the hand-off; before that it keeps its width (it is fitted to it) and no height */
+.scene.mail .onec-box:not(.in){height:0;margin-top:calc(-1 * var(--g));overflow:hidden;opacity:0}
+.scene.mail .engine.measure .onec-box{height:auto;margin-top:0}
 .onec{--f1:18px;--f1t:22px;--h1:32px;--g1:2px;position:relative;display:flex;flex-direction:column;width:468px;border:1px solid #B9B9B9;border-radius:6px;background:#FFF;box-shadow:0 18px 40px -22px rgba(0,0,0,.6);font-family:Arial,Helvetica,sans-serif;font-size:var(--f1);line-height:1.2;color:#333;letter-spacing:0}
 .onec .fs{padding-bottom:2px}
 /* «Желаемая дата отгрузки» is the longest caption of the form; price and sum columns as in the order of УТ 11 */
@@ -226,69 +291,6 @@ i,em{font-style:normal}
 .onec.nar .tb th:nth-child(6){width:7em}
 .onec.nar .ntf span{white-space:normal}
 
-/* ---------- the analyst: one wide forest card — what the robot does with an INN, and the form ---------- */
-.lead{margin-top:120px;scroll-margin-top:24px}
-.lead-card{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,11fr);gap:56px;align-items:center;padding:56px;border-radius:28px}
-.lead-card::before{inset:10px;border-radius:18px}
-.lead-card>*{position:relative;min-width:0}
-.p-eyb{font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-bright)}
-.lead-l h2{margin-top:12px;font-size:clamp(28px,3.1vw,44px);font-weight:400;line-height:1.08;letter-spacing:-.025em}
-.sum{margin-top:28px;padding:20px 24px 24px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.05)}
-.sum-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-2)}
-.sum-g{flex:none;display:flex;align-items:flex-end;gap:4px;height:24px}
-.sum-g i{width:7px;border-radius:2px;background:var(--mint-bright)}
-.sum-g i:nth-child(1){height:10px;opacity:.55}.sum-g i:nth-child(2){height:16px;opacity:.8}.sum-g i:nth-child(3){height:24px}.sum-g i:nth-child(4){height:13px;background:var(--clay)}
-.pipe{display:grid;gap:20px}
-.pipe li{position:relative;padding-left:30px}
-.pipe li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:11px;border:2px solid var(--mint-bright);border-radius:var(--r-round)}
-.pipe li:not(:last-child)::after{content:"";position:absolute;left:8px;top:25px;bottom:-21px;width:1.5px;background:linear-gradient(rgba(39,180,153,.7),rgba(39,180,153,.12))}
-.pipe b{display:block;font-weight:600}
-.pipe span{display:block;margin-top:2px;color:var(--cream-2)}
-.lead-r{padding:32px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.05)}
-.fl{display:grid;gap:8px}
-.fl+.etx+.fl,.fl+.fl{margin-top:16px}
-.fl>span:first-child{color:var(--cream-2)}
-.inp{display:block;width:100%;height:56px;padding:0 18px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06);color:var(--cream);font-size:20px;outline:none;transition:border-color .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease)}
-.inp::placeholder{color:var(--cream-3)}
-.inp:focus{border-color:rgba(39,180,153,.75);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(39,180,153,.16)}
-.inp.bad{border-color:var(--clay);box-shadow:0 0 0 4px rgba(203,122,82,.2)}
-.inn-box{position:relative;display:block}
-#inn{padding-right:170px;letter-spacing:.06em}
-#inn::placeholder{letter-spacing:0}
-/* the field answers while the digits are typed: how many are in, then — whether the control digit agrees */
-.inn-b{position:absolute;right:10px;top:50%;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--cream-2);font-size:16px;white-space:nowrap;transform:translateY(-50%);transition:background-color .3s var(--ease),color .3s var(--ease);pointer-events:none}
-.inn-b svg{width:14px;height:14px}
-.inn-b.ok{background:rgba(39,180,153,.22);color:#9BE6D4}
-.inn-b.bad{background:rgba(203,122,82,.26);color:var(--peach)}
-.inn-b.off{display:none}
-.chk{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:16px;color:var(--cream-2);cursor:pointer}
-.chk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--mint)}
-.etx{color:var(--peach)}
-.etx:empty{display:none}
-.etx:not(:empty){margin-top:6px}
-/* the white button of the site's dark card */
-.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:20px;border-radius:12px;background:#fff;color:var(--forest);font-size:20px;font-weight:600;transition:transform .3s var(--ease),opacity .25s var(--ease)}
-.btn:hover{transform:translateY(-1px)}
-.btn[disabled]{opacity:.7;cursor:default}
-.safe{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;color:var(--cream-2)}
-.safe svg{flex:none;width:18px;height:18px;color:var(--mint-bright)}
-/* after the start: the form becomes the monitor of the analyst's task */
-.mon{display:none}
-.lead[data-state="sent"] .lf{display:none}
-.lead[data-state="sent"] .mon{display:block;animation:rowIn .45s var(--ease) both}
-.mon h3{font-size:24px;font-weight:600;line-height:1.2}
-.mon-l{display:grid;gap:12px;margin-top:20px}
-.mon-l li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;line-height:1.3}
-.mon-l .ci{display:grid;place-items:center;width:24px;height:24px;border-radius:var(--r-round);background:rgba(39,180,153,.22);color:var(--mint-bright)}
-.mon-l .ci svg{width:14px;height:14px}
-.mon-l .now .ci{background:none;border:2px solid rgba(255,255,255,.22);border-top-color:var(--mint-bright);animation:spin .7s linear infinite}
-.mon-l .wait .ci{background:none;border:1.5px dashed rgba(255,255,255,.34)}
-.mon-l .now .ci svg,.mon-l .wait .ci svg{display:none}
-.mon-l .wait{color:var(--cream-2)}
-.mon p{margin-top:20px;color:var(--cream-2)}
-.mon button{margin-top:16px;color:var(--mint-bright);text-decoration:underline;text-underline-offset:4px}
-@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
 /* ---------- entrance (first visit only, never with a query string) ---------- */
 .intro .hero>*,.intro .seg-wrap,.intro .scene{animation:rise .7s var(--ease) both}
 .intro .hero h1{animation-delay:.06s}.intro .hero .sub{animation-delay:.12s}.intro .seg-wrap{animation-delay:.18s}.intro .scene{animation-delay:.24s}
@@ -300,15 +302,43 @@ i,em{font-style:normal}
   .seg-wrap{position:static}
 }
 @media (min-width:1100px) and (max-height:940px){
-  .scene{padding:24px}
-  .race{margin-bottom:12px}
-  .flow{margin-bottom:10px}
-  .engine{min-height:0;gap:20px;padding:28px}
+  .hero{padding:32px 0 26px}
+  .scene{padding:28px 32px 32px}
+  .race{margin-bottom:16px}
+  .flow{margin-bottom:14px}
+  .lane{min-height:98px;padding:15px 20px 19px}
+  .engine{--g:20px;min-height:0;padding:28px}
   .r-big{font-size:38px}
 }
+/* two columns. Before the hand-off the sheet stands alone in the middle of the stage, a little larger, and the robot's card is not there;
+   at the hand-off the sheet glides to the left to its place and the card comes in (the way back, on a new tab, is instant) */
+@media (min-width:1100px){
+  .sheet-scroll{transform-origin:50% 0}
+  .scene[data-lay="solo"] .sheet-scroll{transform:translateX(var(--cx,0px)) scale(var(--ck,1))}
+  .scene[data-lay="duo"] .sheet-scroll{transition:transform .95s cubic-bezier(.65,0,.35,1)}
+  .scene[data-lay="solo"] .engine{opacity:0;transform:translateY(14px);pointer-events:none}
+  .scene[data-lay="duo"] .engine{transition:opacity .5s var(--ease) .6s,transform .7s var(--ease) .5s}
+}
+/* a laptop window: the same scene set tighter, so that it stands in the window whole (or nearly) once it is scrolled to */
+@media (min-width:1100px) and (max-height:860px){
+  .hero{padding:24px 0 18px}
+  .scene{padding:22px 24px 24px}
+  .race{margin-bottom:12px}
+  .lane{min-height:88px;padding:12px 18px 16px}
+  .lane .av{width:40px;height:40px}
+  .lane .tm{font-size:22px}
+  .flow{margin-bottom:10px}
+  .flow li{min-height:38px;padding-top:4px;padding-bottom:4px}
+  .engine{--g:14px;padding:24px}
+  .log{gap:8px}
+  .log li{min-height:42px;padding-top:5px;padding-bottom:5px}
+  .r-card{padding-top:14px}
+  .r-big{font-size:34px}
+  .r-src{margin-top:10px;padding-top:10px}
+  .r-acts{margin-top:12px;padding:10px 20px 12px}
+}
 @media (min-width:1100px) and (max-width:1279px){
-  .scene{padding:20px}
-  .lead-card{gap:40px;padding:44px}
+  .scene{padding:24px}
 }
 /* phone and tablet: one column — the race, the document, the robot's work */
 @media (max-width:1099px){
@@ -321,47 +351,66 @@ i,em{font-style:normal}
   .wrap{padding-bottom:64px}
   .hero{padding:24px 0 8px}
   .hero h1 .ln{display:inline}
-  .hero .sub .x{display:none}
   .seg-wrap{justify-content:flex-start;padding:8px var(--gut) 10px}
   .tab{padding:6px 14px 7px}
-  .scene{padding:12px;border-radius:22px}
-  .race{grid-template-columns:1fr;gap:14px;margin-bottom:16px}
-  /* a lane on the phone: the name, what he does now (one line of a fixed height), then the track with the clock at its end */
-  .lane.hum .who b{grid-area:1/2/2/-1}
-  .lane .tr{grid-area:3/1/4/3;align-self:center;margin-top:0}
-  .lane .tm{grid-area:3/3;padding-left:4px}
-  .lane.bot{grid-template-columns:36px minmax(0,1fr) auto}
-  .again{grid-area:1/3;justify-self:end;justify-content:center;width:36px;height:36px;margin-left:0;padding:0}
-  .again span{display:none}
+  .scene{padding:16px 12px 12px;border-radius:22px}
+  .race{grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+  /* a block on the phone: the same parts, the clock a little smaller, «Повторить» — a round button */
+  .lane{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;min-height:92px;padding:14px 16px 18px;border-radius:16px}
+  .lane .av{width:40px;height:40px}
+  .lane .tm{font-size:21px}
+  .lane .tm small{font-size:17px}
+  .lane.bot{grid-template-columns:40px minmax(0,1fr) auto auto}
   /* the path in one row: the step that is on shows its name, the others — their numbers; the height is kept for two lines */
   .flow{grid-template-columns:auto minmax(0,1fr) auto;column-gap:18px;align-items:center;min-height:54px;margin-bottom:10px}
   .flow li{min-height:40px;padding:4px 10px 4px 8px;gap:8px}
   .flow li:not(.on){padding-right:8px}
   .flow li:not(.on) span{display:none}
+  .flow li small{display:none}
   .scene[data-phase="done"] .flow li[data-s="2"] span{display:inline}
   .scene[data-phase="done"] .flow li[data-s="2"]{padding-right:10px}
   .flow li+li::before{left:-17px;width:13px}
   .engine{min-height:0}
-  .e-wait b{font-size:22px}
-  .engine .e-wait{padding:0 24px}
+  .hud{gap:10px;padding:10px 16px 10px 10px;border-radius:14px}
+  .hud-i{width:36px;height:36px}
+  .hud b{font-size:16px;letter-spacing:.06em}
+  .hud span{display:none}
   .stage{grid-template-columns:1fr;gap:14px}
   .sheet-scroll{width:100%}
   .sheetbox{margin:0 auto}
-  .engine{gap:20px;padding:26px 22px;border-radius:20px}
+  .engine{--g:20px;padding:26px 22px;border-radius:20px}
   .engine::before{inset:6px;border-radius:14px}
   .r-big{font-size:38px}
-  .r-cmp div{flex-direction:column;gap:0}
-  .r-cmp div+div{margin-top:4px}
-  .r-cmp dd{text-align:left;white-space:normal}
-  .lead{margin-top:72px}
-  .lead-card{grid-template-columns:1fr;gap:32px;padding:32px 22px 24px;border-radius:22px}
-  .lead-card::before{inset:6px;border-radius:16px}
-  .lead-r{padding:22px 18px}
-  .sum{padding:16px 16px 18px}
-  #inn{padding-right:166px}
+  /* the rows of the comparison: phone.css (one rule for the phone and the tablet) */
+  /* before the run both lane blocks say what they wait for, so neither stands empty; the script puts its own line there
+     from the first moment of the run */
+  #hS:empty::before,#bS:empty::before{content:"ждёт документ"}
 }
-/* a phone: the answer of the INN field stands under it, the digits are never covered */
-@media (max-width:560px){#inn{padding-right:18px}.inn-b{position:static;margin-top:8px;transform:none}.btn{font-size:18px}}
+/* a tablet: there is room for the names of all three steps of the path */
+@media (min-width:700px) and (max-width:1099px){
+  .flow{grid-template-columns:auto auto auto;justify-content:start;column-gap:30px}
+  .flow li:not(.on){padding-right:18px}
+  .flow li:not(.on) span{display:inline}
+  .flow li small:not(:empty){display:inline}
+}
+/* a phone: the document comes sooner — a shorter lead, tighter lane blocks; the person's label on the sheet is his avatar only
+   (the block with his name stands right over the sheet, a full label would cover half of its width) */
+@media (max-width:560px){
+  .hero{padding:20px 0 4px}
+  .hero .sub .x{display:none}
+  .lane{min-height:0;padding:12px 14px 16px;column-gap:10px}
+  .lane .av{width:36px;height:36px}
+  .lane .av svg{width:20px;height:20px}
+  .lane .av img{width:19px}
+  .lane .tm{font-size:20px}
+  .lane .tm small{font-size:16px}
+  .lane .tm .w{display:none}
+  /* nothing below may move while the run goes: two lines are kept for what he does now, and the place of the robot's clock from the start */
+  .lane .who span{min-height:2.8em}
+  .lane.bot .tm{min-width:90px}
+  .race{gap:10px;margin-bottom:12px}
+  .cur b{gap:0;padding:0 3px;font-size:0}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }

@@ -1,4 +1,4 @@
-/* HyperPartner demo module v13 — configuration and the five demo cases.
+/* HyperPartner demo module v14 — configuration and the five demo cases.
 
    One company. "We" are АО «Гермес Трейд», a wholesaler of auto parts and tyres (Moscow, 1С:Управление торговлей 11).
    The digital employee works inside the company's contour and sees ONLY what is listed in `acc` of its case:
@@ -29,11 +29,28 @@
    err — the finding (always last); res — t: a phrase that ends with the number, big: the number (no sign in front of it),
    cap, src: the source of the conclusion, cmp: two rows (the source / the document), acts: what the robot did next
    (it prepares and stops; it never writes to a counterparty by itself).
-   Fill HP_CONFIG before publishing; an empty leadEndpoint switches the form to demo mode (nothing is sent). */
+   Fill HP_CONFIG before publishing; an empty leadEndpoint switches the form to demo mode (nothing is sent).
+   leadEndpoint stays empty on purpose: the address and CORS are the customer's decision. To switch the form on:
+   1) deploy the customer's /submit (HyperPartner\form-endpoint\lead_form.py behind nginx) and write its full URL here
+      and into action="" of <form id="leadForm"> in index.html (that one works without JavaScript);
+   2) if the demo lives on another domain than /submit, the answer of /submit needs Access-Control-Allow-Origin with the
+      demo's domain (the body is application/x-www-form-urlencoded, so the browser sends no preflight);
+   3) add the field «inn» (also doc, page, utm_*) to the letter in lead_form.py — today it mails only name and e-mail;
+      the form sends name = «ИНН <digits>», so the INN reaches the mail even before that. */
 window.HP_CONFIG = {
   leadEndpoint: '',
   metrikaId: 0,
   policyUrl: 'https://hyperpartner.ru/docs/privacy-policy.pdf'
+};
+
+/* The words of the depersonalisation, in one place: the step of the path, the line on the sheet while the scanner passes it,
+   the same line when it is done, the word on a mask. */
+window.HP_TERMS = {
+  step: 'Деперсонализация данных',
+  hud: 'Деперсонализация данных',
+  hudSub: 'Закрываем ФИО, телефоны и подписи',
+  hudDone: 'Персональные данные обезличены',
+  mask: 'обезличено'
 };
 
 window.HP_ORG = {
@@ -66,17 +83,19 @@ window.HP_DOCS = [
     checks: [
       { k: ['bank', 'seller'], l: ['Расчётный счёт и ИНН', 'как в 1С'] },
       { k: ['basis'], l: ['Договор № 118-П', 'действует'] },
-      { k: ['title'], l: ['Оплата счёта', 'ещё не было'] },
+      { k: ['title'], l: ['Оплата по счёту', 'не проводилась'] },
       { k: ['price2'], l: ['Цена в строке 2', 'выше заказа'], err: true }
     ],
     role: 'Менеджер по закупкам',
     hum: ['сверяет реквизиты с карточкой в 1С', 'открывает заказ поставщику', 'сверяет цены с заказом', 'проверяет, не оплачен ли счёт'],
+    /* where the person's cursor reads during each of his steps (data-k / data-hk on the sheet) */
+    humK: [['bank', 'seller'], ['basis'], ['rows'], ['title']],
     fin: 'счёт дороже заказа на 33 600 ₽',
     res: {
       t: 'Счёт дороже заказа на', big: '33 600 ₽', cap: '48 дисков, каждый на 700 ₽ дороже',
       src: '1С, заказ поставщику ГТ00-000387',
       cmp: [['Цена в заказе', '12 450,00 ₽'], ['Цена в счёте', '13 150,00 ₽']],
-      acts: ['Счёт не передан на оплату', 'Менеджеру по закупкам: согласовать цену', 'Подготовлено письмо поставщику о цене']
+      acts: ['Счёт не передан на оплату', 'Менеджеру по закупкам: согласовать цену', 'Подготовлен запрос поставщику о цене']
     },
     min: 7
   },
@@ -89,9 +108,11 @@ window.HP_DOCS = [
     acc: ['Почта отдела продаж', '1С:Управление торговлей'],
     role: 'Менеджер по продажам',
     hum: ['ищет клиента и договор в 1С', 'проверяет остаток на складе', 'вносит товары по артикулам', 'указывает склад и дату', 'проводит заказ'],
+    humK: [['contract'], ['g1', 'g2'], ['g1', 'g2'], ['wh', 'date'], ['contract']],
+    step: 'Заказ в 1С',
     mail: {
-      from: [{ p: 'Ирина Лаврова', l: 'ФИО' }, ' ', { p: '<i.lavrova@avtopark-service.ru>', l: 'Email' }],
-      subject: 'Заказ шин и дисков, прошу выставить счёт',
+      from: [{ p: 'Ирина Лаврова <i.lavrova@avtopark-service.ru>', l: 'ФИО и e-mail' }],
+      subject: 'Заказ шин и дисков, просим выставить счёт',
       body: [
         ['p', 'Добрый день!'],
         ['p', ['Просим выставить счёт по договору ', { k: 'contract', t: '№ 54-К' }, ', позиции из вашего прайса:']],
@@ -116,7 +137,7 @@ window.HP_DOCS = [
         g1: ['1', 'Шина зимняя 225/55 R17 шип.', '12,000', 'шт', '9 900,00', '118 800,00'],
         g2: ['2', 'Диск литой 7×17 5×114,3', '12,000', 'шт', '13 400,00', '160 800,00']
       },
-      bottom: [['contact', 'Контактное лицо', 'ref'], ['mgr', 'Менеджер', 'ref']]
+      bottom: []
     },
     /* a fragment of the mail -> a field of the order; f — what flies (as written in the mail), v — what 1С shows */
     parse: [
@@ -127,12 +148,12 @@ window.HP_DOCS = [
       { k: 'date', f: '25.09.2026', v: '25.09.2026' },
       { k: 'wh', f: 'Подольск', v: 'Подольск' }
     ],
-    /* comes from the client's card and the contract in 1С, not from the mail; '@' — a person's data, shown under a lock */
-    dir: [['agr', 'Оптовые продажи'], ['contact', '@из карточки клиента'], ['mgr', '@закреплён за клиентом']],
+    /* comes from the client's card and the contract in 1С, not from the mail */
+    dir: [['agr', 'Оптовые продажи']],
     fin: 'заказ создан в 1С',
     res: {
       t: 'Заказ клиента создан в 1С за', big: '',   /* the time from the arrival of the mail, put in by the script */ cap: 'Товары — из письма, цены — из 1С',
-      acts: ['Заказ проведён: самовывоз, резерв до 25.09', 'Счёт на оплату готов к отправке клиенту']
+      acts: ['Заказ проведён: самовывоз, резерв до 25.09', 'Счёт готов: менеджер отправит его клиенту']
     },
     min: 5
   },
@@ -167,6 +188,7 @@ window.HP_DOCS = [
     ],
     role: 'Бухгалтер',
     hum: ['формирует акт сверки в 1С', 'сверяет начальное сальдо', 'сверяет акт построчно', 'ищет причину расхождения'],
+    humK: [['head'], ['open'], ['ok'], ['r3340']],
     fin: 'в 1С нет поступления на 178 120 ₽',
     res: {
       t: 'В 1С не отражено поступление на', big: '178 120 ₽', cap: 'Нет ни поступления в 1С, ни УПД в ЭДО',
@@ -201,7 +223,8 @@ window.HP_DOCS = [
         ['8.2', 'Споры передаются на рассмотрение в Арбитражный суд города Москвы.', 'court']
       ]]
     ],
-    sign: [['Поставщик', 'tsr', 'Петров И. С.'], ['Покупатель', 'we', '']],
+    /* a draft: both directors' names are printed, nobody has signed yet */
+    sign: [['Поставщик', 'tsr', 'Петров И. С.', false], ['Покупатель', 'we', 'Тихонова А. В.', false]],
     checks: [
       { k: ['p1', 'inn'], l: ['Поставщик в ЕГРЮЛ', 'действует'] },
       { k: ['pay'], l: ['Оплата, п. 2.2', 'по регламенту'] },
@@ -210,9 +233,10 @@ window.HP_DOCS = [
     ],
     role: 'Юрист',
     hum: ['проверяет поставщика по ЕГРЮЛ', 'сверяет оплату и подсудность с регламентом', 'сверяет неустойки с регламентом', 'составляет протокол разногласий'],
+    humK: [['inn'], ['pay', 'court'], ['pen61', 'pen'], ['pen']],
     fin: 'неустойка за просрочку оплаты выше регламента',
     res: {
-      t: 'Неустойка за просрочку оплаты —', big: '0,5 % в день', cap: 'Для поставщика — 0,1 %, не более 5 %',
+      t: 'Неустойка покупателя выше регламента', big: 'в 5 раз', cap: 'Предел неустойки в проекте не установлен',
       src: 'регламент договорной работы',
       cmp: [['По регламенту', '0,1 % в день, не более 10 %'], ['В проекте', '0,5 % в день, без ограничения']],
       acts: ['Подготовлен протокол разногласий к п. 6.2', 'Протокол передан юристу на проверку']
@@ -244,12 +268,13 @@ window.HP_DOCS = [
     ],
     role: 'Специалист ВЭД',
     hum: ['ищет сертификат в реестре', 'сверяет изготовителя и модели с инвойсом', 'сверяет код с проектом ДТ', 'проверяет статус и срок действия'],
+    humK: [['num'], ['maker', 'product'], ['code'], ['term']],
     fin: 'сертификат прекращён 14.08.2026',
     res: {
-      t: 'Действие сертификата прекращено', big: '14.08.2026', cap: 'На бланке срок — по 31.08.2027',
+      t: 'Действие сертификата прекращено', big: '14.08.2026', cap: 'Подавать декларацию с ним нельзя',
       src: 'реестр Росаккредитации',
       cmp: [['Срок на бланке', 'по 31.08.2027'], ['Статус в реестре', 'прекращён 14.08.2026']],
-      acts: ['Проект ДТ не передан на подачу', 'Специалисту ВЭД: получить новый сертификат', 'Подготовлен запрос поставщику']
+      acts: ['Подача декларации остановлена', 'Специалисту ВЭД: нужен новый сертификат', 'Подготовлен запрос поставщику']
     },
     min: 10
   }

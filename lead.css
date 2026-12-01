@@ -1,0 +1,265 @@
+/* HyperPartner demo module v14 — the block under the scene: a PDF with growth points by a company INN, the facts about
+   the company above it and the footer of the page. Three looks (?lead=a|b|c → the class lead-a|lead-b|lead-c on .lead;
+   A is the markup of index.html, B and C are built by lead.js around the same form); the customer picks one.
+   Tokens, the .lead-card background and the keyframe spin live in module.css. Spacing goes in steps of 8 px.
+   Only transform and opacity move here: colours and borders change at once (criterion P1 of the audit). */
+.lead{margin-top:120px;scroll-margin-top:24px}
+.lead-card{padding:56px;border-radius:28px}
+.lead-card::before{inset:8px;border-radius:20px}
+.lead-card>*{position:relative;min-width:0}
+/* line icons: one stroke width at any icon size — the stroke does not scale with the box */
+.ic{display:block;width:24px;height:24px;flex:none;stroke-width:1.75}
+.ic *{vector-effect:non-scaling-stroke}
+.ld-h{font-size:clamp(32px,3vw,44px);font-weight:400;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.ld-p{margin-top:16px;max-width:34em;font-size:20px;line-height:1.45;color:var(--cream-2);text-wrap:pretty}
+
+/* ---------- the facts about the company: only what hyperpartner.ru says itself; on the paper, above the card ---------- */
+.trust{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 64px;align-items:end;margin-bottom:32px}
+.tr-k{font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep)}
+.tr-t{margin-top:8px;max-width:34em;font-size:20px;line-height:1.45;text-wrap:pretty}
+.tr-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tr-facts li{padding-top:16px;border-top:2px solid var(--forest)}
+.tr-facts b{display:block;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--forest);white-space:nowrap}
+.tr-facts span{display:block;margin-top:8px;color:var(--ink-2);text-wrap:pretty}
+.tr-c{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 32px;margin-top:8px}
+.tr-c a{display:inline-flex;align-items:center;min-height:44px;color:var(--mint-deep);font-weight:600;text-underline-offset:4px;white-space:nowrap}
+
+/* ---------- the form: shared by all three looks ---------- */
+.lf-f{display:grid;gap:8px}
+.lf-f+.lf-f{margin-top:8px}
+.fl-t{color:var(--cream-2)}
+.inp{display:block;width:100%;height:56px;padding:0 16px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.06);color:var(--cream);font-size:20px;outline:none}
+/* a placeholder is text too: on the lightest field (the B panel, the field in focus) cream-2 keeps it above 4.5:1 */
+.inp::placeholder{color:var(--cream-2);opacity:1}
+.inp:focus{border-color:rgba(39,180,153,.75);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(39,180,153,.16)}
+.inp.bad{border-color:var(--clay);box-shadow:0 0 0 4px rgba(203,122,82,.2)}
+.inn-box{position:relative;display:block}
+.inp-inn{padding-right:168px;letter-spacing:.06em}
+.inp-inn::placeholder{letter-spacing:0}
+/* the field answers while the digits are typed: how many are in, then — whether the control digit agrees */
+.inn-b{position:absolute;right:8px;top:50%;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--cream-2);font-size:16px;white-space:nowrap;transform:translateY(-50%);pointer-events:none}
+.inn-b svg{width:14px;height:14px}
+.inn-b.ok{background:rgba(39,180,153,.22);color:#9BE6D4}
+.inn-b.bad{background:rgba(203,122,82,.26);color:var(--peach)}
+.inn-b.off{display:none}
+/* the remarks: each field has its line reserved, so a remark never pushes the form down (the texts are one line at 320 px) */
+.etx{font-size:16px;line-height:24px;color:var(--peach)}
+.etx-f{min-height:24px}
+.lf-msg{min-height:24px;margin-top:8px}
+.lf-msg .etx:empty{display:none}
+/* the consent: a square of the card's own look; the whole line with its text is the 44 px zone of the tap */
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:8px;font-size:16px;line-height:1.4;color:var(--cream-2);cursor:pointer}
+.chk input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0;border:1.5px solid rgba(241,237,228,.62);border-radius:6px;background:rgba(255,255,255,.04);cursor:pointer}
+.chk input::after{content:"";width:14px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4.5 10.5l3.6 3.5 7.4-8' fill='none' stroke='%2327B499' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.chk input:checked{border-color:var(--mint-bright);background:rgba(39,180,153,.14)}
+.chk input:checked::after{opacity:1;transform:none}
+.chk input:focus-visible{outline:2px solid var(--mint-bright);outline-offset:3px}
+.chk input.bad{border-color:var(--peach)}
+/* the link of the policy: its own zone is the full 24 px of the line */
+.chk a{display:inline-block;line-height:24px;text-underline-offset:3px;white-space:nowrap}   /* «данных» never hangs alone on the second line */
+/* one look of the action on the page: the same pill, white and weight as the header button */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:16px;padding:0 32px;border-radius:var(--r-pill);background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;font-weight:600;white-space:nowrap;transition:transform .3s var(--ease),opacity .25s var(--ease)}
+.btn:hover{background:#fff;transform:translateY(-1px)}
+.btn[disabled]{opacity:.7;cursor:default}
+.safe{display:flex;align-items:flex-start;gap:8px;margin-top:16px;color:var(--cream-2)}
+.safe .ic{color:var(--mint-bright)}
+.safe span{text-wrap:balance}
+/* the trap for bots: out of sight and out of the tab order, but a part of the form */
+.hp-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+/* short captions: no single word left on the last line */
+.lb-step span,.lc-c,.lc-rt span,.mon-l span{text-wrap:pretty}
+/* after the start the form gives its place to the state of the request: each line says a different thing */
+.mon{display:none}
+.lead[data-state="sent"] .lf{display:none}
+.lead[data-state="sent"] .mon{display:block;animation:rowIn .45s var(--ease) both}
+.mon h3{font-size:24px;font-weight:600;line-height:1.25;text-wrap:balance;outline:none}
+.mon-l{display:grid;gap:16px;margin-top:24px}
+.mon-l li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:16px;align-items:start;line-height:1.35}
+.mon-l .ci{display:block;width:24px;height:24px;border-radius:var(--r-round)}
+.mon-l .now .ci{border:2px solid rgba(255,255,255,.22);border-top-color:var(--mint-bright);animation:spin .7s linear infinite}
+.mon-l .wait .ci{border:1.5px dashed rgba(255,255,255,.4)}
+.mon-l .wait{color:var(--cream-2)}
+.mon-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:16px}
+.mon-again{display:inline-flex;align-items:center;min-height:44px;color:var(--mint-bright);text-decoration:underline;text-underline-offset:4px}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- A: the document instead of a description — a sample sheet of the PDF beside the heading and the form ---------- */
+/* the right column (heading + form, or heading + the state after sending) stands in the middle of the sheet's height:
+   after sending it is lower than the sheet, and a hole under it is not wanted */
+.lead-a .lead-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pdf r";column-gap:64px;align-items:center}
+.la-r{grid-area:r;display:flex;flex-direction:column;gap:40px}
+.lead-a .ld-head{grid-area:head}
+.lead-a .lead-r{grid-area:form}
+.pdf-st{grid-area:pdf;align-self:center;position:relative;width:100%;max-width:496px;margin:0;padding:0 16px 16px 0}
+/* a sheet of the scene: Arial on white, a slight tilt, still; the second sheet peeks from under it */
+.pdf{position:relative;padding:32px;border-radius:4px;background:var(--sheet);box-shadow:var(--shadow-sheet);color:var(--ink);font-family:var(--font-doc);font-size:15px;line-height:1.4;letter-spacing:0;transform:rotate(-1deg)}
+.pdf-back{position:absolute;inset:16px 0 0 16px;padding:0;background:var(--paper);transform:rotate(1.5deg)}
+.pdf-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:2px solid var(--forest)}
+.pdf-top b{font-size:22px;line-height:1.2}
+.pdf-co{margin-top:16px}
+.pdf-co span{margin-right:8px;color:#4F4C46}
+.pdf-k{margin-top:24px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mint-deep)}
+.pdf-src{margin:8px 0 0}
+.pdf-src div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--hair)}
+.pdf-src dt{color:#4F4C46}
+.pdf-src dd{margin:0}
+.pdf-ideas{display:grid;gap:8px;margin-top:16px}
+.pdf-ideas li{position:relative;padding-left:16px}
+.pdf-ideas li::before{content:"";position:absolute;left:0;top:2px;width:4px;height:17px;border-radius:2px;background:var(--mint)}
+
+/* ---------- B: the path and one line — three steps with arrows, then one wide input panel ---------- */
+.lead-b .ld-head{max-width:800px}
+.lb-path{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);margin-top:40px}
+.lb-step{display:flex;flex-direction:column;gap:16px;padding:24px;border:1px solid rgba(255,255,255,.16);border-radius:16px}
+.lb-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-round);background:rgba(39,180,153,.18);color:var(--mint-bright)}
+.lb-step b{display:block;font-size:20px;font-weight:600;line-height:1.25}
+.lb-step span{display:block;margin-top:8px;color:var(--cream-2)}
+.lb-arr{display:grid;place-items:center;color:var(--mint-bright)}
+.lead-b .lead-r{margin-top:24px}
+/* one row: the INN, the e-mail, the button; labels, fields and remarks share the rows of the panel's grid */
+.lb-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;column-gap:16px;padding:24px;border-radius:20px;background:rgba(255,255,255,.08)}
+.lead-b .lf-f{display:contents}
+.lead-b .fl-t{margin-bottom:8px}
+.lead-b .etx-f{margin-top:8px}
+.lead-b .lf-inn .fl-t{grid-area:1/1}.lead-b .inn-box{grid-area:2/1}.lead-b .lf-inn .etx-f{grid-area:3/1}
+.lead-b .lf-mail .fl-t{grid-area:1/2}.lead-b .inp-mail{grid-area:2/2}.lead-b .lf-mail .etx-f{grid-area:3/2}
+.lead-b .btn{grid-area:2/3;width:auto;margin:0}
+.lead-b .lf-msg{grid-area:3/3}
+.lb-under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:8px;padding:0 24px}
+.lead-b .chk,.lead-b .safe{margin:0}
+.lead-b .mon{padding:24px;border-radius:20px;background:rgba(255,255,255,.08)}
+.lead-b .mon-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+
+/* ---------- C: tiles — the heading, three sources, the result, the form tile on the full height ---------- */
+/* the form column is wide enough for ten digits beside the INN badge (324 px of the field) */
+.lead-c .lead-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr);gap:16px;padding:32px}
+.tile{padding:32px;border-radius:16px;background:rgba(255,255,255,.06)}
+.lc-t{grid-column:1/4;display:flex;flex-direction:column;justify-content:flex-end}
+.lc-t .ld-p{margin-top:12px}
+.lc-s{display:flex;flex-direction:column;gap:24px}
+.lc-s .ic{width:32px;height:32px;color:var(--mint-bright)}
+.lc-w{display:block;font-size:28px;font-weight:600;line-height:1.15}
+.lc-c{display:block;margin-top:8px;color:var(--cream-2)}
+.lc-res{grid-column:1/4;display:flex;align-items:center;gap:24px;background:var(--mint-deep)}
+.lc-n{font-size:96px;font-weight:600;line-height:.85;letter-spacing:-.04em}
+.lc-rt b{display:block;font-size:28px;font-weight:600;line-height:1.15}
+.lc-rt span{display:block;margin-top:8px}
+/* the form tile is lower than the three rows of tiles: its content stands in the middle, not with a hole under it */
+.lc-f{grid-column:4;grid-row:1/4;display:flex;flex-direction:column;justify-content:center}
+
+/* ---------- the note after sending: in the flow under the card, so it covers nothing; it stays until it is closed ---------- */
+.toast{display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:16px;align-items:start;margin-top:16px;padding:16px 12px 20px 20px;border-radius:20px;background:var(--forest);color:var(--cream);opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.toast.on{opacity:1;transform:none}
+.toast[hidden]{display:none}
+.toast p{margin:4px 0 0}
+.toast-i{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-round);background:rgba(39,180,153,.24);color:var(--mint-bright)}
+.toast-i svg{width:20px;height:20px}
+.toast p>b{display:block;font-size:20px;line-height:1.25;font-weight:600}
+.toast span{display:block;margin-top:4px;line-height:1.4;color:var(--cream-2)}
+.toast .toast-m{color:var(--cream);font-weight:600;overflow-wrap:anywhere}
+.toast-x{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-round);color:var(--cream-2)}
+.toast-x:hover{background:rgba(255,255,255,.12);color:var(--cream)}
+.toast-x svg{width:16px;height:16px}
+
+/* ---------- the footer of the page: the name, the site, the policy, the year ---------- */
+.ftr{background:var(--forest);color:var(--cream)}
+.ftr-in{max-width:calc(var(--frame) + 2 * var(--gut));margin:0 auto;padding:32px var(--gut) 40px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 40px}
+.ftr .brand{display:inline-flex;align-items:center;min-height:44px}
+.ftr-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 32px}
+.ftr-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--cream);text-underline-offset:4px}
+.ftr-req,.ftr-y{font-size:16px;color:var(--cream-2)}
+.ftr-y{justify-self:end}
+
+/* ---------- widths ---------- */
+@media (min-width:1100px) and (max-width:1279px){
+  .lead-card{padding:48px}
+  .lead-a .lead-card{column-gap:48px}
+}
+/* C: below 1280 the form column would be too narrow for the INN with its badge — the form tile goes under the tiles
+   on the full width, its two fields side by side */
+@media (max-width:1279px){
+  .lead-c .lead-card{grid-template-columns:repeat(3,minmax(0,1fr));padding:32px}
+  .tile{padding:24px}
+  .lc-t,.lc-res{grid-column:1/-1}
+  .lc-f{grid-column:1/-1;grid-row:auto}
+  .lead-c .lf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+  .lead-c .lf>*{grid-column:1/-1}
+  .lead-c .lf>.lf-inn{grid-column:1}.lead-c .lf>.lf-mail{grid-column:2;margin-top:0}
+  .lc-w,.lc-rt b{font-size:24px}
+}
+@media (max-width:1099px){
+  .lead{margin-top:72px}
+  .lead-card{padding:40px;border-radius:24px}
+  .lead-a .lead-card{column-gap:40px}
+  /* B: the button leaves the row and takes its own full line under the two fields, the message under it */
+  .lead-b .btn{grid-area:4/1/5/3;margin-top:8px}
+  .lead-b .lf-msg{grid-area:5/1/6/3}
+  .lb-panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .lead-c .lead-card{padding:24px}
+  /* the header button: a 44 px zone of the tap on a tablet and a phone (the header is 56 px high) */
+  .btn-hdr{height:44px}
+}
+@media (max-width:899px){
+  .trust{grid-template-columns:minmax(0,1fr);gap:24px}
+  .tr-c{margin-top:0}
+  /* A: one column — the heading, the sheet, the form */
+  .lead-a .lead-card{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "form" "pdf";row-gap:40px}
+  .la-r{display:contents}
+  .pdf-st{justify-self:center}
+  /* B: three steps in a row would be five-line columns here — they stand in a column, the arrows point down;
+     the fields go one under another, so the INN badge never covers the digits */
+  .lb-path{grid-template-columns:minmax(0,1fr);margin-top:32px}
+  .lb-step{flex-direction:row;align-items:flex-start;gap:16px;padding:16px 24px 16px 16px}
+  .lb-arr{height:40px}
+  .lb-arr .ic{transform:rotate(90deg)}
+  .lb-panel{grid-template-columns:minmax(0,1fr)}
+  .lead-b .lf-mail .fl-t{grid-area:4/1;margin-top:8px}.lead-b .inp-mail{grid-area:5/1}.lead-b .lf-mail .etx-f{grid-area:6/1}
+  .lead-b .btn{grid-area:7/1;margin-top:16px}
+  .lead-b .lf-msg{grid-area:8/1}
+  .lead-b .mon-l{grid-template-columns:minmax(0,1fr);gap:16px}
+  /* C: the fields one under another for the same reason */
+  .lead-c .lf{display:block}
+  .lead-c .lf>.lf-mail{margin-top:8px}
+}
+@media (max-width:699px){
+  .lb-panel{padding:16px}
+  .lb-under{flex-direction:column;align-items:flex-start;gap:8px;padding:0 16px}
+  .lead-b .mon{padding:16px}
+  /* C: one column, a source tile reads as a line — the icon, then the word and what is taken */
+  .lead-c .lead-card{grid-template-columns:minmax(0,1fr)}
+  .lc-s{flex-direction:row;align-items:flex-start;gap:16px}
+  .ftr-in{grid-template-columns:minmax(0,1fr);gap:8px;padding:24px var(--gut) 32px}
+  .ftr-nav{justify-content:flex-start;flex-direction:column}
+  .ftr-y{justify-self:start}
+}
+/* a phone: the answer of the INN field stands under it in its own reserved row, the digits are never covered; the badge
+   carries the INN remark itself (the same words), so the row under the field does not grow when a remark comes */
+@media (max-width:560px){
+  .lead-card{padding:32px 24px}
+  .lead-card::before{inset:6px;border-radius:18px}
+  .lead-c .lead-card{padding:16px}
+  .tile{padding:24px 16px}
+  .inp-inn{padding-right:16px}
+  /* a block box: an empty inline one would add the descent of the line and the row would change its height */
+  .inn-b,.inn-b.off{position:static;display:flex;width:fit-content;margin-top:8px;transform:none}
+  .inn-b.off{visibility:hidden}
+  .lf-inn .etx-f{display:none}
+  .btn{font-size:18px}
+  .ld-p,.tr-t{font-size:18px}
+  .tr-facts{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pdf{padding:24px 16px}
+  .pdf-src div{grid-template-columns:minmax(0,1fr);gap:0}
+  .lc-n{font-size:80px}
+  .toast{grid-template-columns:minmax(0,1fr) 44px;padding:16px 8px 20px 16px}
+  .toast-i{display:none}
+}
+/* the narrowest phones: the logo (187 px at 15 px high) and «PDF по ИНН» do not fit 288 px side by side — the logo
+   gives way and takes what is left beside the button */
+@media (max-width:374px){
+  .hdr .brand{flex:0 1 auto;min-width:0}
+  .hdr .brand img{width:100%;max-width:187px;height:auto}
+  .btn-hdr{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .toast,.chk input::after,.btn{transition:none}
+}
