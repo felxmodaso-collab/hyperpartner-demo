@@ -4,189 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Человек или цифровой сотрудник — HyperPartner</title>
-<meta name="description" content="Интерактивное сравнение: специалист и цифровой сотрудник одновременно проверяют один документ. Цифровой сотрудник получает документ только после деперсонализации данных.">
-<meta property="og:title" content="Человек или цифровой сотрудник — HyperPartner">
-<meta property="og:description" content="Счёт на оплату, заказ из письма в 1С, акт сверки, договор поставки, сертификат соответствия. Цифровой сотрудник получает документ только после деперсонализации данных.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#16302B">
-<link rel="icon" type="image/png" href="favicon.png">
-<script>
-(function () {
-  /* entrance class before the first paint, so nothing flashes before the script runs */
-  if (!location.search && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
-  /* preload of the two font files; skipped on file:// where a CORS preload is always refused (local preview only) */
-  if (location.protocol === 'file:') return;
-  ['fonts/plexsans-400-cyrillic.woff2', 'fonts/plexsans-600-cyrillic.woff2'].forEach(function (h) {
-    var l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'font'; l.type = 'font/woff2'; l.href = h; l.crossOrigin = 'anonymous';
-    document.head.appendChild(l);
-  });
-})();
-</script>
+<title>Цифровой сотрудник проверяет документ за секунды — HyperPartner</title>
+<meta name="description" content="HyperPartner внедряет цифровых сотрудников: они сверяют счета, письма клиентов, акты сверки, договоры и сертификаты с 1С, реестрами и регламентом компании. Персональные данные закрываются до проверки.">
+<meta name="theme-color" content="#06100D">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/plexsans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="plex.css">
-<link rel="stylesheet" href="onec.css">
-<link rel="stylesheet" href="forms.css">
-<link rel="stylesheet" href="module.css">
-<link rel="stylesheet" href="lead.css">
-<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="https://hyperpartner.ru/"><img src="logo/hyperpartner-logo-on-dark.svg" alt="HyperPartner" width="2481" height="199"></a>
-    <a class="btn-hdr" href="#lead" data-lead><span class="l">Получить PDF по&nbsp;ИНН</span><span class="s">PDF по&nbsp;ИНН</span></a>
-  </div>
+<header class="top">
+  <a class="logo" href="https://hyperpartner.ru/" aria-label="HyperPartner"><img src="logo/hyperpartner-logo-on-dark.svg" alt="HyperPartner" width="212" height="17"></a>
+  <a class="cta" href="#lead" data-lead>PDF с&nbsp;точками роста</a>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <p class="eyb"><span>Сравнение в&nbsp;реальном времени</span></p>
-    <h1><span class="ln">Человек или цифровой сотрудник:</span> <span class="ln"><em>кто быстрее справится с&nbsp;документом?</em></span></h1>
-    <p class="sub">Выберите отдел и&nbsp;документ. <span class="x">Цифровой сотрудник получает документ только после деперсонализации данных.</span></p>
-  </div>
+<main>
+  <section class="hero" id="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
 
-  <div class="demo">
-    <!-- a department and its document: one control, the chosen plate slides -->
-    <div class="seg-wrap"><div class="seg" id="tabs" role="tablist" aria-label="Отдел и документ"></div></div>
+    <div class="stage" id="stage">
+      <div class="intro">
+        <h1>Цифровой сотрудник проверяет документ <em>за&nbsp;секунды</em></h1>
+        <p class="sub">HyperPartner внедряет цифровых сотрудников: они сверяют документы с&nbsp;1С, реестрами и&nbsp;регламентом компании. Персональные данные закрываются до&nbsp;проверки.</p>
+      </div>
 
-    <!-- the scene: one pedestal; the race on top, the path of the document under it, the document on the left, the robot's work on the right — every place is fixed -->
-    <!-- the one panel of the tab list: the script names it by the chosen tab (aria-labelledby) -->
-    <section class="scene" id="scene" role="tabpanel" aria-labelledby="tab0" tabindex="0" data-phase="idle">
-      <!-- the path of the document: it arrives, its personal data are depersonalised, and only then the digital employee gets it -->
-      <ol class="flow" id="flow" aria-label="Путь документа">
-        <li data-s="1"><i></i><span>Входящий документ</span></li>
-        <li data-s="2"><i></i><span>Деперсонализация данных</span><small></small></li>
-        <li data-s="3"><i></i><span>Цифровой сотрудник</span></li>
-      </ol>
+      <div class="tabs" role="tablist" aria-label="Отдел и документ" id="tabs"></div>
 
-      <div class="race" id="race">
-        <div class="lane hum" id="laneH">
-          <i class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="currentColor"/></svg></i>
-          <p class="who"><b id="hN">Бухгалтер</b><span id="hS"></span></p>
-          <b class="tm" id="hT"></b>
-          <i class="tr"><i id="hB"></i></i>
-        </div>
-        <div class="lane bot" id="laneB">
-          <i class="av"><img src="logo/hyperpartner-mark-on-dark.svg" alt="" width="206" height="199"></i>
-          <p class="who"><b>Цифровой сотрудник</b><span id="bS" aria-live="polite"></span></p>
-          <b class="tm" id="bT"></b>
-          <i class="tr"><i id="bB"></i></i>
-          <button type="button" class="again" id="again" aria-label="Повторить разбор" title="Повторить"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4M14.2 3v3.2H11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повторить</span></button>
+      <div class="slot" id="slot">
+        <div class="hit" id="hit" role="img" aria-label="Пять документов на стеклянных листах вокруг ядра: выбранный документ обращён к зрителю"></div>
+        <div class="fallback" id="fallback" aria-hidden="true"></div>
+        <!-- one line under the object: the stage while it runs, the finding (phone) or the times of the stages (desktop) when it is done -->
+        <div class="under" id="under">
+          <p class="stg" id="stg" aria-live="polite"><i></i><span id="stgT"></span></p>
+          <p class="fin" id="fin" aria-hidden="true"><span id="finT"></span><b id="finBig"></b><small id="finCap"></small></p>
+          <p class="sum" id="sum"><span id="sumT"></span><button class="again2" id="again2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Повторить</button></p>
         </div>
       </div>
 
-      <div class="stage" id="stage">
-        <div class="col-doc" id="colDoc">
-          <div class="sheet-scroll" id="sheetScroll">
-            <div class="sheetbox" id="sheetBox">
-              <div class="sheet" id="sheet">
-                <div class="doc" id="doc"></div>
-                <i class="beam" id="beam" aria-hidden="true"></i>
-              </div>
-              <!-- the line on the sheet while its personal data are being covered: names the process, blinks, then says it is done -->
-              <div class="hud" id="hud" aria-hidden="true">
-                <i class="hud-i"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ok" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
-                <p><b id="hudT"></b><span id="hudS"></span></p>
-              </div>
-              <!-- the person works on the sheet itself: his named cursor reads it slowly -->
-              <i class="sel" id="sel" aria-hidden="true"></i>
-              <div class="cur" id="cur" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M3 2.5v18.2l4.9-4.5 3.2 7.3 3.3-1.5-3.2-7.1h6.6z" fill="#1E1D1A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="curT"></b></div>
-            </div>
+      <article class="card human" id="human" aria-label="Человек">
+        <p class="who" id="humWho"></p>
+        <p class="clock"><span class="num" id="humClock">0:00</span><small id="humOf"></small></p>
+        <p class="st" id="humSt"></p>
+        <i class="bar" aria-hidden="true"><b id="humBar"></b></i>
+      </article>
+
+      <div class="rcol">
+        <article class="card robot" id="robot" aria-label="Цифровой сотрудник">
+          <p class="who">Цифровой сотрудник</p>
+          <p class="clock"><span class="num" id="robClock">0,0&nbsp;с</span></p>
+          <p class="st" id="robSt"></p>
+          <button class="again" id="again" type="button" aria-label="Повторить разбор" title="Повторить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </article>
+        <div class="report" id="report" aria-live="polite">
+          <ul class="checks" id="checks"></ul>
+          <div class="res" id="res">
+            <p class="res-t" id="resT"></p>
+            <p class="res-big" id="resBig"></p>
+            <p class="res-cap" id="resCap"></p>
+            <a class="res-go" href="#lead" data-lead><span>Получить PDF с&nbsp;точками роста</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
-        <!-- the robot's work: one forest card for every document — the checks, the 1C order for the mail, the result -->
-        <aside class="engine" id="engine">
-          <!-- a phone: the card is a sheet over the document; its handle names the step and lets the whole document be seen -->
-          <button type="button" class="e-peek" id="ePeek" aria-expanded="true"><b id="ePeekT"></b><span class="a">Весь документ</span><span class="b">К&nbsp;проверке</span></button>
-          <p class="e-acc" id="eAcc"></p>
-          <p class="sr" id="eSt" aria-live="polite"></p>
-          <ul class="log" id="log"></ul>
-          <div class="onec-box" id="onecBox"><div class="onec" id="onec"></div></div>
-          <div class="res" id="res"></div>
-        </aside>
       </div>
-    </section>
-  </div>
-
-  <!-- one wide forest card: a PDF with growth points by a company INN. The markup below is look A and a working form
-       without JavaScript; lead.js improves it (INN check, badge, state, note) and for ?lead=b|c moves the same fields
-       into its own look, so the customer picks one by pictures. -->
-  <section class="lead" id="lead" data-state="ask" aria-labelledby="leadH">
-    <!-- facts about the company: only what hyperpartner.ru (the main page and /platform/) says itself -->
-    <div class="trust">
-      <div class="tr-who">
-        <p class="tr-k">О компании</p>
-        <p class="tr-t">HyperPartner — цифровые сотрудники для&nbsp;бизнеса. ООО&nbsp;«Хайперпартнер», аккредитованная ИТ-компания в&nbsp;реестре Минцифры России.</p>
-      </div>
-      <ul class="tr-facts">
-        <li><b>1,2 млн часов</b><span>ручного труда перевели на&nbsp;агентов в&nbsp;рамках одного холдинга</span></li>
-        <li><b>Более 20</b><span>штатных инженеров и&nbsp;аналитиков</span></li>
-      </ul>
-      <p class="tr-c"><a href="mailto:info@hyperpartner.ru">info@hyperpartner.ru</a><a href="tel:+79858239815">+7&nbsp;(985)&nbsp;823-98-15</a><a href="https://hyperpartner.ru/">hyperpartner.ru</a></p>
     </div>
-    <div class="lead-card">
-      <figure class="pdf-st" aria-label="Пример PDF: точки роста компании"><div class="pdf pdf-back" aria-hidden="true"></div><div class="pdf">
-        <p class="pdf-top"><b>Точки роста</b></p>
-        <p class="pdf-co"><span>Компания</span> ООО&nbsp;«Пример»</p>
-        <p class="pdf-k">Открытые источники</p>
-        <dl class="pdf-src">
-          <div><dt>Вакансии</dt><dd>Ищут операторов на&nbsp;ввод первичных документов</dd></div>
-          <div><dt>Отзывы</dt><dd>Клиенты пишут о&nbsp;путанице в&nbsp;заказах</dd></div>
-          <div><dt>Отчётность</dt><dd>Выручка растёт, численность прежняя</dd></div>
-        </dl>
-        <p class="pdf-k">Пять идей автоматизации</p>
-        <ul class="pdf-ideas">
-          <li>Первичные документы в&nbsp;1С без&nbsp;ручного ввода</li>
-          <li>Сверка счетов поставщиков с&nbsp;заказами</li>
-          <li>Акты сверки: расхождения сразу видны</li>
-          <li>Заказы из&nbsp;писем клиентов — в&nbsp;1С</li>
-          <li>Проверка договоров по&nbsp;регламенту</li>
+
+    <svg class="leader" id="leader" aria-hidden="true"><path id="leaderP" fill="none"/><circle id="leaderD" r="3.5"/></svg>
+  </section>
+
+  <section class="lead" id="lead">
+    <div class="lead-in">
+      <div class="lead-copy">
+        <h2>Получите PDF с&nbsp;точками роста вашей компании</h2>
+        <p>Цифровые сотрудники соберут сведения из&nbsp;открытых источников&nbsp;— вакансии, отзывы, отчётность&nbsp;— и&nbsp;предложат пять идей автоматизации под ваши процессы.</p>
+        <ul class="facts">
+          <li><b>1,2&nbsp;млн часов</b><span>ручного труда перевели на&nbsp;цифровых сотрудников в&nbsp;одном холдинге</span></li>
+          <li><b>Более 20</b><span>штатных инженеров и&nbsp;аналитиков</span></li>
         </ul>
-      </div></figure>
-      <div class="la-r">
-        <div class="ld-head"><h2 class="ld-h" id="leadH">Получите PDF с&nbsp;точками роста вашей компании</h2><p class="ld-p">Наши цифровые сотрудники соберут сведения о&nbsp;компании из&nbsp;открытых источников и&nbsp;предложат пять идей автоматизации — под&nbsp;ваши процессы.</p></div>
-        <div class="lead-r">
-          <!-- action: an empty HP_CONFIG.leadEndpoint keeps the demo mode — without JavaScript the form is shown and filled,
-               but «javascript:» goes nowhere; when the customer's /submit is up, its address goes here too (see HP_CONFIG) -->
-          <form class="lf" id="leadForm" method="post" action="javascript:void(0)" accept-charset="utf-8">
-            <div class="lf-f lf-inn"><label class="fl-t" for="inn">ИНН вашей компании</label>
-              <span class="inn-box"><input class="inp inp-inn" id="inn" name="inn" type="text" inputmode="numeric" autocomplete="off" required minlength="10" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" title="ИНН компании — 10 цифр, ИП — 12" placeholder="10 цифр" enterkeyhint="next" aria-describedby="innE"><i class="inn-b off" id="innB" aria-live="polite"></i></span>
-              <p class="etx etx-f" id="innE"></p></div>
-            <div class="lf-f lf-mail"><label class="fl-t" for="mail">Рабочая почта</label>
-              <input class="inp inp-mail" id="mail" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
-              <p class="etx etx-f" id="mailE"></p></div>
-            <label class="chk" for="agree"><input type="checkbox" id="agree" name="consent" value="1" required aria-describedby="agreeE"><span>Согласен на&nbsp;обработку <a id="pol" data-pol href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">персональных данных</a></span></label>
-            <div class="lf-msg"><p class="etx" id="agreeE"></p><p class="etx" id="sendE" role="alert"></p></div>
-            <button class="btn" type="submit"><span>Получить PDF по&nbsp;ИНН</span></button>
-            <p class="safe"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.6v5.4c0 4.5-2.9 8-7 9.5-4.1-1.5-7-5-7-9.5V5.6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/></svg><span>Без обязательств с&nbsp;вашей стороны и&nbsp;без&nbsp;спама с&nbsp;нашей</span></p>
-            <!-- the customer's /submit wants a name: without JavaScript it gets this line, with it — «ИНН <digits>» -->
-            <input type="hidden" name="name" value="Заявка по ИНН с демо-страницы">
-            <!-- a trap for bots: people never see it, /submit silently drops a request where it is filled -->
-            <div class="hp-trap" aria-hidden="true"><label>Не заполняйте <input type="text" name="company_extra" tabindex="-1" autocomplete="off"></label></div>
-          </form>
-          <div class="mon" id="mon" role="status"></div>
+      </div>
+
+      <figure class="pdf" aria-label="Пример PDF: точки роста компании">
+        <div class="pdf-sheet">
+          <p class="pdf-k"><b>Точки роста</b><span>пример</span></p>
+          <p class="pdf-co">ООО «Пример»</p>
+          <dl>
+            <div><dt>Вакансии</dt><dd>Ищут операторов на&nbsp;ввод первичных документов</dd></div>
+            <div><dt>Отзывы</dt><dd>Клиенты пишут о&nbsp;путанице в&nbsp;заказах</dd></div>
+            <div><dt>Отчётность</dt><dd>Выручка растёт, численность прежняя</dd></div>
+          </dl>
+          <p class="pdf-h">Пять идей автоматизации</p>
+          <ul class="pdf-ideas" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ul>
         </div>
+      </figure>
+
+      <div class="lead-card" id="leadCard" data-state="ask">
+        <form class="lf" id="leadForm" method="post" action="javascript:void(0)" accept-charset="utf-8" novalidate>
+          <div class="f">
+            <label for="inn">ИНН вашей компании</label>
+            <div class="inn-box"><input id="inn" name="inn" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="10 цифр" aria-describedby="innE"><b class="inn-b" id="innB" aria-hidden="true"></b></div>
+            <p class="err" id="innE"></p>
+          </div>
+          <div class="f">
+            <label for="mail">Рабочая почта</label>
+            <input id="mail" name="email" type="email" placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
+            <p class="err" id="mailE"></p>
+          </div>
+          <label class="chk" for="agree"><input type="checkbox" id="agree" name="consent" value="1" aria-describedby="agreeE"><span>Согласен на&nbsp;обработку <a id="pol" href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">персональных данных</a></span></label>
+          <p class="err" id="agreeE"></p>
+          <button class="btn" type="submit"><span>Получить PDF</span></button>
+          <p class="err" id="sendE" role="alert"></p>
+          <p class="safe">Без обязательств с&nbsp;вашей стороны и&nbsp;без спама с&nbsp;нашей</p>
+          <input type="hidden" name="name" value="Заявка по ИНН с демо-страницы">
+          <div class="trap" aria-hidden="true"><label>Не заполняйте <input type="text" name="company_extra" tabindex="-1" autocomplete="off"></label></div>
+        </form>
+        <div class="sent" id="sent" role="status"></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="ftr">
-  <div class="ftr-in">
-    <a class="brand" href="https://hyperpartner.ru/"><img src="logo/hyperpartner-logo-on-dark.svg" alt="HyperPartner" width="2481" height="199" loading="lazy"></a>
-    <p class="ftr-req">ООО&nbsp;«Хайперпартнер» · ИНН&nbsp;9714079940 · ОГРН&nbsp;1257700373314</p>
-    <nav class="ftr-nav" aria-label="Ссылки компании"><a href="https://hyperpartner.ru/">hyperpartner.ru</a><a data-pol href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></nav>
-    <p class="ftr-y">© 2026 HyperPartner</p>
-  </div>
+<footer class="foot">
+  <p>HyperPartner&nbsp;— цифровые сотрудники для бизнеса. ООО «Хайперпартнер», аккредитованная ИТ-компания в&nbsp;реестре Минцифры России.</p>
+  <p>ИНН 9714079940 · ОГРН 1257700373314 · <a href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
 </footer>
 
-<div class="flies" id="flies" aria-hidden="true"></div>
+<script src="vendor/gsap.min.js"></script>
 <script src="data.js"></script>
-<script src="onec.js"></script>
-<script src="forms.js"></script>
-<script src="module.js"></script>
-<script src="lead.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
