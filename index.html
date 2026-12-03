@@ -11,6 +11,8 @@
 <link rel="preload" href="fonts/plexsans-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="plex.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="sections.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
 <body>
@@ -25,53 +27,55 @@
 </header>
 
 <main>
-  <!-- ============ the figure: one pinned screen, the scroll of the page goes through five documents ============ -->
+  <!-- ============ the first screen: the words, the documents, and the deck — the figure on its stage with the conclusion beside it.
+       On a wide screen it is pinned and the scroll of the page goes through the five documents ============ -->
   <section class="hero" id="hero">
     <div class="pin" id="pin">
-      <div class="hero-in">
-        <div class="copy">
-          <p class="eyebrow">Цифровые сотрудники HyperPartner</p>
-          <h1 aria-label="Цифровые сотрудники проверяют счета, акты и договоры за секунды">
+      <div class="hx">
+        <div class="hx-copy">
+          <p class="hx-kicker">Проверка входящих документов</p>
+          <h1 class="hx-title" aria-label="Цифровые сотрудники проверяют счета, акты и договоры за секунды">
             <span class="ln"><span>Цифровые сотрудники</span></span>
             <span class="ln"><span>проверяют счета, акты</span></span>
             <span class="ln"><span>и&nbsp;договоры <em>за&nbsp;секунды</em></span></span>
           </h1>
-          <p class="sub rv">Сверяют документы с&nbsp;1С, ЭДО, реестрами и&nbsp;регламентом. Данные людей закрываются до&nbsp;проверки (152-ФЗ).</p>
-          <div class="cta-row rv">
-            <a class="btn-main" href="#lead" data-lead>Получить PDF с&nbsp;точками роста</a>
+          <p class="hx-sub rv">Сверяют документы с&nbsp;1С, ЭДО, реестрами и&nbsp;регламентом. Персональные данные закрываются до&nbsp;проверки (152-ФЗ).</p>
+          <div class="hx-cta rv">
+            <a class="hx-btn" href="#lead" data-lead><span>Получить PDF с&nbsp;точками роста</span></a>
             <p>По&nbsp;ИНН&nbsp;— пять идей автоматизации</p>
           </div>
-          <div class="docs rv" id="docs" role="tablist" aria-label="Документ и отдел"></div>
+          <div class="nav rv" id="docs" role="tablist" aria-label="Документ и отдел"></div>
         </div>
 
-        <div class="stage" id="stage">
-          <canvas id="gl" aria-hidden="true"></canvas>
-          <div class="slot" id="slot">
-            <div class="hit" id="hit" role="img" aria-label="Фигура, которая меняет форму под документ: на грани, обращённой к зрителю, частицы складываются в выбранный документ"></div>
-            <div class="fallback" id="fallback" aria-hidden="true"></div>
-            <!-- two lines of real data beside the anomaly -->
-            <div class="call" id="call"><p><span id="p0l"></span><b id="p0v"></b></p><p><span id="p1l"></span><b id="p1v"></b></p></div>
-          </div>
-          <p class="scroll" id="scrollHint"><span>Прокрутка меняет документ</span><i class="segs" id="segs"><b></b><b></b><b></b><b></b><b></b></i></p>
-          <svg class="leader" id="leader" aria-hidden="true"><path id="leaderP" fill="none"/><circle id="leaderD" r="4"/></svg>
-        </div>
-
-        <aside class="verdict" id="verdict" aria-live="polite">
-          <button class="again" id="again" type="button" aria-label="Повторить" title="Повторить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <p class="v-who">Цифровой сотрудник</p>
-          <p class="v-time"><span id="robClock"></span><small id="humLine"></small></p>
-          <ul class="v-checks" id="checks"></ul>
-          <div class="v-res" id="vres">
-            <i class="v-bar" id="vBar" aria-hidden="true"></i>
-            <p class="v-stage" id="vStage"></p>
-            <div class="v-out">
-              <p class="v-act" id="vAct"></p>
-              <p class="v-big" id="vBig"></p>
-              <p class="v-badge" id="vBadge" hidden></p>
-              <p class="v-note" id="vNote"></p>
+        <div class="deck" id="deck">
+          <div class="deck-stage" id="stage">
+            <canvas id="gl" aria-hidden="true"></canvas>
+            <div class="deck-slot" id="slot">
+              <div class="hit" id="hit" role="img" aria-label="Фигура, которая меняет форму под документ: на грани, обращённой к зрителю, частицы складываются в выбранный документ"></div>
+              <div class="fallback" id="fallback" aria-hidden="true"></div>
+              <!-- two lines of real data beside the anomaly -->
+              <div class="chip" id="call"><p><span id="p0l"></span><b id="p0v"></b></p><p><span id="p1l"></span><b id="p1v"></b></p></div>
             </div>
+            <p class="deck-hint" id="scrollHint"><span>Прокрутка меняет документ</span><i class="segs" id="segs"><b></b><b></b><b></b><b></b><b></b></i></p>
+            <svg class="deck-leader" id="leader" aria-hidden="true"><path id="leaderP" fill="none"/><circle id="leaderD" r="3.5"/></svg>
           </div>
-        </aside>
+
+          <aside class="deck-res" id="verdict" aria-live="polite">
+            <div class="r-head">
+              <p class="r-who">Цифровой сотрудник</p>
+              <button class="r-again" id="again" type="button" aria-label="Повторить" title="Повторить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v3.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <p class="r-time"><span id="robClock"></span><small id="humLine"></small></p>
+            <div class="r-prog" aria-hidden="true"><i class="r-bar" id="vBar"></i></div>
+            <p class="r-stage" id="vStage"></p>
+            <ul class="r-checks" id="checks"></ul>
+            <div class="r-out" id="vres">
+              <p class="r-act" id="vAct"></p>
+              <p class="r-big-row"><span class="r-big" id="vBig"></span><span class="r-badge" id="vBadge" hidden></span></p>
+              <p class="r-note" id="vNote"></p>
+            </div>
+          </aside>
+        </div>
       </div>
     </div>
   </section>
@@ -128,7 +132,7 @@
   <section class="lead" id="lead">
     <div class="wrap lead-in">
       <div class="lead-copy">
-        <p class="eyebrow rv">Ваша компания</p>
+        <p class="eyebrow rv">Запрос по&nbsp;ИНН</p>
         <h2 class="rv">Получите PDF с&nbsp;точками роста вашей компании</h2>
         <p class="rv">Цифровые сотрудники соберут сведения из&nbsp;открытых источников&nbsp;— вакансии, отзывы, отчётность&nbsp;— и&nbsp;предложат пять идей автоматизации под ваши процессы.</p>
       </div>

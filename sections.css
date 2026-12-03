@@ -1,0 +1,127 @@
+/* HyperPartner demo v20 — the sections under the first screen, in the same language as its deck.
+
+   One finish for every dark plate (the three steps, the panel of sources, the card of the request): the forest
+   gradient with a mint glow from a corner, a hairline of light along the edge, a soft long shadow. The small scenes of
+   the steps are the sheets of the figure in miniature: a dark sheet with a lit edge, two more behind it, round marks.
+   The request: white fields, one mint button — the same one as on the first screen. */
+
+:root{--plate:radial-gradient(110% 80% at 78% -6%,rgba(39,180,153,.26),transparent 60%),radial-gradient(70% 60% at -6% 108%,rgba(203,122,82,.10),transparent 62%),linear-gradient(165deg,#1C3D35 0%,#16302B 42%,#0D1F1B 100%);
+  --plate-edge:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.10);--plate-shadow:0 44px 80px -48px rgba(22,48,43,.85)}
+
+/* ---------- headings of the sections ---------- */
+.eyebrow{font-size:12px;letter-spacing:.16em}
+.sec-head,.src-head{gap:16px}
+h2{font-size:clamp(30px,8.1vw,36px);text-wrap:balance}
+@media (min-width:700px){ h2{font-size:clamp(36px,4.6vw,44px)} }
+@media (min-width:1100px){ h2{font-size:clamp(38px,3.6vw,52px)} .lead h2{font-size:clamp(34px,3vw,46px)} }
+
+/* ---------- the three steps ---------- */
+.step{border-radius:24px;box-shadow:var(--plate-shadow),var(--plate-edge);row-gap:0}
+.step:nth-child(1){background:var(--plate)}
+.step:nth-child(2){background:radial-gradient(90% 70% at 84% -8%,rgba(184,245,228,.34),transparent 60%),linear-gradient(160deg,#2ABBA0 0%,#1F9C84 38%,#14695A 100%);box-shadow:0 44px 80px -48px rgba(22,115,95,.9),var(--plate-edge)}
+.step:nth-child(3){background:radial-gradient(90% 70% at 84% -8%,rgba(251,217,194,.36),transparent 60%),linear-gradient(160deg,#DC8E63 0%,#CB7A52 40%,#9E4E2A 100%);box-shadow:0 44px 80px -48px rgba(163,82,45,.9),var(--plate-edge)}
+.step-k{font-size:12px;letter-spacing:.16em;color:rgba(241,237,228,.74)}
+.step h3{margin-top:10px;font-weight:500;font-size:24px;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}
+.step h3+p,.step p:last-child{font-size:18px;line-height:1.45;letter-spacing:-.005em;color:rgba(241,237,228,.88)}
+.step:nth-child(2) h3+p,.step:nth-child(2) p:last-child,.step:nth-child(3) h3+p,.step:nth-child(3) p:last-child{color:rgba(255,255,255,.92)}
+@media (min-width:1100px){
+  .steps{align-items:stretch}
+  /* the label, the name, the scene and the words of the three steps stand on common lines */
+  @supports (grid-template-rows:subgrid){ .steps{grid-template-rows:auto auto auto 1fr} .step{grid-row:span 4;grid-template-rows:subgrid;min-height:0} .step .mini{align-self:center} .step p:last-child{align-self:start} }
+}
+@media (min-width:1100px){
+  .step{padding:36px 36px 40px}
+  .step h3{font-size:26px}
+}
+@media (min-width:1280px){ .step{border-radius:28px} }
+
+/* the scene: a sheet of the figure in miniature */
+.step .mini,.mini{--b:12px;--edge:#4FE0BD;--edge2:#2B9C83;--edge3:#1F6F5E;position:relative;isolation:isolate;overflow:visible;gap:4px;padding:18px 20px;margin:26px 18px 26px 0;border-radius:12px;background:none;box-shadow:none}
+/* one layer draws the whole pile: the face of the front sheet, its lit edge, then two sheets behind it with their edges */
+.mini::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(165deg,#1D463C 0%,#12302A 55%,#0C211C 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),9px -7px 0 0 #123029,13px -6px 0 0 var(--edge2),18px -14px 0 0 #0F2823,22px -13px 0 0 var(--edge3),0 26px 36px -18px rgba(4,12,10,.8)}
+.step:nth-child(2) .mini{--edge:#B8F5E4;--edge2:#7DDCC4;--edge3:#4FBDA4}
+.step:nth-child(3) .mini{--edge:#FBD9C2;--edge2:#EFB392;--edge3:#D9906B}
+.mini i{border-radius:50%;background:rgba(150,196,182,.34);transform:scale(.26);box-shadow:none}
+.mini i.k,.mini i.l{background:#ECE6D6;transform:scale(.6);box-shadow:none}
+.mini i.l{opacity:.55}
+.mini[data-mini=dep] i.p{border-radius:3px;background:#040B09;transform:scale(1.36,.74);box-shadow:none}
+.mini[data-mini=chk] i.m{background:#5FE8C8;transform:scale(.7);box-shadow:0 0 9px rgba(95,232,200,.75)}
+.mini[data-mini=fnd] i.k{opacity:.42}
+.mini[data-mini=fnd] i.f{opacity:1;background:#F5946A;transform:scale(.84) translateY(-3px);box-shadow:0 0 10px rgba(245,148,106,.7)}
+/* a tablet: the steps go one under another, the scene on the left of the words */
+@media (min-width:700px) and (max-width:1099px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:36px;min-height:0;padding:30px 32px 32px}
+  .step .mini{grid-column:1;grid-row:1 / 4;align-self:center;margin:14px 22px 0 0}
+  .step-k,.step h3,.step p:last-child{grid-column:2}
+  .step h3+p,.step p:last-child{margin-top:12px;max-width:none}
+}
+
+/* ---------- the panel of sources ---------- */
+.sources>.wrap::before{background:var(--plate);box-shadow:var(--plate-shadow),var(--plate-edge)}
+.belt-row li{border:0;background:rgba(8,20,17,.5);box-shadow:inset 0 0 0 1px rgba(123,232,205,.26);font-weight:500;letter-spacing:-.01em}
+.belt-row li i{background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.18),0 0 12px rgba(52,199,167,.7)}
+.facts{border-top-color:rgba(241,237,228,.10)}
+.facts b{letter-spacing:-.035em}
+.facts li{align-content:start}
+.facts span{line-height:1.42;color:rgba(241,237,228,.66)}
+@media (min-width:700px){
+  .facts{gap:0}
+  .facts li{padding:0 28px}
+  .facts li:first-child{padding-left:0}
+  .facts li+li{border-left:1px solid rgba(241,237,228,.10)}
+}
+@media (min-width:1280px){ .sources>.wrap::before{border-radius:28px} }
+
+/* ---------- the request ---------- */
+.lead-card{border-radius:24px;background:var(--plate);box-shadow:var(--plate-shadow),var(--plate-edge)}
+@media (min-width:1280px){ .lead-card{border-radius:28px;padding:34px 32px 30px} }
+.lf{gap:16px}
+.f{gap:8px}
+.f label{font-size:18px;letter-spacing:-.01em;color:rgba(241,237,228,.86)}
+/* the fields: dark glass with a hairline, as the controls of the site on its dark panels */
+.f input{height:58px;padding:0 18px;border:0;border-radius:14px;background:rgba(6,16,13,.55);color:#F5F2EA;font-size:19px;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px rgba(241,237,228,.18);transition:box-shadow .3s var(--ease),background .3s var(--ease)}
+.f input::placeholder{color:rgba(241,237,228,.38)}
+.f input:hover{box-shadow:inset 0 0 0 1px rgba(241,237,228,.30)}
+.f input:focus{outline:none;background:rgba(6,16,13,.72);box-shadow:inset 0 0 0 1.5px #34C7A7,0 0 0 4px rgba(52,199,167,.16)}
+.f input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #EDA27C}
+.inn-box input{letter-spacing:.03em}
+.inn-b{color:rgba(241,237,228,.55)}
+.inn-b.ok{color:#7BE8CD;font-weight:500}
+.inn-b.bad{color:#EDA27C;font-weight:500}
+.chk{align-items:center;gap:12px;color:rgba(241,237,228,.78)}
+.chk input{appearance:none;-webkit-appearance:none;display:grid;place-content:center;width:24px;height:24px;border-radius:8px;background:rgba(241,237,228,.06);box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.42);cursor:pointer;transition:background .25s var(--ease),box-shadow .25s var(--ease)}
+.chk input::after{content:"";width:11px;height:6px;margin-top:-3px;border-left:2px solid #0B1815;border-bottom:2px solid #0B1815;transform:rotate(-45deg) scale(0);transition:transform .25s var(--ease)}
+.chk input:checked{background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.16)}
+.chk input:checked::after{transform:rotate(-45deg) scale(1)}
+.chk input:focus-visible{outline:2px solid #7BE8CD;outline-offset:3px}
+/* the one white pill of the dark card — the button of the site's result card */
+.lf .btn{display:flex;align-items:center;justify-content:center;gap:12px;height:58px;margin-top:2px;color:var(--ink);font-size:18px;letter-spacing:-.01em;background:#FFFEFB;box-shadow:0 16px 28px -18px rgba(4,12,10,.9);transition:transform .35s var(--ease),background .35s var(--ease)}
+.lf .btn:hover{background:#E6F5EF}
+.lf .btn span::after{content:none}
+.lf .btn::after{content:"";width:9px;height:9px;color:var(--mint-d);border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--ease)}
+.lf .btn:hover::after{transform:translateX(4px) rotate(45deg)}
+.safe{color:rgba(241,237,228,.62);text-wrap:balance}
+.chk span{text-wrap:balance}
+.pdf-sheet{border-radius:8px;box-shadow:0 1px 0 rgba(22,48,43,.08),0 34px 60px -30px rgba(22,48,43,.5),14px -10px 0 -4px #EFEAE0,0 0 0 1px rgba(22,48,43,.04)}
+
+/* ---------- the header: the outlined pill of the site ---------- */
+.top .cta{background:none;box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.72);color:#F5F2EA;transition:background .35s var(--ease),color .35s var(--ease)}
+.top .cta:hover{background:#F5F2EA;color:var(--forest)}
+
+/* ---------- one rhythm between the sections ---------- */
+@media (min-width:1100px){ .how{padding:96px 0 60px} .sources{padding:60px 0} .lead{padding:72px 0 112px} }
+.belt{-webkit-mask:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
+
+/* ---------- three scenes, three things: one sheet before the check; the sheet and its source; the pile where the finding is ---------- */
+.mini[data-mini=dep]::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),0 26px 36px -18px rgba(4,12,10,.8)}
+.mini[data-mini=chk]::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),30px 18px 0 -8px #123029,34px 19px 0 -8px var(--edge2),0 26px 36px -18px rgba(4,12,10,.8)}
+
+/* ---------- one grid for the header, the first screen and the sections ---------- */
+.wrap{max-width:calc(1500px + var(--pad) * 2)}
+.top{padding-left:max(var(--pad),calc(50vw - 750px));padding-right:max(var(--pad),calc(50vw - 750px))}
+@media (min-width:1600px) and (min-height:860px){
+  .wrap{max-width:calc(1560px + var(--pad) * 2)}
+  .top{padding-left:max(var(--pad),calc(50vw - 780px));padding-right:max(var(--pad),calc(50vw - 780px))}
+}

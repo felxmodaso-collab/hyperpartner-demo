@@ -1,9 +1,10 @@
-/* HyperPartner demo v19 «Метаморф» — the page around the figure.
+/* HyperPartner demo v20 — the page around the figure (the first screen is laid out in hero.css).
 
    One screen is pinned; the native scroll of the page goes through five documents (a soft snap, no wheel hijack),
    then the page goes on as usual. On a narrow or low screen nothing is pinned: documents are chosen by taps.
-   Every document has its own solid (a cube, a card, two slabs, a stele, a seal). A change takes about two seconds:
-   the body makes half a turn and flows into the next solid at the same time, the particles let go of the old face
+   Every document has its own body of six lit-edged sheets (a fanned pile, a cascade of cards, two piles, the opened
+   pages of a contract, a seal with ribbons). A change takes about two seconds: the body makes half a turn and its sheets
+   flow into the next body at the same time, the particles let go of the old face
    and settle on the new one, flow into the shape of the document, the check runs over it, the anomaly moves and
    takes the one warm colour; beside it stand two lines of real data, on the right — the verdict.
 
@@ -22,7 +23,7 @@ const coarse = matchMedia('(hover: none) and (pointer: coarse)').matches;
 const lowEnd = (navigator.hardwareConcurrency || 4) < 4 || (navigator.deviceMemory || 4) < 4;
 const tier = lowEnd ? 'low' : (coarse || innerWidth < 900) ? 'mid' : 'high';
 /* the pinned screen needs room; a still picture and reduced motion do without it */
-const PIN = !STATIC && !reduce && !coarse, pinned = () => PIN && innerWidth >= 1100 && innerHeight >= 560;
+const PIN = !STATIC && !reduce && !coarse, pinned = () => PIN && innerWidth >= 1280 && innerHeight >= 620;
 /* the styles pin the screen only while the script leads the documents by the scroll: the class follows the window */
 const syncPin = () => document.documentElement.classList.toggle('flat', !pinned());
 syncPin(); addEventListener('resize', syncPin);
@@ -38,16 +39,16 @@ function build(i) {
   /* at the very start the lattice flows into the shape of the document; after a change the marks have already flown to their places */
   const d = DOCS[i], t = gsap.timeline({ paused: true }), set = (at, o) => t.set(S, o, at), F = S.form > 0.5 ? 0.08 : 0.40;
   t.to(S, { form: 1, duration: 0.75, ease: 'power2.inOut' }, 0);
-  t.to(S, { prog: 1, duration: 1.1 + F, ease: 'none' }, 0);
+  t.to(S, { prog: 1, duration: 0.8 + F, ease: 'none' }, 0);
   set(F + 0.02, { stage: 1 });
-  t.to(S, { tape: 1, duration: 0.3, ease: 'power2.out' }, F + 0.05);                    /* the data of people is closed first */
-  set(F + 0.25, { rows: 1 }); set(F + 0.3, { stage: 2 });
-  t.fromTo(S, { proc: -0.1 }, { proc: 1.1, duration: 0.6, ease: 'power1.inOut' }, F + 0.25);  /* the check runs over the face */
-  set(F + 0.45, { rows: 2 }); set(F + 0.62, { rows: 3 }); set(F + 0.8, { rows: 4 });
-  if (d.res.good) t.to(S, { col: 1, duration: 0.7, ease: 'power3.inOut' }, F + 0.4);       /* the letter snaps into the card of an order */
-  t.to(S, { anom: 1, duration: 0.65, ease: 'back.out(2.2)' }, F + 0.95);                  /* the anomaly moves */
-  set(F + 1.1, { res: 1, proc: -1, stage: 3 });
-  t.addLabel('tape', F + 0.28).addLabel('check', F + 0.6).addLabel('run', F + 0.7).addLabel('end', F + 2.0); t.to({}, { duration: 0.1 }, F + 2.0);
+  t.to(S, { tape: 1, duration: 0.26, ease: 'power2.out' }, F + 0.04);                   /* the data of people is closed first */
+  set(F + 0.18, { rows: 1 }); set(F + 0.22, { stage: 2 });
+  t.fromTo(S, { proc: -0.1 }, { proc: 1.1, duration: 0.48, ease: 'power1.inOut' }, F + 0.18);  /* the check runs over the face */
+  set(F + 0.32, { rows: 2 }); set(F + 0.44, { rows: 3 }); set(F + 0.56, { rows: 4 });
+  if (d.res.good) t.to(S, { col: 1, duration: 0.55, ease: 'power3.inOut' }, F + 0.28);     /* the letter snaps into the card of an order */
+  t.to(S, { anom: 1, duration: 0.6, ease: 'back.out(2.2)' }, F + 0.66);                   /* the anomaly moves */
+  set(F + 0.8, { res: 1, proc: -1, stage: 3 });
+  t.addLabel('tape', F + 0.2).addLabel('check', F + 0.42).addLabel('run', F + 0.5).addLabel('end', F + 1.7); t.to({}, { duration: 0.1 }, F + 1.7);
   return t;
 }
 
@@ -63,8 +64,8 @@ const nb = s => String(s).replace(/(\d) (?=\d{3})/g, '$1' + NB).replace(/(\d) (�
 
 DOCS.forEach((d, i) => {
   const b = document.createElement('button');
-  b.className = 'doc'; b.type = 'button'; b.id = 'tab' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
-  b.innerHTML = '<span class="d-doc">' + esc(nb(d.tab)) + '</span><span class="d-dept">' + esc(d.dept) + '</span>';
+  b.className = 'nav-i'; b.type = 'button'; b.id = 'tab' + i; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
+  b.innerHTML = '<span class="nav-n">' + esc(nb(d.tab)) + '</span><span class="nav-d">' + esc(d.dept) + '</span>';
   b.addEventListener('click', () => choose(i));
   el.docs.appendChild(b);
 });
@@ -77,21 +78,33 @@ let last = {};
 const put = (k, node, v) => { if (last[k] !== v) { last[k] = v; node.textContent = v; } };
 const cls = (k, node, name, on) => { const kk = k + name; if (last[kk] !== on) { last[kk] = on; node.classList.toggle(name, on); } };
 
+const checksHtml = i => { const d = DOCS[i]; return '<li style="--i:0"><span>' + window.HP_TERMS.dep + '</span><b>' + esc(nb(d.pii)) + '</b></li>' + d.checks.slice(0, 3).map((c, k) => '<li style="--i:' + (k + 1) + '"><span>' + esc(nb(c.n)) + '</span><b>' + esc(nb(c.s)) + '</b></li>').join(''); };
+/* Nothing moves between the documents. The proof takes the width of the widest pair of lines; where the page flows
+   (a phone, a tablet) the list of checks and the conclusion take the height of the tallest of the five. */
+let measuredW = -1;
+function measure() {
+  measuredW = innerWidth; el.call.style.minWidth = ''; el.checks.style.minHeight = ''; el.vres.style.minHeight = '';
+  let mw = 0, ch = 0, rh = 0;
+  DOCS.forEach((d, k) => { el.checks.innerHTML = checksHtml(k); fillVerdict(k); mw = Math.max(mw, el.call.offsetWidth); ch = Math.max(ch, el.checks.offsetHeight); rh = Math.max(rh, el.vres.offsetHeight); });
+  el.call.style.minWidth = Math.min(Math.ceil(mw), el.slot.clientWidth) + 'px';
+  if (innerWidth < 1280) { el.checks.style.minHeight = ch + 'px'; el.vres.style.minHeight = rh + 'px'; }
+  el.checks.innerHTML = checksHtml(active); fillVerdict(active); last = {};
+}
 function fillDoc(i) {
   const d = DOCS[i], x = X[d.id]; filled = i;
-  $$('.doc', el.docs).forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+  $$('.nav-i', el.docs).forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
   el.segs.forEach((b, k) => b.classList.toggle('on', k === i));
   /* the time of the digital employee is a fact of the case, not a running clock: it stands at once beside the minutes by hand */
   el.robClock.textContent = String(d.time).replace('.', ',') + NB + 'с'; el.humLine.textContent = 'вручную ' + d.min + NB + 'минут';
   el.verdict.classList.remove('swap'); void el.verdict.offsetWidth; el.verdict.classList.add('swap');
-  el.checks.innerHTML = '<li style="--i:0"><span>' + window.HP_TERMS.dep + '</span><b>' + esc(nb(d.pii)) + '</b></li>' + d.checks.slice(0, 3).map((c, k) => '<li style="--i:' + (k + 1) + '"><span>' + esc(nb(c.n)) + '</span><b>' + esc(nb(c.s)) + '</b></li>').join('');
+  el.checks.innerHTML = checksHtml(i);
   last = {};
   if (el.docs.scrollWidth > el.docs.clientWidth + 2) { const b = el.docs.children[i], left = b.offsetLeft - el.docs.offsetLeft - (el.docs.clientWidth - b.offsetWidth) / 2; el.docs.scrollTo({ left: Math.max(0, left), behavior: reduce || STATIC ? 'auto' : 'smooth' }); }
 }
 /* the verdict and the two lines of proof: their words change only while they are hidden */
 function fillVerdict(i) {
   const d = DOCS[i], x = X[d.id];
-  el.vAct.textContent = nb(x.act); el.vBig.textContent = nb(x.accent); el.vBig.classList.toggle('word', !/\d/.test(x.accent)); el.vBadge.textContent = x.badge ? nb(x.badge) : ''; el.vBadge.hidden = !x.badge; el.vNote.textContent = nb(x.note);
+  el.vAct.textContent = nb(x.act); el.vBig.textContent = nb(x.accent); el.vBig.classList.toggle('word', !/\d/.test(x.accent) && !x.strong); el.vBadge.textContent = x.badge ? nb(x.badge) : ''; el.vBadge.hidden = !x.badge; el.vNote.textContent = nb(x.note);
   el.verdict.classList.toggle('good', !!x.good); el.leader.classList.toggle('good', !!x.good); el.call.classList.toggle('good', !!x.good);
   el.p0l.textContent = x.proof[0][0]; el.p0v.textContent = nb(x.proof[0][1]); el.p1l.textContent = x.proof[1][0]; el.p1v.textContent = nb(x.proof[1][1]);
   el.p0v.parentNode.classList.toggle('hot', x.hot === 0); el.p1v.parentNode.classList.toggle('hot', x.hot === 1);
@@ -106,28 +119,29 @@ function applyDom() {
 }
 
 /* ---------------------------------------------------------------- the figure */
-let figure = null, ptr = null, swap = null, pend = null, filled = -1, yawT = null, turn = 1;
+let figure = null, ptr = null, over = false, swap = null, pend = null, filled = -1, yawT = null, turn = 1;
 try { if (q.get('nogl') !== '1') { if (!document.createElement('canvas').getContext('webgl2')) throw new Error('no webgl2'); figure = createFigure(el.canvas, tier); } }
 catch (e) { console.warn('[HyperPartner demo] WebGL is not available, the still picture is shown instead:', e); figure = null; }
 if (!figure) document.documentElement.classList.add('no-gl');
 /* the figure stands in the part of the slot that the two lines of proof leave free */
 function layout() {
   if (!figure) return;
-  const st = el.stage.getBoundingClientRect(), pr = el.pin.getBoundingClientRect(), vw = document.documentElement.clientWidth, wide = innerWidth >= 1100;
+  const st = el.stage.getBoundingClientRect(), wide = innerWidth >= 1280;
   /* the canvas is wider than the stage, so its edge never cuts the shadow or the entrance of the figure */
-  const side = Math.round(Math.max(160, st.width * 0.5)), box = wide ? { l: -side, t: pr.top - st.top, w: st.width + side * 2, h: pr.height } : { l: -st.left, t: -30, w: vw, h: st.height + 100 };
+  /* the canvas is the stage: the deck clips it by its rounded edge */
+  const box = { l: 0, t: 0, w: st.width, h: st.height };
   Object.assign(el.canvas.style, { left: box.l + 'px', top: box.t + 'px', width: box.w + 'px', height: box.h + 'px', right: 'auto', bottom: 'auto' });
   el.call.style.top = '';
   const s = el.slot.getBoundingClientRect(), top = el.call.offsetTop + el.call.offsetHeight + 8;
-  figure.layout({ left: st.left + box.l, top: st.top + box.t, width: box.w, height: box.h }, { left: s.left, top: s.top + top, width: s.width, height: Math.max(120, s.height - top) }, wide ? 0.94 : 0.96);
+  figure.layout({ left: st.left + box.l, top: st.top + box.t, width: box.w, height: box.h }, { left: s.left, top: s.top + top, width: s.width, height: Math.max(120, s.height - top) }, wide ? 0.94 : innerWidth < 700 ? 1.1 : 1.05);
   /* on a tall screen the figure does not reach the top of its place: the proof comes down to stand just above it */
   if (wide) el.call.style.top = Math.max(0, Math.round(box.t + figure.geo.cy - figure.geo.px * 0.47 - (s.top - st.top) - el.call.offsetHeight - 14)) + 'px';
 }
 function frame(dt) {
   if (!figure) return;
   const d = DOCS[active], x = X[d.id];
-  figure.frame(dt, time, S, { good: !!x.good, face: active, ptr: reduce ? null : ptr, calm: reduce || STATIC, yawT, dir: turn });
-  const op = Math.min(1, S.intro * 2.4).toFixed(2); if (last.op !== op) { last.op = op; el.canvas.style.opacity = op; }
+  figure.frame(dt, time, S, { good: !!x.good, face: active, ptr: reduce ? null : ptr, over: !reduce && over, calm: reduce || STATIC, yawT, dir: turn });
+  const op = Math.min(1, S.intro * 5).toFixed(2); if (last.op !== op) { last.op = op; el.canvas.style.opacity = op; }
   /* the line from the anomaly to the two lines of proof */
   const on = !!S.res && S.anom > 0.6; cls('ld', el.leader, 'on', on);
   if (on || last.ldon) {
@@ -139,9 +153,12 @@ function frame(dt) {
   last.ldon = on;
 }
 /* without WebGL: a still picture of the same figure with the same document */
-function fallbackShape(i) { el.fallback.innerHTML = '<img src="fallback/doc' + i + '.webp" alt="" width="900" height="913" decoding="async">'; }
+function fallbackShape(i) { el.fallback.innerHTML = '<img src="fallback/doc' + i + '.webp" alt="" width="900" height="952" decoding="async">'; }
 
 /* ---------------------------------------------------------------- choosing a document */
+/* the flow of the body in two steps: the first half while the old face is still seen at an angle, the second while the
+   new one comes round; while the body is seen from its edge nothing changes */
+const sstep = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, twoSteps = t => 0.5 * sstep(0.08, 0.42, t) + 0.5 * sstep(0.68, 0.97, t);
 function go(i, replay) {
   if (i === active && !replay && tl && started) return;
   if (tl) tl.kill(); tl = null; if (pend) pend.kill(); pend = null;
@@ -160,12 +177,14 @@ function go(i, replay) {
   yawT = target; turn = dir;
   const start = () => { pend = null; if (tl) tl.kill(); tl = build(active); if (reduce || STATIC) { tl.seek(STATIC ? (q.get('state') || 'end') : 'end', false); tl.pause(); } else tl.play(0); };
   if (quick || boot) { for (let k = 0; k < NS; k++) S.w[k] = k === i ? 1 : 0; S.yaw = target; S.fly = 1; if (quick) start(); else pend = gsap.delayedCall(0.3, start); return; }
-  /* the turn and the flow of the body go together; the particles hang before it and settle as it comes to rest */
+  /* The turn starts with the hand. The old document leaves on its face untouched; the body opens into the new one as
+     the new face comes round, and the marks pass through the pile from one face to the other while both are seen from
+     the edge. */
   S.fly = 0;
-  gsap.to(S, { fly: 1, duration: 1.15, ease: 'sine.inOut' });
-  for (let k = 0; k < NS; k++) gsap.to(S.w, { [k]: k === i ? 1 : 0, duration: 0.95, ease: 'power2.inOut' });
-  gsap.to(S, { yaw: target, duration: 1.15, ease: 'power3.inOut' });
-  pend = gsap.delayedCall(0.8, start);
+  gsap.to(S, { fly: 1, duration: 1.05, ease: 'none' });
+  for (let k = 0; k < NS; k++) gsap.to(S.w, { [k]: k === i ? 1 : 0, duration: 1.05, ease: twoSteps });
+  gsap.to(S, { yaw: target, duration: 1.05, ease: 'power2.inOut' });
+  pend = gsap.delayedCall(0.6, start);
 }
 /* a tap on the list: in the pinned mode the page scrolls to the document, otherwise the document just changes */
 const stepPx = () => innerHeight * 0.72, pinTop = () => parseFloat(getComputedStyle(el.pin).top) || 0, heroTop = () => el.hero.getBoundingClientRect().top + window.scrollY - pinTop();
@@ -196,15 +215,17 @@ if (PIN) {
 }
 if (figure) {
   const rel = e => { const r = el.canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  el.stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; stir = performance.now(); const p = rel(e); ptr = figure.pick(active, p.x, p.y); figure.view.tx = Math.max(-1, Math.min(1, (p.x - figure.geo.cx) / (figure.geo.px * 0.9))); figure.view.ty = Math.max(-1, Math.min(1, (p.y - figure.geo.cy) / (figure.geo.px * 0.9))); });
-  el.stage.addEventListener('pointerleave', () => { ptr = null; figure.view.tx = 0; figure.view.ty = 0; });
+  el.stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; stir = performance.now(); over = true; const p = rel(e); ptr = figure.pick(active, p.x, p.y); figure.view.tx = Math.max(-1, Math.min(1, (p.x - figure.geo.cx) / (figure.geo.px * 0.9))); figure.view.ty = Math.max(-1, Math.min(1, (p.y - figure.geo.cy) / (figure.geo.px * 0.9))); });
+  el.stage.addEventListener('pointerleave', () => { ptr = null; over = false; stir = performance.now(); figure.view.tx = 0; figure.view.ty = 0; });
   /* a swipe over the figure turns it to the next document (phones and tablets) */
   let sw = null;
   el.hit.addEventListener('pointerdown', e => { sw = { x: e.clientX, y: e.clientY }; });
   el.hit.addEventListener('pointerup', e => { if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; sw = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) choose((active + (dx < 0 ? 1 : -1) + N) % N); });
-  let rz; const rl = () => { clearTimeout(rz); rz = setTimeout(layout, 60); };
-  addEventListener('resize', rl); if (window.ResizeObserver) new ResizeObserver(rl).observe(el.stage);
+  if (window.ResizeObserver) new ResizeObserver(() => relayout()).observe(el.stage);
 }
+/* a new width — new sizes of the lines (the height alone changes on a phone at every scroll: nothing is measured then) */
+let rz; function relayout() { clearTimeout(rz); rz = setTimeout(() => { if (innerWidth !== measuredW && started) measure(); layout(); }, 60); }
+addEventListener('resize', relayout);
 
 /* ---------------------------------------------------------------- small scenes, the belt of sources, what enters the screen */
 (function minis() {
@@ -227,14 +248,15 @@ if (window.IntersectionObserver) new IntersectionObserver(en => { visible = en[0
 
 function boot() {
   if (pinned()) { if (q.has('doc')) window.scrollTo(0, heroTop() + active * stepPx()); else active = clampI(Math.round(relY() / stepPx())); restY = relY(); }
-  { let mw = 0; DOCS.forEach((d, k) => { fillVerdict(k); mw = Math.max(mw, el.call.offsetWidth); }); el.call.style.minWidth = Math.min(mw, document.documentElement.clientWidth - 36) + 'px'; }
+  measure();
   layout(); fillDoc(active); fillVerdict(active); if (!figure) fallbackShape(active);
   document.documentElement.classList.add('go');
   if (reduce || STATIC) { S.intro = 1; started = true; go(active, 'boot'); }
   else {
     /* the body comes up, its particles settle on the face, then the first document flows into shape */
     /* it comes in with a turn: the last third of a turn brings the working face round */
-    for (let k = 0; k < NS; k++) S.w[k] = k === active ? 1 : 0; S.yaw = (active % 2 ? Math.PI : 0) - 1.15; yawT = S.yaw + 1.15; if (figure) figure.setDoc(active, true);
+    /* the working face is seen from the first frame: the body swings in from the other side */
+    for (let k = 0; k < NS; k++) S.w[k] = k === active ? 1 : 0; yawT = active % 2 ? Math.PI : 0; S.yaw = yawT + 0.9; if (figure) figure.setDoc(active, true);
     gsap.to(S, { yaw: yawT, duration: 1.25, ease: 'power3.out', delay: 0.05 });
     gsap.to(S, { intro: 1, duration: 1.0, ease: 'power3.out', delay: 0.05 });
     gsap.delayedCall(0.4, () => { started = true; go(active, 'boot'); });

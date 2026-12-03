@@ -1,0 +1,304 @@
+/* HyperPartner demo v20 — the first screen in the language of hyperpartner.ru.
+
+   What the site does, and what is taken from it here:
+   - headlines are light (IBM Plex Sans 400, tight tracking), numbers are heavy (600), small caps labels are wide-spaced;
+   - a «plate» is never a white box with a grey line: it is a forest panel with a soft mint glow from a corner,
+     a white chip that floats over it, a pill with a lit dot, a result card with one big number and a thin bar of progress;
+   - one warm colour for the finding, mint for the work.
+   Spacing follows one scale: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64.
+
+   The names here are new on purpose: nothing of the old first screen (styles.css) reaches these elements. Mobile first. */
+
+.hx{--cream:#F1EDE4;--cream2:rgba(241,237,228,.64);--cream3:rgba(241,237,228,.40);--rule:rgba(241,237,228,.10);--mintb:#34C7A7;--warm:#EDA27C;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:100%;max-width:1500px;margin:0 auto}
+
+/* ---------- the words ---------- */
+.hx-copy{min-width:0}
+.hx-kicker{font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-d)}
+h1.hx-title{margin:12px 0 0;font-weight:400;font-size:clamp(33px,8.8vw,40px);line-height:1.06;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+h1.hx-title em{font-style:normal;color:var(--mint-d)}
+.hx-sub{margin-top:16px;font-size:18px;line-height:1.5;letter-spacing:-.01em;color:var(--mut);max-width:31em;text-wrap:pretty}
+.hx-cta{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.hx-btn{position:relative;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 28px;border-radius:999px;color:#F1EDE4;font-weight:600;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+  background:linear-gradient(160deg,#1E4038,#12241F);box-shadow:0 18px 30px -20px rgba(22,48,43,.9),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .35s var(--ease),background .35s var(--ease)}
+.hx-btn::after{content:"";width:9px;height:9px;color:#7BE8CD;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-2px;transition:transform .35s var(--ease)}
+.hx-btn:hover{background:linear-gradient(160deg,#245046,#16302B)}
+.hx-btn:hover::after{transform:translateX(4px) rotate(45deg)}
+.hx-btn:active{transform:scale(.985)}
+.hx-cta p{font-size:18px;line-height:1.3;color:var(--mut)}
+
+/* ---------- the documents: a strip of white chips on a phone, one white plate with rows on a desktop ---------- */
+.nav{display:flex;gap:8px;margin:24px calc(var(--pad) * -1) 0;padding:4px var(--pad) 14px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-i{position:relative;flex:0 0 auto;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:10px;row-gap:1px;min-height:54px;padding:8px 18px 9px 16px;border:0;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;text-align:left;cursor:pointer;
+  box-shadow:0 12px 24px -18px rgba(22,48,43,.5),inset 0 0 0 1px rgba(22,48,43,.07);transition:background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.nav-i::before{content:"";grid-row:1 / 3;width:8px;height:8px;border-radius:50%;background:#D9D2C5;transition:background .35s var(--ease),box-shadow .35s var(--ease)}
+.nav-n{font-weight:500;font-size:17px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.nav-d{grid-column:2;font-size:16px;line-height:1.2;color:var(--dim);white-space:nowrap}
+.nav-i[aria-selected=true]{background:linear-gradient(160deg,#1B3A33,#12241F);color:#F1EDE4;box-shadow:0 16px 28px -16px rgba(22,48,43,.8),inset 0 0 0 1px rgba(255,255,255,.08)}
+.nav-i[aria-selected=true]::before{background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.18),0 0 12px rgba(52,199,167,.7)}
+.nav-i[aria-selected=true] .nav-n{font-weight:600}
+.nav-i[aria-selected=true] .nav-d{color:#7BE8CD}
+
+/* ---------- the deck: one forest panel — the figure on its stage and the conclusion beside it ---------- */
+.deck{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;border-radius:24px;overflow:hidden;isolation:isolate;color:var(--cream);
+  background:radial-gradient(110% 80% at 78% -6%,rgba(39,180,153,.26),transparent 60%),radial-gradient(70% 60% at -6% 108%,rgba(203,122,82,.10),transparent 62%),linear-gradient(165deg,#1C3D35 0%,#16302B 42%,#0D1F1B 100%);
+  box-shadow:0 44px 80px -48px rgba(22,48,43,.85),0 2px 0 rgba(255,255,255,.5) inset,inset 0 0 0 1px rgba(255,255,255,.07)}
+.deck::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(241,237,228,.09) 1px,transparent 1.4px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(70% 70% at 40% 46%,#000 0%,transparent 72%);mask-image:radial-gradient(70% 70% at 40% 46%,#000 0%,transparent 72%)}
+.deck-stage{position:relative;min-width:0;height:min(100vw,400px)}
+/* light under the figure: it stands on a lit place, not on a shadow */
+.deck-stage::before{content:"";position:absolute;left:50%;bottom:7%;width:74%;height:24%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(52,199,167,.20),rgba(52,199,167,.06) 55%,transparent);filter:blur(6px);pointer-events:none}
+#gl{position:absolute;inset:0;left:0;right:0;top:0;bottom:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.no-gl #gl{display:none}
+.deck-slot{position:absolute;inset:14px 14px 14px 14px;z-index:1}
+.deck-slot .hit{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.deck-slot .fallback{position:absolute;inset:84px 0 0;display:none;align-items:center;justify-content:center}
+.no-gl .deck-slot .fallback{display:flex}
+.deck-slot .fallback img{max-width:104%;max-height:100%;width:auto;height:auto;object-fit:contain;animation:v-in .45s var(--ease) both}
+
+/* the proof: a white chip that floats over the stage */
+.chip{position:relative;z-index:2;margin:0 auto;width:max-content;max-width:100%;display:grid;gap:5px;padding:12px 16px 13px;border-radius:16px;background:#FFFEFB;color:var(--ink);
+  box-shadow:0 22px 40px -22px rgba(4,12,10,.9),0 2px 6px rgba(4,12,10,.25),inset 0 0 0 1px rgba(255,255,255,.9);opacity:0;transform:translateY(8px) scale(.98);transform-origin:50% 100%;transition:opacity .18s linear,transform .18s linear}
+.chip.on{opacity:1;transform:none;transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.chip p{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-size:16px;line-height:1.25;letter-spacing:-.01em;color:var(--mut);white-space:nowrap}
+.chip b{font-weight:600;color:var(--ink);white-space:nowrap}
+.chip p.hot b{color:var(--clay-d)}
+.chip p.hot span::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:var(--clay);box-shadow:0 0 0 3px rgba(203,122,82,.18)}
+.chip p:not(.hot) span{padding-left:15px}
+.chip.good p span{padding-left:0}
+.deck-leader{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.deck-leader path{stroke:#EDA27C;stroke-width:1.25;stroke-dasharray:2 4;opacity:0;transition:opacity .15s linear}
+.deck-leader circle{fill:#EDA27C;opacity:0;transition:opacity .15s linear}
+.deck-leader.on path{opacity:.9;transition:opacity .45s var(--ease) .1s}
+.deck-leader.on circle{opacity:1;transition:opacity .45s var(--ease) .1s}
+.deck-leader.good path{stroke:#34C7A7}.deck-leader.good circle{fill:#34C7A7}
+.deck-hint{display:none}
+
+/* ---------- the conclusion: the result card of the site — a caps label, one big number, a bar, rows, the finding ---------- */
+.deck-res{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;padding:22px 20px 24px;border-top:1px solid var(--rule);background:linear-gradient(180deg,rgba(8,20,17,.36),rgba(8,20,17,.18))}
+.r-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+.r-who{font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--cream2)}
+.r-again{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;border:0;background:rgba(241,237,228,.07);box-shadow:inset 0 0 0 1px rgba(241,237,228,.14);color:var(--cream2);cursor:pointer;transition:color .3s var(--ease),background .3s var(--ease),transform .6s var(--ease)}
+.r-again:hover{color:var(--cream);background:rgba(241,237,228,.13);transform:rotate(-120deg)}
+.r-again svg{width:18px;height:18px}
+.r-time{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.r-time span{font-weight:600;font-size:58px;line-height:1;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+.r-time small{font-size:18px;line-height:1.2;letter-spacing:-.01em;color:var(--cream2);white-space:nowrap}
+.deck-res.swap .r-time{animation:v-in .45s var(--ease) both}
+.r-prog{position:relative;margin-top:16px;height:6px;border-radius:3px;background:rgba(241,237,228,.12);overflow:hidden}
+.r-bar{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#27B499 0%,#7BE8CD 55%,#F7CFB4 100%);transform:scaleX(0);transform-origin:0 50%}
+.r-stage{display:flex;align-items:center;gap:9px;margin-top:10px;min-height:16px;font-weight:600;font-size:12px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:#7BE8CD;white-space:nowrap}
+.r-stage::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#34C7A7;box-shadow:0 0 10px rgba(52,199,167,.8);animation:v-pulse 1s var(--ease2) infinite}
+.deck-res.res .r-stage::before{animation:none}
+.r-checks{margin-top:16px;border-top:1px solid var(--rule);list-style:none;padding:0}
+.r-checks li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.25;letter-spacing:-.01em;animation:v-in .45s var(--ease) both;animation-delay:calc(var(--i,0) * 55ms)}
+.r-checks li span{position:relative;padding-left:28px;color:var(--cream2);transition:color .3s var(--ease)}
+.r-checks li span::before{content:"";position:absolute;left:0;top:.12em;width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.30);transition:background .3s var(--ease),box-shadow .3s var(--ease)}
+.r-checks li span::after{content:"";position:absolute;left:5px;top:.38em;width:7px;height:4px;border-left:2px solid #0D1F1B;border-bottom:2px solid #0D1F1B;transform:rotate(-45deg) scale(0);transition:transform .3s var(--ease)}
+.r-checks li b{font-weight:500;color:#7BE8CD;text-align:right;opacity:0;transform:translateX(6px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.r-checks li.on span{color:var(--cream)}
+.r-checks li.on span::before{background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.14)}
+.r-checks li.on span::after{transform:rotate(-45deg) scale(1)}
+.r-checks li.on b{opacity:1;transform:none}
+.r-checks li:first-child{flex-wrap:wrap}
+.r-checks li:first-child b{flex:0 0 100%;padding-left:28px;text-align:left;margin-top:3px;opacity:.42;transform:none}
+.r-checks li.on:first-child b{opacity:1}
+.r-out{margin-top:18px;opacity:0;transform:translateY(10px);transition:opacity .16s linear,transform .16s linear}
+.deck-res.res .r-out{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .6s var(--ease)}
+.r-act{font-weight:500;font-size:18px;line-height:1.3;letter-spacing:-.01em;color:var(--cream)}
+.r-big-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:6px 14px;min-height:54px;margin-top:4px}
+.r-big{font-weight:600;font-size:46px;line-height:1.06;letter-spacing:-.04em;color:var(--warm)}
+.r-big.word{font-size:27px;letter-spacing:-.025em;line-height:1.15;padding-bottom:5px}
+.deck-res.good .r-big{color:#4FE0BD}
+.r-badge{display:inline-flex;align-items:center;height:30px;margin-bottom:8px;padding:0 12px;border-radius:999px;background:rgba(241,237,228,.08);box-shadow:inset 0 0 0 1px rgba(241,237,228,.16);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+.r-badge[hidden]{display:none}
+.r-note{margin-top:8px;font-size:17px;line-height:1.35;letter-spacing:-.01em;color:var(--cream2)}
+
+@keyframes v-pulse{0%,100%{opacity:1;transform:none}50%{opacity:.35;transform:scale(.7)}}
+@keyframes v-in{from{opacity:0;transform:translateY(5px)}}
+
+/* ---------- phone: the headline, the documents, the deck, then the words and the button ---------- */
+@media (max-width:699px){
+  .pin{padding:12px var(--pad) 26px!important}
+  .hx{gap:14px}
+  .hx-copy{display:contents}
+  .hx-kicker{order:1}
+  h1.hx-title{order:2;margin-top:-6px;font-size:clamp(30px,8.1vw,36px)}
+  .nav{order:3;margin-top:-2px;padding-bottom:10px}
+  .nav-i{min-height:50px;padding:6px 16px 7px 14px}
+  .deck{order:4;margin:0 -6px}
+  .hx-sub{order:5;margin-top:8px}
+  .hx-cta{order:6;margin-top:0}
+  .hx-btn{width:100%;justify-content:center}
+  .deck-stage{height:min(80vw,306px)}
+  .deck-slot{inset:8px 8px 6px}
+  .chip{padding:10px 12px 11px;border-radius:14px}
+  .chip p{gap:10px}
+  .chip p.hot span::before{width:6px;height:6px;margin-right:6px}
+  .chip p:not(.hot) span{padding-left:12px}
+  .r-checks li{font-size:16px;gap:8px}
+  .r-checks li span{padding-left:26px}
+  .r-checks li:first-child b{padding-left:26px}
+  .deck-res{padding:12px 18px 10px}
+  .r-head{min-height:32px}
+  .r-time{margin-top:0}
+  .r-time span{font-size:46px}
+  .r-prog{margin-top:12px}
+  .r-out{margin-top:12px}
+  .r-act{font-size:17px}
+  .r-big.word{font-size:25px}
+  .r-big-row{gap:6px 10px}
+  .r-badge{padding:0 10px}
+}
+@media (max-width:389px){ .chip p{font-size:15px;gap:8px;letter-spacing:-.02em} .r-big{font-size:40px} .r-big.word{font-size:22px} .r-badge{padding:0 8px} .r-big-row{gap:6px 8px} }
+@media (max-width:389px){ .top{gap:8px} .top .cta{padding-left:13px;padding-right:13px;font-size:15px} .logo img{height:11px} }
+/* a phone and a tablet held upright: the deck is one column — the stage, the conclusion right after the time, then the checks */
+@media (max-width:1023px){
+  .r-out{order:1;margin-top:14px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+  .r-checks{order:2;margin-top:0;border-top:0}
+  .r-checks li:last-child{border-bottom:0}
+}
+
+/* ---------- tablet and a narrow desktop: the words in full width, the deck under them in two parts ---------- */
+@media (min-width:700px){
+  .hx{gap:28px}
+  h1.hx-title{font-size:clamp(40px,5.4vw,52px)}
+  .hx-sub{font-size:19px}
+  .nav{margin-top:28px}
+  .r-checks li{font-size:18px}
+  .r-note{font-size:18px}
+  .chip p{font-size:17px}
+}
+@media (min-width:700px) and (max-width:1023px){
+  .deck-stage{height:470px}
+  .deck-slot{inset:16px 16px 12px}
+  .deck-res{padding:22px 28px 10px}
+  .r-out{margin-top:16px}
+}
+/* a tablet on its side, a small laptop: the headline on the left, the words and the button on the right — the deck comes up into the first screen */
+@media (min-width:1024px) and (max-width:1279px){
+  .hx-copy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px}
+  .hx-kicker{grid-column:1 / -1}
+  h1.hx-title{grid-column:1;grid-row:2 / 4;font-size:44px}
+  .hx-sub{grid-column:2;grid-row:2;align-self:end;margin-top:12px;font-size:18px}
+  .hx-cta{grid-column:2;grid-row:3;margin-top:18px}
+  .nav{grid-column:1 / -1;margin-top:22px}
+  .hx{gap:16px}
+}
+@media (min-width:1024px){
+  .deck{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  .deck-stage{height:auto;min-height:540px}
+  .deck-res{border-top:0;border-left:1px solid var(--rule);padding:28px 28px 30px}
+}
+@media (min-width:700px) and (max-width:1279px){
+  .pin{height:auto!important;min-height:0!important;display:block!important;padding:28px var(--pad) 40px!important}
+  .hero{height:auto!important}
+}
+
+/* ---------- desktop: the words on the left, the deck on the right; the screen is pinned and the scroll goes through the documents ---------- */
+@media (min-width:1280px){
+  .hx{grid-template-columns:384px minmax(0,1fr);gap:0 24px;align-items:center;flex:1}
+  .hx-copy{display:flex;flex-direction:column;height:clamp(520px,calc(100svh - var(--top) - 72px),760px)}
+  h1.hx-title{margin-top:clamp(10px,2vh,16px);font-size:clamp(30px,min(2.54vw,5.1vh),44px)}
+  h1.hx-title .ln{white-space:nowrap}
+  .hx-sub{margin-top:clamp(10px,2vh,20px);font-size:18px;line-height:1.45;max-width:26em}
+  .hx-cta{margin-top:clamp(14px,2.8vh,28px);margin-bottom:14px;gap:8px 18px}
+  .hx-btn{height:clamp(50px,7.4vh,58px)}
+  /* the documents: one white plate, a row for each, the lit dot marks the one on the stage */
+  .nav{-webkit-mask-image:none;mask-image:none;display:grid;gap:2px;margin:auto 0 0;padding:6px;overflow:visible;border-radius:18px;background:#FFFEFB;box-shadow:0 28px 50px -34px rgba(22,48,43,.55),inset 0 0 0 1px rgba(22,48,43,.07)}
+  .nav-i{display:flex;align-items:center;gap:12px;min-height:clamp(33px,5.6vh,46px);padding:0 14px 0 14px;border-radius:12px;background:none;box-shadow:none}
+  .nav-i::before{grid-row:auto}
+  .nav-n{font-size:18px}
+  .nav-d{margin-left:auto;font-size:16px}
+  .nav-i:hover{background:#F4F1EA}
+  .nav-i[aria-selected=true]{background:linear-gradient(120deg,#1B3A33,#14292A 120%);box-shadow:0 14px 24px -16px rgba(22,48,43,.9),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .deck{grid-template-columns:minmax(0,1fr) 404px;height:clamp(520px,calc(100svh - var(--top) - 72px),760px);border-radius:28px}
+  .deck-stage{min-height:0;height:100%}
+  .deck-slot{inset:18px 18px 52px 18px}
+  .chip{position:absolute;right:0;top:0;margin:0;padding:13px 18px 14px}
+  .chip p{font-size:16px;gap:16px}
+  .deck-hint{position:absolute;z-index:1;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:16px;letter-spacing:-.01em;color:var(--cream3);white-space:nowrap;transition:opacity .5s var(--ease)}
+  .flat .deck-hint,.deck-hint.gone{opacity:0}
+  .deck-hint .segs{display:flex;gap:5px}
+  .deck-hint .segs b{width:22px;height:3px;border-radius:2px;background:rgba(241,237,228,.18);transition:background .4s var(--ease),width .4s var(--ease)}
+  .deck-hint .segs b.on{width:34px;background:#7BE8CD}
+  .deck-res{padding:clamp(18px,3.2vh,30px) 22px clamp(18px,3.2vh,30px)}
+  .r-time span{font-size:clamp(50px,min(4.4vw,8.6vh),72px)}
+  .r-prog{margin-top:clamp(12px,2vh,18px)}
+  .r-checks{margin-top:clamp(12px,2vh,18px)}
+  .r-checks li{padding:clamp(7px,1.9vh,20px) 0;white-space:nowrap}
+  .r-checks li:first-child b{margin-top:clamp(1px,.4vh,3px)}
+  .r-note{font-size:18px}
+  .r-checks li:first-child{white-space:normal}
+  .r-out{flex:0 0 auto;margin-top:auto;padding-top:clamp(12px,2.2vh,24px)}
+  .r-big{font-size:clamp(40px,min(3.5vw,6.8vh),52px)}
+  .r-big.word{font-size:clamp(25px,2vw,27px);white-space:nowrap}
+  .r-big-row{gap:6px 12px}
+  .r-badge{height:32px;font-size:18px}
+  .r-big-row{min-height:calc(1.06 * clamp(40px,min(3.5vw,6.8vh),52px))}
+}
+@media (prefers-reduced-motion:reduce){ .r-checks li,.deck-slot .fallback img{animation:none} }
+
+/* a low window: the conclusion is drawn tighter, nothing is cut by the edge of the deck */
+@media (min-width:1280px) and (max-height:719px){
+  .deck-res{padding-top:16px;padding-bottom:14px}
+  .r-head{min-height:32px}
+  .r-time span{font-size:50px}
+  .r-prog{margin-top:10px}
+  .r-checks{margin-top:10px}
+  .r-checks li{padding:7px 0}
+  .r-out{padding-top:10px}
+  .r-note{margin-top:4px}
+  .nav-i{min-height:32px}
+  .hx-sub{margin-top:8px}
+  .hx-cta{margin-top:12px;margin-bottom:10px}
+}
+/* 1280–1365: the narrowest desktop — the page keeps a smaller margin, the proof and the departments are set in 16 */
+@media (min-width:1280px) and (max-width:1365px){ :root{--pad:32px} }
+@media (min-width:1366px){
+  .hx{grid-template-columns:minmax(400px,32fr) minmax(0,68fr);gap:0 clamp(28px,calc(4.5vw - 34px),48px)}
+  .nav-d{font-size:18px}
+  .chip p{font-size:18px;gap:20px}
+  .deck-hint{font-size:18px}
+}
+/* a wide and tall screen: the first screen grows with it */
+@media (min-width:1600px) and (min-height:860px){
+  .hx{max-width:1560px}
+  .hx-sub{font-size:19px}
+  .deck{grid-template-columns:minmax(0,1fr) 430px}
+  .deck-res{padding-left:28px;padding-right:28px}
+  .r-big.word{font-size:29px}
+}
+
+/* the headline is set by the width of its column: three lines that never reach the edge (the longest is 10.3 em wide) */
+@supports (font-size:1cqw){
+  @media (min-width:1280px){
+    .hx-copy{container-type:inline-size}
+    h1.hx-title{font-size:clamp(28px,min(9.3cqw,5.4vh),50px)}
+  }
+}
+
+/* the strip of documents on a phone and a tablet dies away at the edges of the screen */
+.nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--pad) - 2px),#000 calc(100% - var(--pad) + 2px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--pad) - 2px),#000 calc(100% - var(--pad) + 2px),transparent 100%)}
+@media (min-width:1280px){ .nav{-webkit-mask-image:none;mask-image:none} }
+
+/* the words of the first screen do not wait for the scene: they come with the page itself */
+h1.hx-title .ln>span{transform:none;transition:none;animation:ln-up 1s var(--ease) both}
+h1.hx-title .ln:nth-child(2)>span{animation-delay:.09s}
+h1.hx-title .ln:nth-child(3)>span{animation-delay:.18s}
+.hx .rv{opacity:1;transform:none;transition:none;animation:rv-up .9s var(--ease) .22s both}
+@keyframes ln-up{from{transform:translateY(112%)}}
+@keyframes rv-up{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){ h1.hx-title .ln>span,.hx .rv{animation:none} }
+
+/* while the check runs, the place of the conclusion is not a hole: two quiet bars wait there */
+@media (min-width:1280px){
+  .deck-res::before,.deck-res::after{content:"";position:absolute;left:22px;border-radius:7px;background:rgba(241,237,228,.09);opacity:1;pointer-events:none;transition:opacity .35s var(--ease) .12s;animation:v-wait 1.3s var(--ease2) infinite}
+  .deck-res::before{bottom:calc(clamp(18px,3.2vh,30px) + 84px);width:52%;height:12px}
+  .deck-res::after{bottom:calc(clamp(18px,3.2vh,30px) + 34px);width:38%;height:34px;animation-delay:.18s}
+  .deck-res.res::before,.deck-res.res::after{opacity:0;transition:opacity .12s linear;animation:none}
+}
+@keyframes v-wait{0%,100%{background-color:rgba(241,237,228,.07)}50%{background-color:rgba(241,237,228,.13)}}
+@media (prefers-reduced-motion:reduce){ .deck-res::before,.deck-res::after{animation:none} }
+@media (min-width:1600px) and (min-height:860px){ .deck-res::before,.deck-res::after{left:28px} }
