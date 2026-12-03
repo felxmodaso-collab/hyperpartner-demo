@@ -1,0 +1,182 @@
+/* HyperPartner demo v22 — «Колонна» (TASK-UI-V22). Loaded after turn.css; column.js builds the faces.
+   The owner (03.12) asked to join v21 with the concept of v16 «Грани» in light tones, with documents «без кубиков, а с текстом
+   ± читаемым». From v16 come the composition and the object: the title on the left, a five-sided column in the middle, the cards
+   of the person and of the digital employee on the right, a thin line from the finding to the result. Not taken from v16: the dark
+   ground, the particles, the glows, the glass, the blocks in place of text.
+   The front face of the column is the live window of the sheet (v21, untouched at rest — its text is as sharp as without the
+   column); the other four faces are the other four documents, rendered by the same forms.js / onec.js as the window.
+   Up to 1099 px nothing here applies: the tablet and the phone keep the layout and the turn of v21 (turn.css). */
+.col-rig,.col-line{display:none}
+/* TASK-FIX-V22 п. 5: the label with the role at the person's cursor covered the text he read; the role is named in his card
+   (the lane), so the cursor is the arrow and the selection only */
+.cur b{display:none}
+
+@media (min-width:1100px){
+  /* the zones: the right one holds the person's card, the robot's card and its work (the right column of v21 plus the person) */
+  :root{--zr:clamp(380px,32vw,420px);--lh:100px;--rh:calc(2 * var(--lh) + 24px);--wmin:456px}
+  /* the first screen takes the width of a wide screen (the column needs the room for its faces); the sections under it keep the
+     1240 px frame of v21 */
+  .wrap{max-width:calc(1760px + 2 * var(--gut))}
+  .wrap>.sx{max-width:var(--frame);margin-left:auto;margin-right:auto}
+  /* the scene stands on the light paper of the page: no pedestal under it (v16 had none either) */
+  /* 16 px from the header to the top of the column (TASK-FIX-V22 п. 4: 8 px read as the column touching the header) */
+  .demo{padding:16px 0 16px;border-radius:0;background:none}
+  .scene{display:grid;grid-template-columns:minmax(0,1fr) var(--zr);grid-template-rows:var(--rh) auto}
+  .race{grid-column:2;grid-row:1;align-self:start;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+  /* a lane block in the narrow zone (as the cards of v16): the name over what he does now, the clock on the right over «из 7:00»;
+     no avatar — the name is never cut. «Повторить» stands in the lower right corner, under the robot's clock */
+  .lane,.lane.bot{height:var(--lh);min-height:0;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-content:start;padding:14px 18px 16px}
+  .lane .av{display:none}
+  .lane .who b{grid-area:1/1}
+  .lane .who span{grid-area:2/1;align-self:start;min-height:0;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .lane .who span.left{white-space:normal}
+  .lane .tm{grid-area:1/2/3/3;align-self:start;font-size:40px}
+  .lane .tm small{display:block;margin-top:6px;font-size:16px;line-height:1.35}
+  .again{position:absolute;grid-area:auto;right:16px;bottom:14px;width:32px;height:32px}
+  /* the checks keep the width of the card: a long name is cut by its dots, the answer never leaves the card */
+  .log{grid-template-columns:minmax(0,1fr)}
+  /* a long name of a check goes to a second line rather than being cut («Изготовитель и модели» beside «как в инвойсе») */
+  .log b{white-space:normal}
+  /* TASK-FIX-V22 п. 1: the card is set tighter (the padding, the rows of the checks, the result) so the three checks and the
+     result fit it on a laptop; the text keeps its 18 px. What still does not fit, the stage gets by its height (module.js colLay) */
+  .engine{--g:10px;padding:16px}
+  .log li{min-height:32px;padding:2px 4px 2px 2px}
+  .log li.err{margin-top:6px;padding:4px 8px 4px 14px}
+  .r-card{padding:12px 18px 0}
+  .r-act{margin-top:6px}
+  .r-go{margin:8px -18px 0;padding:8px 18px 9px}
+  /* the lanes and the card stand in the middle of the height of the column (--rtop, module.js colLay) */
+  .race{margin-top:var(--rtop,0px)}
+  .stage>.engine{margin-top:var(--rtop,0px);max-height:calc(100% - var(--rtop,0px))}
+  /* the stage spans both rows: the window (the column) on the left, from the top to the bottom; the robot's card under the lanes.
+     The stage itself catches no pointer — the lanes under its empty corner stay clickable («Повторить») */
+  .stage{grid-column:1/3;grid-row:1/3;grid-template-columns:minmax(0,1fr) var(--zr);grid-template-rows:var(--rh) minmax(0,1fr);gap:0;pointer-events:none}
+  .stage>.col-doc,.stage>.engine{pointer-events:auto}
+  /* the window: in the middle of its zone, as wide as the zone leaves beside it for the two neighbours (13 % of the zone on each
+     side, 64–150 px), never narrower than 0,82 of the v21 sheet (--wmin), never wider than the sheet itself (640 px) */
+  .col-doc{grid-column:1;grid-row:1/3;justify-self:center;width:min(640px,max(var(--wmin),calc(100% - 2 * clamp(64px,13%,150px))));
+    box-shadow:0 0 0 1px var(--hair),var(--shadow-sheet)}
+  .engine{grid-column:2;grid-row:2}
+  /* a face that comes round grows nearer and wider for a moment: the cards and the title stay in front of the column */
+  .race,.engine,.demo>.hero{position:relative;z-index:2}
+  /* the window never glides now (v21 moved it from the middle to the left at the hand-off): the robot's card has its own zone,
+     it only comes in */
+  .scene[data-lay="solo"] .col-doc{transform:none}
+  .scene[data-lay="duo"] .col-doc{transition:none}
+  .scene[data-lay="duo"] .engine{transition:opacity .45s var(--ease),transform .6s var(--ease)}
+  /* the plate of the depersonalisation stands in the middle of the window, not of the stage */
+  .stage>.hud{left:calc((100% - var(--zr)) / 2)}
+
+  /* ---------- the column ---------- */
+  .col-on .col-rig{display:block;position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+  /* a face: white paper, a hairline, a soft shadow — the same as the window, so the face that comes to the front and the
+     window that takes its place at the end of a turn are one picture */
+  .col-face{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;border-radius:8px;background:var(--sheet);
+    box-shadow:0 0 0 1px var(--hair),var(--shadow-sheet);-webkit-backface-visibility:hidden;backface-visibility:hidden;visibility:hidden}
+  /* the side of the column is a little darker than its front (--sh by the angle, column.js) */
+  .col-face::after{content:"";position:absolute;inset:0;z-index:9;background:#2A2218;opacity:var(--sh,0);pointer-events:none}
+  .col-face *{transition:none!important;animation:none!important}
+  .col-face .cur,.col-face .sel{pointer-events:none}
+  .col-box{position:absolute;left:0;top:0}
+  /* a neighbour is another document: a click turns the column to it */
+  .col-face.side{pointer-events:auto;cursor:pointer}
+  /* a soft oval shadow under the column */
+  .col-rig::after{content:"";position:absolute;left:-14%;right:-14%;top:calc(100% - 8px);height:34px;z-index:-1;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(70,52,30,.26),rgba(70,52,30,0))}
+  /* the hand: a horizontal drag over the window turns the column, a vertical one scrolls the page and the window as before */
+  .col-on .col-doc{touch-action:pan-y}
+  .col-grab .col-doc,.col-drag .col-doc{-webkit-user-select:none;user-select:none}
+  .col-drag .col-doc,.col-drag .col-doc *{cursor:grabbing}
+}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){
+  .col-grab .col-doc{cursor:grab}
+}
+@media (min-width:1100px) and (max-height:720px){
+  :root{--lh:94px}
+  .lane,.lane.bot{padding:12px 18px 14px}
+  .lane .tm{font-size:36px}
+}
+/* TASK-FIX-V22 п. 1: a low window narrower than 1366 px (1180×700, 1280×720) — the text of the card at 16 px (the floor of the
+   card for the checks; the measure of v21 asks 16 below 1366 px), the rows and the result tighter still. At 1366 and wider the
+   card keeps 18 px */
+@media (min-width:1100px) and (max-width:1365px) and (max-height:720px){
+  .engine{--g:8px;padding:14px}
+  .log b,.log .st{font-size:16px}
+  .log li{min-height:28px}
+  .log li.err{margin-top:4px}
+  .r-h{font-size:20px}
+  .r-act,.r-go{font-size:16px}
+  .r-act{margin-top:4px}
+  .r-go{margin-top:6px;padding-top:7px;padding-bottom:8px}
+}
+
+/* ---------- three zones from 1280 px: the title and the list of documents on the left ---------- */
+@media (min-width:1280px){
+  /* TASK-FIX-V22 п. 2: the neighbours were 72 px at 1440×780 (their text in strokes): the column zone was 708 px for a window
+     of 536 and two neighbours. The zones give it more: the side zones a little narrower (the left one 276 px at 1440, the
+     right one 360 — the lanes and the card keep their lines), a gap of 12 px between the left zone and the column, and the first
+     screen takes 12 px of each gutter (the sections under it keep the frame). The neighbours then get 114 px at 1440 */
+  /* TASK-FIX-V22-1C п. 2: the first screen took 12 px of each gutter and stood 12 px from the edges of a laptop window, its title
+     off the grid of the header. Now it keeps the whole gutter (24 px); the room the column lost is taken from the window
+     (0,82 of the 640 px sheet of v21, not 536 px), so the neighbours keep ≥ 105 px at 1440×780 (109) */
+  :root{--zl:clamp(260px,19.2vw,360px);--zr:clamp(360px,25vw,420px);--wmin:525px}
+  /* the left zone stands in the middle of the height of the column */
+  .demo{display:grid;grid-template-columns:var(--zl) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);column-gap:12px;margin:0}
+  /* the header takes the width of the first screen (not the 1240 px frame of the sections): the logo stands over the left edge
+     of the title, the button over the right edge of the cards */
+  .hdr-in{max-width:calc(1760px + 2 * var(--gut))}
+  /* TASK-FIX-V22-1C п. 1: the mail's 1С window is a «peephole» at ≥ 0,85 (it was the whole form at 0,586, its text ~7 px).
+     The card of the mail grows to the left over the right neighbour by --ex (≤ 100 px, module.js peepLay) and stands over it
+     with its own shadow; its height is that of the tallest card of the other documents (--eh), so switching moves nothing.
+     The peephole takes what the result leaves (--resh is reserved from the start: the peephole never changes its size) and
+     is scrolled by the script to the field being filled — the card itself never scrolls */
+  .scene.mail.peep .stage>.engine{margin-left:calc(-1 * var(--ex,0px));height:var(--eh,auto);z-index:3;
+    box-shadow:-18px 0 36px -14px rgba(20,16,10,.45),var(--shadow-card),inset 0 0 0 1px rgba(255,255,255,.07)}
+  .scene.mail.peep .stage>.engine.measure{height:auto}
+  .scene.mail.peep .engine:not(.measure) .e-in{flex:1 1 auto;padding-bottom:calc(var(--resh,0px) + var(--g))}
+  .scene.mail.peep[data-phase="done"] .engine:not(.measure) .e-in{padding-bottom:0}
+  .scene.mail.peep .engine:not(.measure) .onec-box.in{flex:1 1 0;min-height:0;overflow:hidden;border-radius:6px}
+  .scene.mail.peep .res{flex:none}
+  /* the form laid out at the width of the peephole: «Ед.» and «Цена» go, the goods keep their names */
+  .onec.mid .tb th:nth-child(4),.onec.mid .tb td:nth-child(4),.onec.mid .tb th:nth-child(5),.onec.mid .tb td:nth-child(5){display:none}
+  /* the window leaves up to 16 % of the zone (≤ 160 px) on each side for the neighbours, not 13 % (≤ 150) */
+  .col-doc{width:min(640px,max(var(--wmin),calc(100% - 2 * clamp(64px,16%,160px))))}
+  .demo>.hero{grid-column:1;grid-row:2;padding:0 0 28px;text-align:left}
+  /* the title: four or five lines, its size follows the width of the zone; words are never broken */
+  .demo>.hero h1{font-size:calc(var(--zl) * .1);font-weight:400;line-height:1.1;letter-spacing:-.03em;overflow-wrap:normal;hyphens:none}
+  .demo>.hero h1 .ln{display:block}
+  .seg-wrap{grid-column:1;grid-row:3;margin:0}
+  .scene{grid-column:2;grid-row:1/5}
+  /* the list of the five documents: a white plate, the open one is forest with a mint dot (no folders here) */
+  .seg{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--hair);border-radius:18px;background:#fff;
+    box-shadow:0 1px 2px rgba(8,30,20,.04),0 22px 40px -30px rgba(40,28,18,.5)}
+  .tab{height:auto}
+  .tab .back,.tab .paper{display:none}
+  .tab .front{position:relative;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:11px 14px;border-radius:12px;
+    background:none;box-shadow:none;transform:none!important;transition:background-color .25s var(--ease)}
+  .tab .front::before{content:"";flex:none;width:8px;height:8px;border-radius:var(--r-round);background:rgba(30,29,26,.18)}
+  .tab .front b{font-size:18px;font-weight:400;line-height:1.25;letter-spacing:-.01em}
+  .tab:hover .front{background:rgba(30,29,26,.05)}
+  .tab[aria-selected="true"] .front,.tab[aria-selected="true"]:hover .front{background:var(--forest);box-shadow:none}
+  /* the open row keeps the weight of the others: a bold «Сертификат соответствия» went to a second line and moved the whole
+     left zone by 11 px when it was chosen */
+  .tab[aria-selected="true"] .front b{color:#F3EFE6;font-weight:400}
+  .tab[aria-selected="true"] .front::before{background:var(--mint-bright)}
+  .tab:focus-visible .front{outline-offset:1px}
+
+  /* the line from the finding to the result (v16): a thin clay dash with a dot on the finding (column.js) */
+  .col-line{display:block;position:absolute;left:0;top:0;z-index:8;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity .3s var(--ease)}
+  .col-line.on{opacity:1}
+  .col-line path{fill:none;stroke:var(--clay-deep);stroke-width:1.25;stroke-dasharray:4 4}
+  .col-line path.halo{stroke:#fff;stroke-width:5;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+  .col-line circle{fill:var(--clay-deep);stroke:#fff;stroke-width:1.5}
+}
+/* TASK-FIX-V22 п. 7: the title is at least 28 px from 1400 px (it was 28,08 at 1440 only by the width of a wider zone);
+   at 1920 the zone of 360 px gives it 36 */
+@media (min-width:1400px){
+  .demo>.hero h1{font-size:max(28px,calc(var(--zl) * .1))}
+}
+/* from 1600 px the main text of a document is at least 12 px (13,5 px × 0,89) */
+@media (min-width:1600px){
+  :root{--wmin:569px}
+}

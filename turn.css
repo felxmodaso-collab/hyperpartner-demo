@@ -1,0 +1,42 @@
+/* HyperPartner demo v21 — «столб с листами» (TASK-UI-V21-TURN). Loaded after phone.css; turn.js builds the parts.
+   The window of the sheet is one face of a five-sided column; its two neighbours look out from behind its left and right edges
+   (white paper, a hairline, a soft shadow). The window itself stays flat at rest: nothing of
+   this layer touches it until a turn or a drag (turn.js sets and clears its inline transform). The customer liked a thing one
+   wants to turn («хочется потискать»), the owner wanted the page to stay informative: what turns is the real sheet.
+   Geometry (turn.js): the column's axis is R = w / (2·tan 36°) behind the window; a face is rotateY(72°·k) about it, the
+   perspective is chosen so that a neighbour looks out by --peek (36 px; less where the pedestal leaves less room). */
+.turn-rig{display:none}
+.turn-3d .turn-rig{display:block;position:absolute;left:0;top:0;pointer-events:none;--tp:var(--tps,1400px)}
+.turn-n,.turn-face{position:absolute;left:0;top:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.turn-n{width:100%;height:100%;border:1px solid var(--hair);border-radius:8px;background:#fff;opacity:.55;
+  box-shadow:0 1px 3px rgba(30,29,26,.08),0 18px 36px -24px rgba(30,29,26,.45);
+  transform:perspective(var(--tp)) translateZ(calc(var(--tr,500px) * -1)) rotateY(var(--ta)) translateZ(var(--tr,500px))}
+.turn-n[data-s="-1"]{--ta:-72deg}
+.turn-n[data-s="1"]{--ta:72deg}
+/* the third face waits at the back; it comes round during a turn only */
+.turn-n.far{--ta:180deg;visibility:hidden}
+/* a neighbour at rest is clean paper — a hairline and a shadow only: the grey lines in place of text read as decoration
+   (TASK-FIX-V21 п. 6); the hint that the sheet turns is the paper itself. The outgoing sheet of a turn is still the real
+   copy (.turn-face) */
+/* the outgoing sheet: a still copy of the window as it was (no animation of its own, nothing to click) */
+.turn-face{overflow:hidden;background:var(--sheet);pointer-events:none}
+.turn-face *{transition:none!important;animation:none!important}
+/* a desktop: the column stands where the window stands — in the middle of the stage before the hand-off, then it glides to the
+   left together with the window (the same .95 s as .col-doc in module.css); there the room beside it is the 24 px of the
+   pedestal and of the gap to the robot's card, so the neighbours look out less (--tpd) */
+@media (min-width:1100px){
+  .scene[data-lay="solo"] .turn-rig{transform:translateX(var(--cx,0px))}
+  .scene[data-lay="duo"] .turn-rig{--tp:var(--tpd,1200px);transition:transform .95s cubic-bezier(.65,0,.35,1)}
+  .scene[data-lay="duo"] .turn-n{transition:transform .95s cubic-bezier(.65,0,.35,1)}
+}
+/* a tablet: the window is the whole stage, its corners are rounder */
+@media (max-width:1099px){
+  .turn-n{border-radius:16px}
+}
+/* the drag: a horizontal gesture belongs to the column, a vertical one still scrolls the page and the window */
+.turn-3d .col-doc,.turn-flat .col-doc{touch-action:pan-y}
+.turn-grab .col-doc,.turn-drag .col-doc{-webkit-user-select:none;user-select:none}
+@media (hover:hover) and (pointer:fine){
+  .turn-grab .col-doc{cursor:grab}
+}
+.turn-drag .col-doc,.turn-drag .col-doc *{cursor:grabbing}

@@ -1,0 +1,243 @@
+/* HyperPartner demo v21 — the page around the scene: the links of the header, three blocks under the scene (carried over
+   from v20: «Что происходит за эти секунды», «Работает внутри контура компании», the request by INN) and the footer.
+   Loaded last. Tokens (--paper, --forest, --cream, --ease, --frame, --gut) and the forest finish of the dark plates
+   (.step, .src-panel, .lq-card share it with the robot's card: one background, one shadow, one thin inner line) live in
+   module.css. The sections stand in the same container as the scene (main.wrap), so the header, the scene and the
+   sections share one width.
+   Rhythm: 112 px between the blocks on a desktop (80 on a tablet, 64 on a phone), 32 px inside a plate (24 on a phone),
+   radius of a plate 28 px (24 on a tablet and a phone) — the radius of the pedestal of the scene.
+   Type: headings 400 with tracking −0.03 em (as the title of the scene), the text of cards and facts 18 px. No line over a
+   heading and no label over a card's name. */
+:root{--sx-gap:112px;--pl-pad:32px;--pl-r:28px;--ease2:cubic-bezier(.65,0,.35,1);--peach-l:#F3B592}
+
+/* ---------- the header: two links to the sections (a desktop), the button of v15 ---------- */
+.hdr-nav{display:none}
+@media (min-width:1100px){
+  .hdr-nav{display:flex;gap:32px;margin-left:auto;margin-right:32px}
+  .hdr-nav a{position:relative;padding:6px 0;font-size:18px;color:var(--cream-2);text-decoration:none;white-space:nowrap;transition:color .3s var(--ease)}
+  .hdr-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mint-bright);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
+  .hdr-nav a:hover{color:#fff}
+  .hdr-nav a:hover::after{transform:scaleX(1)}
+}
+/* the header button on a tablet and a phone: a 44 px zone of the tap (the header is 56 px high) */
+@media (max-width:1099px){ .btn-hdr{height:44px} }
+/* the narrowest phones: the logo gives way to «PDF по ИНН» */
+@media (max-width:374px){
+  .hdr .brand{flex:0 1 auto;min-width:0}
+  .hdr .brand img{width:100%;max-width:187px;height:auto}
+  .btn-hdr{padding:0 14px}
+}
+
+/* the 1С window draws its icons in <i class="ic"> boxes; their block box came from the stylesheet of the old request block */
+.onec .ic{display:block;flex:none}
+.onec .ic *{vector-effect:non-scaling-stroke}
+
+/* ---------- the blocks ---------- */
+.sx{margin-top:var(--sx-gap);scroll-margin-top:24px}
+.sx-h{font-size:clamp(34px,3vw,44px);font-weight:400;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+/* what enters the screen rises into its place; the delay keeps the order of reading. The hidden start is set by sections.js
+   (class rv-on), so without the script nothing stays invisible */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 110ms)}
+.rv-on .rv:not(.seen){opacity:0;transform:translateY(22px)}
+
+/* ---------- what happens in these seconds: three dark plates, the scene between the name and the words ---------- */
+.sx-how .sx-h{max-width:16em;margin:0 auto;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.step{display:grid;grid-template-rows:auto auto 1fr;justify-items:start;padding:var(--pl-pad);border-radius:var(--pl-r)}
+.step::before{border-radius:calc(var(--pl-r) - 8px)}
+.step>*{position:relative}
+.step h3{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.step p{font-size:18px;line-height:1.45;color:rgba(241,237,228,.88);text-wrap:pretty}
+/* the name, the scene and the words of the three plates stand on common lines */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:1100px){
+    .steps{grid-template-rows:auto auto 1fr}
+    .step{grid-row:span 3;grid-template-rows:subgrid}
+  }
+}
+
+/* the scene: a sheet in miniature — a dark sheet with a lit edge, two more behind it, round marks for words */
+.st-mini{--b:13px;--g:4px;--sw:calc(var(--b) * 7 + var(--g) * 6 + 8px);--edge:#4FE0BD;--edge2:#2B9C83;--edge3:#1F6F5E;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(16,var(--b));grid-auto-rows:var(--b);gap:var(--g);
+  justify-self:center;align-self:center;padding:18px 20px;margin:28px 22px 28px 0;border-radius:12px}
+/* one layer draws the whole pile: the face of the front sheet, its lit edge, then the sheets behind it with their edges */
+.st-mini::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(165deg,#1D463C 0%,#12302A 55%,#0C211C 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),9px -7px 0 0 #123029,13px -6px 0 0 var(--edge2),18px -14px 0 0 #0F2823,22px -13px 0 0 var(--edge3),0 26px 36px -18px rgba(4,12,10,.8)}
+/* three scenes, three things: one sheet before the check; the sheet and its source; the pile where the finding is */
+.st-mini[data-mini=dep]::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),0 26px 36px -18px rgba(4,12,10,.8)}
+.st-mini[data-mini=chk]::before{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),4px 1px 0 0 var(--edge),30px 18px 0 -8px #123029,34px 19px 0 -8px var(--edge2),0 26px 36px -18px rgba(4,12,10,.8)}
+.step:nth-child(2) .st-mini{--edge:#B8F5E4;--edge2:#7DDCC4;--edge3:#4FBDA4}
+.step:nth-child(3) .st-mini{--edge:#FBD9C2;--edge2:#EFB392;--edge3:#D9906B}
+.st-mini i{border-radius:50%;background:rgba(150,196,182,.34);transform:scale(.26)}
+.st-mini i.k,.st-mini i.l{background:#ECE6D6;transform:scale(.6)}
+.st-mini i.l{opacity:.55}
+.st-mini[data-mini=dep] i.p{border-radius:3px;background:#040B09;transform:scale(1.36,.74)}
+.st-mini[data-mini=chk] i.m{background:#5FE8C8;transform:scale(.7);box-shadow:0 0 9px rgba(95,232,200,.75)}
+.st-mini[data-mini=fnd] i.k{opacity:.42}
+.st-mini[data-mini=fnd] i.f{opacity:1;background:#F5946A;transform:scale(.84) translateY(-3px);box-shadow:0 0 10px rgba(245,148,106,.7)}
+/* the scenes move once their plate is seen: the scanner line and the tapes; the line being read; the finding standing out.
+   The keyframes end in the same places as the still state above, so nothing jumps when a loop begins */
+.seen .st-mini[data-mini=dep]::after{content:"";position:absolute;left:14px;right:14px;top:10px;height:1.5px;background:#33CCA6;opacity:0;animation:sweep 4.6s var(--ease2) infinite}
+@keyframes sweep{0%{transform:translateY(0);opacity:0}6%{opacity:.9}44%{transform:translateY(var(--sw));opacity:.9}50%,100%{transform:translateY(var(--sw));opacity:0}}
+.seen .st-mini[data-mini=dep] i.p{animation:tape 4.6s steps(1,end) infinite;animation-delay:calc(var(--y) * 150ms)}
+@keyframes tape{0%,14%{border-radius:50%;background:#ECE6D6;transform:scale(.6)}15%,88%{border-radius:3px;background:#040B09;transform:scale(1.36,.74)}89%,100%{border-radius:50%;background:#ECE6D6;transform:scale(.6)}}
+.seen .st-mini[data-mini=chk] i.k{animation:read 3.8s var(--ease) infinite;animation-delay:calc((var(--x) + var(--y) * 2.2) * 34ms)}
+@keyframes read{0%,6%{background:#ECE6D6;transform:scale(.6)}12%{background:#5FE8C8;transform:scale(.7) translateY(-2px)}30%,100%{background:#ECE6D6;transform:scale(.6)}}
+.seen .st-mini[data-mini=chk] i.m{animation:line 3.8s var(--ease) infinite}
+@keyframes line{0%,8%{background:#ECE6D6;transform:scale(.6);box-shadow:none}18%,82%{background:#5FE8C8;transform:scale(.7);box-shadow:0 0 9px rgba(95,232,200,.75)}92%,100%{background:#ECE6D6;transform:scale(.6);box-shadow:none}}
+.seen .st-mini[data-mini=fnd] i.k{animation:calm 4.4s var(--ease) infinite}
+@keyframes calm{0%,14%{opacity:1}24%,86%{opacity:.42}96%,100%{opacity:1}}
+.seen .st-mini[data-mini=fnd] i.f{animation:found 4.4s var(--ease) infinite}
+@keyframes found{0%,14%{background:#ECE6D6;transform:scale(.6);box-shadow:none}26%,86%{background:#F5946A;transform:scale(.84) translateY(-3px);box-shadow:0 0 10px rgba(245,148,106,.7)}96%,100%{background:#ECE6D6;transform:scale(.6);box-shadow:none}}
+
+/* ---------- what it is connected to: one dark panel — the heading, the belt of sources, three facts ---------- */
+.src-panel{padding:48px var(--pl-pad) var(--pl-pad);border-radius:var(--pl-r);overflow:hidden}
+.src-panel::before{border-radius:calc(var(--pl-r) - 8px)}
+.src-panel>*{position:relative}
+.src-panel .sx-h{max-width:19em;margin:0 auto;text-align:center;color:var(--cream)}
+/* the belt runs under the heading from edge to edge of the panel; its list is doubled by sections.js and runs by half of
+   its width (the gap after the last item is padding, so the loop has no jump) */
+.belt{margin:40px calc(-1 * var(--pl-pad)) 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+.belt-row{display:flex;gap:12px;width:max-content;padding-right:12px;animation:belt 38s linear infinite}
+.belt:hover .belt-row{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.belt-row li{flex:none;display:flex;align-items:center;gap:12px;padding:14px 24px 14px 18px;border-radius:var(--r-pill);background:rgba(8,20,17,.5);box-shadow:inset 0 0 0 1px rgba(123,232,205,.26);font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;color:var(--cream)}
+.belt-row li i{flex:none;width:8px;height:8px;border-radius:var(--r-round);background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.18),0 0 12px rgba(52,199,167,.7)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px;padding-top:32px;border-top:1px solid rgba(241,237,228,.10)}
+.facts li{display:grid;gap:8px;align-content:start;padding:0 28px}
+.facts li:first-child{padding-left:0}
+.facts li+li{border-left:1px solid rgba(241,237,228,.10)}
+.facts b{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.035em;color:var(--cream)}
+.facts span{max-width:20em;font-size:18px;line-height:1.42;color:rgba(241,237,228,.72)}
+
+/* ---------- the request: the words, a sample sheet of the PDF, the dark card of the form ---------- */
+.lq{display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(380px,420px);gap:56px;align-items:center}
+.lq-copy .sx-h{font-size:clamp(32px,2.8vw,40px)}
+.lq-copy p{margin-top:20px;max-width:30em;font-size:18px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+/* the sheet of the PDF: a paper with a second one under it, a slight tilt on a desktop; its words are a sample, not page text */
+.pdf{display:grid;justify-items:center;margin:0}
+.pdf-sheet{width:min(100%,340px);padding:26px 24px 28px;border-radius:8px;background:#FFFEFB;color:var(--ink);
+  box-shadow:0 1px 0 rgba(22,48,43,.08),0 34px 60px -30px rgba(22,48,43,.5),14px -10px 0 -4px #EFEAE0,0 0 0 1px rgba(22,48,43,.04);transition:transform .8s var(--ease)}
+.pdf-k{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.pdf-k b{font-weight:600}
+.pdf-k span{font-size:14px;letter-spacing:0;color:#8B847A}
+.pdf-co{margin-top:2px;font-size:15px;color:#6B665E}
+.pdf dl{display:grid;gap:12px;margin:16px 0 0;padding:14px 0 2px;border-top:1px solid #DDD6CA}
+.pdf dt{font-size:14px;font-weight:600;color:var(--mint-deep)}
+.pdf dd{margin-top:2px;font-size:15px;line-height:1.35}
+.pdf-h{margin-top:16px;padding-top:14px;border-top:1px solid #DDD6CA;font-size:15px;font-weight:600}
+.pdf-ideas{display:grid;gap:8px;margin-top:10px}
+.pdf-ideas li{position:relative;padding-left:18px;font-size:15px;line-height:1.35}
+.pdf-ideas li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:1.5px;background:var(--clay)}
+
+.lq-card{padding:var(--pl-pad);border-radius:var(--pl-r)}
+.lq-card::before{border-radius:calc(var(--pl-r) - 8px)}
+.lq-card>*{position:relative}
+.lf{display:grid;gap:16px}
+.f{display:grid;gap:8px}
+.f label{font-size:18px;letter-spacing:-.01em;color:rgba(241,237,228,.86)}
+/* the fields: dark glass with a hairline, as the controls of the site on its dark panels */
+.f input{width:100%;height:58px;padding:0 18px;border:0;border-radius:14px;background:rgba(6,16,13,.55);color:#F5F2EA;font-size:19px;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px rgba(241,237,228,.18);transition:box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.f input::placeholder{color:rgba(241,237,228,.42)}
+.f input:hover{box-shadow:inset 0 0 0 1px rgba(241,237,228,.30)}
+.f input:focus{outline:none;background:rgba(6,16,13,.72);box-shadow:inset 0 0 0 1.5px #34C7A7,0 0 0 4px rgba(52,199,167,.16)}
+.f input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #EDA27C}
+.inn-box{position:relative}
+.inn-box input{padding-right:150px;letter-spacing:.03em}
+.inn-b{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:400;color:rgba(241,237,228,.55);white-space:nowrap;pointer-events:none}
+.inn-b.ok{color:#7BE8CD;font-weight:600}
+.inn-b.bad{color:#EDA27C;font-weight:600}
+.f-err{font-size:16px;line-height:1.3;color:var(--peach-l)}
+.f-err:empty{display:none}
+/* the consent: a square of the card's own look; the whole line with its text is the zone of the tap */
+.chk{display:flex;align-items:center;gap:12px;font-size:18px;line-height:1.35;color:rgba(241,237,228,.78);cursor:pointer}
+.chk span{text-wrap:balance}
+.chk a{color:#F5F2EA;text-underline-offset:3px}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;display:grid;place-content:center;width:24px;height:24px;margin:0;border-radius:8px;background:rgba(241,237,228,.06);box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.42);cursor:pointer;transition:background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.chk input::after{content:"";width:11px;height:6px;margin-top:-3px;border-left:2px solid #0B1815;border-bottom:2px solid #0B1815;transform:rotate(-45deg) scale(0);transition:transform .25s var(--ease)}
+.chk input:checked{background:#34C7A7;box-shadow:0 0 0 4px rgba(52,199,167,.16)}
+.chk input:checked::after{transform:rotate(-45deg) scale(1)}
+.chk input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #EDA27C}
+.chk input:focus-visible{outline:2px solid #7BE8CD;outline-offset:3px}
+/* the one white pill of the dark card */
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:58px;margin-top:4px;border-radius:var(--r-pill);background:#FFFEFB;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.01em;box-shadow:0 16px 28px -18px rgba(4,12,10,.9);transition:background-color .35s var(--ease),transform .35s var(--ease)}
+.btn::after{content:"";width:9px;height:9px;color:var(--mint-deep);border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--ease)}
+.btn:hover{background:#E6F5EF}
+.btn:hover::after{transform:translateX(4px) rotate(45deg)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default}
+.safe{font-size:18px;line-height:1.35;color:rgba(241,237,228,.62);text-align:center;text-wrap:balance}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* after sending, the form gives its place to the state of the request */
+.sent{display:none}
+.lq-card[data-state=sent] .lf{display:none}
+.lq-card[data-state=sent] .sent{display:grid;gap:12px;animation:rowIn .45s var(--ease) both}
+.sent h3{font-size:28px;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+.sent h3:focus{outline:none}
+.sent p{font-size:18px;line-height:1.45;color:rgba(241,237,228,.74)}
+.sent p b{font-weight:600;color:#F5F2EA}
+.sent button{justify-self:start;height:48px;margin-top:8px;padding:0 20px;border:1px solid rgba(123,232,205,.5);border-radius:var(--r-pill);color:#7BE8CD;font-size:18px;font-weight:600;transition:background-color .25s var(--ease)}
+.sent button:hover{background:rgba(123,232,205,.1)}
+
+/* ---------- the footer ---------- */
+.foot{background:var(--forest-deep);color:rgba(241,237,228,.66);font-size:18px;line-height:1.5}
+.foot-in{display:grid;gap:10px;max-width:calc(var(--frame) + 2 * var(--gut));margin:0 auto;padding:32px var(--gut) 40px}
+.foot img{display:block;width:auto;height:14px;margin-bottom:8px}
+.foot a{color:var(--cream);text-underline-offset:3px}
+
+/* ---------- widths ---------- */
+@media (min-width:1100px){
+  .pdf-sheet{transform:perspective(1300px) rotateY(-13deg) rotateX(4deg)}
+  .pdf:hover .pdf-sheet{transform:perspective(1300px) rotateY(-4deg) rotateX(1deg) translateY(-6px)}
+}
+/* a narrow desktop: the scene of a step and the columns of the request get smaller */
+@media (min-width:1100px) and (max-width:1279px){
+  .st-mini{--b:10px;--g:3px}
+  .lq{grid-template-columns:minmax(0,1fr) 300px 380px;gap:40px}
+  .facts b{font-size:36px}
+}
+/* a tablet and a phone: every block in one column */
+@media (max-width:1099px){
+  :root{--sx-gap:80px;--pl-pad:28px;--pl-r:24px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:40px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:24px}
+  .facts li{padding:0}
+  .facts li+li{padding-top:24px;border-left:0;border-top:1px solid rgba(241,237,228,.10)}
+  .facts b{font-size:36px}
+  .lq{grid-template-columns:minmax(0,1fr);gap:40px;max-width:600px;margin:0 auto}
+  /* one column: the form comes right under its words, the sample of the PDF after it (as v15 on a phone) */
+  .pdf{order:3}
+  .belt-row li{padding:12px 22px 12px 18px;font-size:18px}
+}
+/* a tablet: the scene of a step on the left of its words (as in v20) */
+@media (min-width:700px) and (max-width:1099px){
+  .step{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:36px;align-items:start}
+  .step .st-mini{--b:9px;--g:3px;grid-column:1;grid-row:1 / 3;align-self:center;margin:14px 22px 0 0}
+  .step h3{grid-column:2;grid-row:1}
+  .step p{grid-column:2;grid-row:2;margin-top:12px}
+}
+@media (max-width:699px){
+  :root{--sx-gap:64px;--pl-pad:24px}
+  .sx-h{font-size:clamp(28px,7.6vw,32px)}
+  .lq-copy .sx-h{font-size:clamp(28px,7.6vw,32px)}
+  .steps{margin-top:32px}
+  .step{justify-items:stretch}
+  /* TASK-FIX-V21 п. 7: the scene of a step is a hint, not the content — a smaller cell and less air around it, so the three
+     steps take less of a phone screen (was 11 px and 24 px over and under it) */
+  .step .st-mini{--b:8px;--g:3px;justify-self:center;margin:12px 18px 14px 0}
+  .src-panel{padding-top:40px}
+  .belt{margin-top:32px}
+  .facts{margin-top:32px;padding-top:28px}
+  .facts b{font-size:32px}
+  .inn-box input{padding-right:136px}
+  .foot-in{padding:28px var(--gut) 36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv-on .rv:not(.seen){opacity:1;transform:none}
+}
+
+/* ---------- the three plates as on the site and as the client saw them: forest, mint, clay ---------- */
+.step:nth-child(2){background:radial-gradient(90% 70% at 84% -8%,rgba(184,245,228,.34),transparent 60%),linear-gradient(160deg,#2ABBA0 0%,#1F9C84 38%,#14695A 100%);box-shadow:0 44px 80px -48px rgba(22,115,95,.9),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.10)}
+.step:nth-child(3){background:radial-gradient(90% 70% at 84% -8%,rgba(251,217,194,.36),transparent 60%),linear-gradient(160deg,#DC8E63 0%,#CB7A52 40%,#9E4E2A 100%);box-shadow:0 44px 80px -48px rgba(163,82,45,.9),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.10)}
+.step:nth-child(2) p,.step:nth-child(3) p{color:rgba(255,255,255,.93)}
+.foot-c{display:flex;flex-wrap:wrap;gap:6px 22px}

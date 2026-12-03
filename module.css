@@ -5,7 +5,8 @@
    one forest card for the robot's work with a thin inner line (radius of the line = radius of the card − its inset).
    Motion: transform, opacity, clip-path and colour only; no element changes its place or its size after the start.
    Numbers carry no sign in front of them; tabular figures everywhere a number changes.
-   Text outside the paper is 18 px and larger (labels in caps 12–14 px, the consent line and badges 16 px). */
+   v21: text outside the paper has two levels — the main text 18 px, one caption 16 px; no labels in caps except the plate
+   «Деперсонализация данных» and the masks (the owner, 03.12: «тексты поменьше», «под-под-заголовки» are AI slop). */
 :root{
   --paper:#F5F4F0; --ink:#1E1D1A; --ink-2:rgba(30,29,26,.7); --hair:#EAE4DA; --line:rgba(22,48,43,.16);
   --forest:#16302B; --forest-deep:#0F231F; --cream:#F1EDE4; --cream-2:rgba(241,237,228,.76); --cream-3:rgba(241,237,228,.5);
@@ -42,42 +43,72 @@ i,em{font-style:normal}
 .btn-hdr:hover{background:#fff}
 .btn-hdr .s{display:none}
 .wrap{max-width:calc(var(--frame) + 2 * var(--gut));margin:0 auto;padding:0 var(--gut) 96px}
-.hero{padding:44px 0 34px;text-align:center}
-.eyb span{display:inline-flex;align-items:center;min-height:30px;padding:4px 14px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;font-size:12.5px;line-height:1.3;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-deep)}
-.hero h1{margin-top:12px;font-size:clamp(30px,3.4vw,50px);font-weight:400;line-height:1.06;letter-spacing:-.03em}
-.hero h1 .ln{display:block}
+/* v15: the title is one line over the scene; the scene is the first screen */
+.hero{padding:18px 0 14px;text-align:center}
+.hero h1{font-size:clamp(24px,2.1vw,30px);font-weight:400;line-height:1.15;letter-spacing:-.025em}
+.hero h1 .ln{display:inline}
 .hero h1 em{color:var(--mint-deep)}
-.hero .sub{max-width:1100px;margin:14px auto 0;color:var(--ink-2)}
 
-/* ---------- department and document: one control, the dark plate slides to the chosen one ---------- */
-.seg-wrap{position:sticky;top:0;z-index:30;display:flex;justify-content:center;margin:0 calc(-1 * var(--gut));padding:10px var(--gut) 18px;background:var(--paper)}
-.seg{position:relative;display:flex;gap:2px;max-width:100%;padding:5px;border:1px solid var(--hair);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(8,30,20,.04);overflow-x:auto;scrollbar-width:none}
-.seg::-webkit-scrollbar{display:none}
-.seg .pill{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:13px;background:var(--forest);transition:transform .5s var(--ease),width .5s var(--ease);pointer-events:none}
-.tab{position:relative;z-index:1;flex:none;display:grid;gap:1px;padding:7px 18px 8px;border-radius:13px;text-align:left;white-space:nowrap;transition:color .3s var(--ease)}
-.tab small{font-size:11.5px;line-height:1.3;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-deep);transition:color .3s var(--ease)}
-.tab span{line-height:1.25}
-.tab[aria-selected="true"]{color:var(--cream)}
-.tab[aria-selected="true"] small{color:var(--mint-bright)}
-
-/* ---------- the scene: one warm pedestal under everything ---------- */
-.scene{position:relative;padding:36px 40px 40px;border-radius:28px;
+/* ---------- the pedestal: the folders and the scene stand on one warm plate (as in v3) ---------- */
+.demo{position:relative;padding:14px 24px 20px;border-radius:28px;
   background:radial-gradient(95% 85% at 84% 4%,#f3e3d3 0%,rgba(243,227,211,0) 55%),radial-gradient(85% 85% at 4% 98%,#e9e2d6 0%,rgba(233,226,214,0) 60%),linear-gradient(135deg,#f1ede5,#ebe4d9)}
+
+/* ---------- department and document: five folders (v3). A sheet peeps out of each folder; the open one is dark ---------- */
+.seg-wrap{position:relative;z-index:30;margin-bottom:12px}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tab{position:relative;display:block;height:84px;text-align:left;-webkit-tap-highlight-color:transparent}
+.tab .back{position:absolute;left:0;right:0;top:12px;bottom:0;border-radius:4px 14px 14px 14px;background:#DCCBB0;transition:background-color .35s var(--ease)}
+.tab .back::before{content:"";position:absolute;left:0;top:-11px;width:42%;height:15px;border-radius:9px 14px 0 0;background:inherit}
+.tab .paper{position:absolute;left:14px;right:14px;top:4px;height:56px;border-radius:5px;background:#fff;box-shadow:0 8px 16px -10px rgba(40,28,18,.45);transform:translateY(10px);transition:transform .55s var(--ease)}
+.tab .paper svg{display:block;width:100%;height:100%}
+.tab .paper rect{fill:#CFC7BA}
+.tab .paper rect.l{fill:#E6E0D6}
+.tab .paper .g rect,.tab .paper .g path{fill:none;stroke:#DCD5C9;stroke-width:1.2}
+.tab .front{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;flex-direction:column;justify-content:center;padding:0 12px 0 14px;border-radius:12px;
+  background:linear-gradient(180deg,#EEE2CF,#E8DAC4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 24px -16px rgba(40,28,18,.55);transform-origin:50% 100%;transition:transform .55s var(--ease),background .35s var(--ease)}
+.tab .front b{font-size:18px;font-weight:600;line-height:1.12;letter-spacing:-.02em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--ink)}
+/* v21: the department is not shown — the role in the person's lane («Менеджер по закупкам», «Юрист») already says it */
+.tab .front small{display:none}
+.tab:hover .paper{transform:translateY(-2px)}
+.tab:hover .front{transform:perspective(600px) rotateX(-12deg)}
+.tab:focus-visible{outline:none}
+.tab:focus-visible .front{outline:2px solid var(--mint-bright);outline-offset:3px}
+.tab[aria-selected="true"] .back{background:#0E231F}
+.tab[aria-selected="true"] .front{background:linear-gradient(180deg,#1C3A34,var(--forest));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 28px -16px rgba(8,30,20,.7)}
+.tab[aria-selected="true"] .front b{color:#F3EFE6}
+.tab[aria-selected="true"] .paper{transform:translateY(-6px)}
+.tab[aria-selected="true"]:hover .front{transform:none}
+
+/* ---------- the scene ---------- */
+.scene{position:relative}
 /* the race: two blocks, each heads its column — the person, a white card over the white sheet; the digital employee, a forest card
-   over its forest card. In a block: who, what he does now, the clock; the track is the bottom edge of the block */
-.race{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0 24px;margin-bottom:20px}
-.lane{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;row-gap:3px;align-items:center;align-content:center;min-height:106px;padding:18px 22px 22px;border:1px solid var(--hair);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(8,30,20,.04),0 22px 40px -30px rgba(40,28,18,.5);overflow:hidden}
+   over its forest card. v15: the clocks are the main accent (44 px), who and what he does now stand to the left of them */
+.race{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0 24px;margin-bottom:12px}
+.lane{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:center;align-content:center;min-height:76px;padding:12px 20px 14px;border:1px solid var(--hair);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(8,30,20,.04),0 22px 40px -30px rgba(40,28,18,.5);overflow:hidden}
 .lane .av{grid-area:1/1/3/2;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-round);background:rgba(30,29,26,.08);color:var(--ink)}
 .lane .av svg{width:24px;height:24px}
 /* the digital employee carries the mark of HyperPartner from the brand book */
 .lane .av img{display:block;width:22px;height:auto;margin-left:1px}
 .lane .who{display:contents}
-.lane .who b{grid-area:1/2;font-weight:600;line-height:1.25}
-.lane .who span{grid-area:2/2/3/-1;min-height:1.4em;line-height:1.4;color:var(--ink-2)}
+.lane .who b{grid-area:1/2;font-size:18px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .who span{grid-area:2/2;min-height:1.35em;font-size:16px;line-height:1.35;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lane .who span.fin{color:var(--clay-deep);font-weight:600}
-.lane .tm{grid-area:1/3;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+/* the person after the robot's finish: how much of his work is still ahead */
+.lane .who span.left{color:var(--clay-deep);font-weight:600;white-space:nowrap}
+.lane .tm{grid-area:1/3/3/4;font-size:44px;line-height:1;font-weight:600;letter-spacing:-.035em;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .lane .tm small{font-size:18px;font-weight:400;letter-spacing:-.01em;color:var(--ink-2)}
-.lane .tm svg{display:inline-block;width:20px;height:20px;margin-right:5px;vertical-align:-2px}
+.lane .tm svg{display:inline-block;width:14px;height:14px;margin-right:4px;vertical-align:-1px}
+/* the robot's clock is dim while it waits for the document (nothing is counted for it), and stops with the mark «готово» */
+.lane.bot .tm:not(.go){opacity:.35}
+.lane .okp{display:inline-flex;align-items:center;height:24px;margin-right:8px;padding:0 10px;border-radius:var(--r-pill);background:var(--mint-bright);color:var(--forest-deep);font-size:16px;line-height:1;font-weight:600;vertical-align:1px;margin-block:-3px}
+/* TASK-FIX-V21 п. 1: the pill «готово» is taller than the line it stands in; the negative margins keep it out of the line box,
+   so the lane (and the scene under it) is as high at the finish as before the run — at 1366×650 it grew by 2 px */
+.lane.bot .tm svg{width:22px;height:22px;margin-right:6px;vertical-align:4px}
+.race.fin .lane.bot .tm{animation:stopT .6s var(--ease) both}
+.lane.bot::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--mint-bright),0 0 0 0 rgba(39,180,153,.5);opacity:0;pointer-events:none}
+.race.fin .lane.bot::after{animation:flashL 1.1s var(--ease) both}
+@keyframes stopT{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes flashL{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 .lane .tr{position:absolute;left:0;right:0;bottom:0;display:block;height:5px;background:rgba(30,29,26,.08);overflow:hidden}
 .lane .tr i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0)}
 .lane.hum .tr i{background:rgba(30,29,26,.55)}
@@ -92,18 +123,31 @@ i,em{font-style:normal}
 .lane.bot .tr{background:rgba(255,255,255,.12)}
 .lane.bot .tr i{background:linear-gradient(90deg,var(--mint-deep),var(--mint-bright))}
 /* one quiet control, a round button: run the comparison again (its name is in aria-label and in the hint) */
-.again{grid-area:1/4;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:var(--cream);transition:background .25s var(--ease),opacity .3s var(--ease)}
+.lane .tm{transform-origin:100% 50%}
+.again{grid-area:1/4/3/5;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:var(--cream);transition:background .25s var(--ease),opacity .3s var(--ease)}
 .again:hover{background:rgba(255,255,255,.18)}
 .again svg{width:18px;height:18px}
 .scene:not([data-phase="done"]) .again{opacity:0;pointer-events:none}
 .again span{display:none}
 
 /* ---------- the stage: the document on the left, the robot's work on the right ---------- */
-.stage{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:24px;align-items:start}
-.col-doc{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px}
+/* v15: the stage has the height the script gives it (the screen minus the folders and the lanes): the document lives in a window
+   of that height and the window scrolls to where the work goes on — no zoom. The robot's card is no taller than the window */
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:24px;align-items:stretch}
+.col-doc{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden;border-radius:8px;background:var(--sheet);box-shadow:var(--shadow-sheet)}
+/* the edges of the window soften when it is scrolled (TASK-FIX-V21 п. 4): a line cut by the top edge (the mask of «От:» in the
+   mail) read as a dark stripe — a defect. Two sticky strips of the paper's colour fade the content over 14 px at the top and
+   at the bottom; they take no room (negative margins) and appear only with .scrolled (module.js), so a window at its top
+   looks as before */
+.col-doc::before,.col-doc::after{content:"";position:sticky;z-index:7;flex:none;align-self:stretch;display:block;height:14px;pointer-events:none;opacity:0;transition:opacity .2s var(--ease)}
+.col-doc::before{top:0;margin-bottom:-14px;background:linear-gradient(180deg,var(--sheet),rgba(255,255,255,0))}
+.col-doc::after{bottom:0;margin-top:-14px;background:linear-gradient(0deg,var(--sheet),rgba(255,255,255,0))}
+.col-doc.scrolled::before,.col-doc.scrolled::after{opacity:1}
 .sheet-scroll{max-width:100%}
-.sheetbox{position:relative}
-.sheet{position:absolute;left:0;top:0;width:640px;overflow:hidden;border-radius:4px;background:var(--sheet);box-shadow:var(--shadow-sheet);transform-origin:0 0}
+.sheetbox{position:relative;flex:none}
+.sheet{position:absolute;left:0;top:0;width:640px;overflow:hidden;border-radius:4px;background:var(--sheet);transform-origin:0 0}
+/* the path of the document is named by the plate on the sheet and by the lane of the robot: its row is not shown (v15) */
+.flow{display:none!important}
 /* the path of the document, one row over the stage: it arrives, its data are depersonalised, the digital employee gets it.
    The third step stands exactly over the robot's card. A step has no number: a ring (waiting), a beating dot (now), a tick (done). */
 .flow{display:grid;grid-template-columns:auto minmax(0,1fr) calc((100% - 24px) * .44);column-gap:24px;margin-bottom:18px}
@@ -146,8 +190,8 @@ i,em{font-style:normal}
 .hud-i .ok{opacity:0}
 .hud p{display:grid;gap:2px;min-width:0}
 .hud b{font-size:18px;line-height:1.2;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.hud span{font-size:18px;line-height:1.3;color:var(--cream-2)}
-.hud span:empty{display:none}
+/* v21: the plate says one thing — the line under it («Закрываем ФИО, телефоны и подписи») repeated what the masks show */
+.hud span{display:none}
 .hud.on:not(.done) b{animation:blink .9s ease-in-out infinite}
 .hud.on:not(.done) .hud-i{animation:hudp .9s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
@@ -156,6 +200,8 @@ i,em{font-style:normal}
 .hud.done .hud-i{background:rgba(255,255,255,.18);color:#fff}
 .hud.done .lk{opacity:0}
 .hud.done .ok{opacity:1}
+/* «Персональные данные обезличены» is a sentence, not a label: only the name of the process is set in caps */
+.hud.done b{letter-spacing:-.01em;text-transform:none}
 /* what the person has selected with his mouse: the usual selection of text, drawn over the sheet */
 .sel{position:absolute;left:0;top:0;z-index:4;width:0;height:0;border-radius:2px;background:rgba(38,118,255,.3);opacity:0;pointer-events:none;transition:width 0ms cubic-bezier(.4,0,.3,1),opacity .15s linear}
 /* the person works on the sheet itself: his cursor with his role; the way and its duration are set by the script */
@@ -163,7 +209,15 @@ i,em{font-style:normal}
 .cur>*{opacity:0;transition:opacity .4s var(--ease)}
 .cur.on>*{opacity:1}
 .cur svg{flex:none;width:22px;height:26px;margin:-2px 0 0 -3px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.32))}
-.cur b{position:absolute;left:12px;top:24px;display:flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 3px;border:1px solid rgba(30,29,26,.16);border-radius:var(--r-pill);background:#fff;color:var(--ink);font-size:16px;line-height:1;font-weight:600;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(30,29,26,.5);transition:opacity .4s var(--ease),transform 0ms cubic-bezier(.45,.05,.3,1),top .3s var(--ease)}
+/* v15: the label stands exactly where labelSpot found a place free of text (left/top 12/24 were added on top of its offset and
+   put it onto the next line of the sheet) */
+.cur b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;height:30px;padding:0 13px 0 3px;border:1px solid rgba(30,29,26,.16);border-radius:var(--r-pill);background:#fff;color:var(--ink);font-size:16px;line-height:1;font-weight:600;white-space:nowrap;box-shadow:0 10px 20px -8px rgba(30,29,26,.5);transition:opacity .4s var(--ease),transform 0ms cubic-bezier(.45,.05,.3,1),top .3s var(--ease)}
+/* «Ctrl+C»: a small sign of copying blinks over the arrow, no words (v15) */
+.cur .cpy{position:absolute;left:14px;top:-22px;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--forest);color:#fff;box-shadow:0 6px 12px -6px rgba(8,30,20,.6)}
+.cur .cpy svg{width:15px;height:15px;margin:0;filter:none}
+.cur.on .cpy,.cur .cpy{opacity:0;transform:translateY(4px) scale(.8)}
+.cur.cp .cpy{animation:cpy .75s var(--ease) both}
+@keyframes cpy{0%{opacity:0;transform:translateY(4px) scale(.8)}25%{opacity:1;transform:none}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
 /* over a mask or the finding the label would hide them: there it stands over the arrow */
 .cur.up b{top:-34px}
 .cur b::before{content:"";flex:none;width:22px;height:22px;border-radius:var(--r-round);background:rgba(30,29,26,.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8.5' r='4' fill='%231E1D1A'/%3E%3Cpath d='M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3' fill='%231E1D1A'/%3E%3C/svg%3E") center/15px no-repeat}
@@ -190,39 +244,42 @@ i,em{font-style:normal}
 .doc .fa-tb td.lit.err{background-color:#FFE4D4;box-shadow:inset 0 2px 0 var(--clay-deep),inset 0 -2px 0 var(--clay-deep);font-weight:700;animation:none}
 
 /* ---------- the robot's work: one forest card with a thin inner line ---------- */
-.engine,.lead-card{position:relative;color:var(--cream);
+.engine,.step,.src-panel,.lq-card{position:relative;color:var(--cream);
   background:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(120% 90% at 84% -6%,rgba(31,156,132,.26),transparent 58%),radial-gradient(90% 70% at 0% 100%,rgba(247,207,180,.08),transparent 60%),linear-gradient(180deg,var(--forest),var(--forest-deep));
   box-shadow:var(--shadow-card),inset 0 0 0 1px rgba(255,255,255,.07)}
-.engine::before,.lead-card::before{content:"";position:absolute;inset:8px;border-radius:16px;padding:1px;pointer-events:none;
+.engine::before,.step::before,.src-panel::before,.lq-card::before{content:"";position:absolute;inset:8px;border-radius:16px;padding:1px;pointer-events:none;
   background:linear-gradient(165deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 50%,rgba(255,255,255,.12));
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0)}
-.engine{--g:24px;min-width:0;display:flex;flex-direction:column;gap:var(--g);padding:32px;border-radius:24px}
+.engine{--g:14px;min-width:0;display:flex;flex-direction:column;padding:22px;border-radius:24px}
 .engine>*{position:relative}
 .engine>.sr{position:absolute}
-/* what the robot is connected to: every conclusion below comes from these sources and from the document */
-.e-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--cream-2)}
-.e-acc span{margin-right:2px}
-.e-acc i{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-pill);background:rgba(255,255,255,.07);color:var(--cream);white-space:nowrap}
+/* v15, a desktop: the card grows with its parts up to the height of the window; its inside then scrolls (by the script) */
+.e-in{position:relative;display:flex;flex-direction:column;gap:var(--g);min-height:0;overflow:hidden}
+.e-in>*{position:relative}
+.e-in>.sr{position:absolute}
+.e-acc{display:none}
 /* until the hand-off nothing is said over the card: the robot's lane reads «ждёт документ», the coming checks lie out of focus */
 @keyframes got{from{outline:3px solid rgba(39,180,153,.95);outline-offset:0}to{outline:3px solid rgba(39,180,153,0);outline-offset:12px}}
 
 /* the checks come one by one while the robot goes over the sheet; their places are kept from the start */
 /* the checks come in one by one and the card grows with each (class has — at least one is in); measure — the card as it will be in the end */
-.log{display:none;gap:12px}
+/* v15: a check is one short line — what is checked, and its answer in mint with a tick; no chips, no frames */
+.log{display:none;gap:2px}
 .log.has,.engine.measure .log{display:grid}
-.log li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:46px;padding:7px 8px 7px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.05);transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.log li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:4px 4px 4px 2px;border-bottom:1px solid rgba(255,255,255,.09)}
 .log li:not(.show){display:none}
 .engine.measure .log li{display:flex}
-.log b{font-weight:600;line-height:1.25}
-.log .st{position:relative;display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:var(--r-pill);background:rgba(39,180,153,.2);color:#9BE6D4;font-size:16px;white-space:nowrap;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.log b{min-width:0;font-size:18px;font-weight:400;line-height:1.3;color:var(--cream-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log .st{position:relative;flex:none;display:inline-flex;align-items:center;min-height:26px;color:#9BE6D4;font-size:18px;font-weight:600;white-space:nowrap}
 .log .st em{display:inline-flex;align-items:center;gap:6px}
-.log .st svg{width:13px;height:13px}
-.log .sp{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--mint-bright);border-radius:var(--r-round);opacity:0}
-.log li.now .st{background:rgba(255,255,255,.07)}
+.log .st svg{width:16px;height:16px}
+.log .sp{position:absolute;right:2px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--mint-bright);border-radius:var(--r-round);opacity:0}
 .log li.now .st em{visibility:hidden}
 .log li.now .sp{opacity:1;animation:spin .6s linear infinite}
-.log li.err{border-color:transparent;background:linear-gradient(120deg,var(--clay),var(--clay-deep))}
-.log li.err .st{background:var(--cream);color:var(--clay-deep);font-weight:600}
+/* the finding: the title bar of the result card */
+.log li.err{margin-top:10px;padding:6px 8px 6px 18px;border:0;border-radius:12px;background:linear-gradient(120deg,var(--clay),var(--clay-deep))}
+.log li.err b{font-weight:600;color:#fff}
+.log li.err .st{padding:0 12px;border-radius:var(--r-pill);background:var(--cream);color:var(--clay-deep)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .scene.mail .log,.scene.mail .engine.measure .log{display:none}
 
@@ -236,33 +293,27 @@ i,em{font-style:normal}
 .res:not(.show){display:none}
 .engine.measure .res{display:block}
 .res:not(.show) .r-card>*{visibility:hidden}
-.r-card{padding:18px 20px 0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;transition:background-color .45s var(--ease),box-shadow .45s var(--ease)}
+.r-card{padding:14px 20px 0;border-radius:16px;background:var(--paper);color:var(--ink);overflow:hidden;transition:background-color .45s var(--ease),box-shadow .45s var(--ease)}
 .res.show .r-card>*{animation:rowIn .45s var(--ease) both}
-/* one sentence that ends with the number */
-.r-h{font-weight:600;line-height:1.25}
-.r-big{display:inline-block;font-size:clamp(38px,3vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.03em;color:var(--clay-deep);white-space:nowrap;vertical-align:baseline}
-.r-cap{margin-top:2px;color:var(--ink-2)}
-/* where the conclusion comes from, and the two records side by side */
-.r-src{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
-.r-src p{color:var(--ink-2)}
-.r-cmp{display:grid;gap:1px;margin-top:4px}
-.r-cmp div{display:flex;justify-content:space-between;gap:16px}
-.r-cmp dd{font-weight:600;text-align:right;white-space:nowrap}
-.r-cmp .bad dd{color:var(--clay-deep)}
-/* what the robot did next: the footer of the same card */
-.r-acts{display:grid;gap:3px;margin:14px -20px 0;padding:12px 20px 14px;border-top:1px solid #DDD6C9;background:#EAE5DA}
-.r-acts li{display:flex;align-items:baseline;gap:8px;line-height:1.3}
-.r-acts svg{flex:none;width:15px;height:15px;color:var(--mint-deep);transform:translateY(2px)}
+@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* v15: one large line of the finding (the number in clay), one line that explains it, one thing the robot did, the way to the form */
+.r-h{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.02em}
+.r-big{display:inline;font-size:inherit;font-weight:600;letter-spacing:inherit;color:var(--clay-deep);white-space:nowrap}
+.r-cap{margin-top:4px;font-size:16px;line-height:1.35;color:var(--ink-2)}
+/* the one thing the robot did next (res.acts[0] in data.js), as in v15: v21 had hidden it, and the result card no longer said
+   what happened to the document after the finding (TASK-FIX-V21 п. 2) */
+/* 18 px (16 in v15): v21 sets the main text of the scene at 18 and a caption at 16 — this line is text, not a caption */
+.r-act{display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:18px;font-weight:600;line-height:1.3}
+.r-act svg{flex:none;width:15px;height:15px;color:var(--mint-deep);transform:translateY(2px)}
 /* a way from the result to the form under the scene */
-.r-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -20px;padding:11px 20px 12px;border-top:1px solid #DDD6C9;background:#EAE5DA;color:var(--mint-deep);font-weight:600;line-height:1.3;text-decoration:none;transition:color .25s var(--ease)}
+.r-go{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px -20px 0;padding:10px 20px 11px;border-top:1px solid #DDD6C9;background:#EAE5DA;color:var(--mint-deep);font-size:18px;font-weight:600;line-height:1.3;text-decoration:none;transition:color .25s var(--ease)}
 .r-go:hover{color:var(--forest)}
 .r-go svg{flex:none;width:18px;height:18px}
 /* the mail: the 1С window is the only light thing in the card, so the result under it stays dark */
 .r-card.ok{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--cream)}
 .r-card.ok .r-big{color:var(--mint-bright)}
 .r-card.ok .r-cap{color:var(--cream-2)}
-.r-card.ok .r-acts{border-top-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
-.r-card.ok .r-acts svg{color:var(--mint-bright)}
+.r-card.ok .r-act svg{color:var(--mint-bright)}
 .r-card.ok .r-go{border-top-color:rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--mint-bright)}
 .r-card.ok .r-go:hover{color:#fff}
 
@@ -293,7 +344,7 @@ i,em{font-style:normal}
 
 /* ---------- entrance (first visit only, never with a query string) ---------- */
 .intro .hero>*,.intro .seg-wrap,.intro .scene{animation:rise .7s var(--ease) both}
-.intro .hero h1{animation-delay:.06s}.intro .hero .sub{animation-delay:.12s}.intro .seg-wrap{animation-delay:.18s}.intro .scene{animation-delay:.24s}
+.intro .hero h1{animation-delay:.06s}.intro .seg-wrap{animation-delay:.14s}.intro .scene{animation-delay:.22s}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ---------- widths and heights ---------- */
@@ -301,44 +352,39 @@ i,em{font-style:normal}
 @media (min-width:1100px) and (max-height:1099px){
   .seg-wrap{position:static}
 }
-@media (min-width:1100px) and (max-height:940px){
-  .hero{padding:32px 0 26px}
-  .scene{padding:28px 32px 32px}
-  .race{margin-bottom:16px}
-  .flow{margin-bottom:14px}
-  .lane{min-height:98px;padding:15px 20px 19px}
-  .engine{--g:20px;min-height:0;padding:28px}
-  .r-big{font-size:38px}
-}
-/* two columns. Before the hand-off the sheet stands alone in the middle of the stage, a little larger, and the robot's card is not there;
-   at the hand-off the sheet glides to the left to its place and the card comes in (the way back, on a new tab, is instant) */
+/* two columns. Before the hand-off the window of the sheet stands alone in the middle of the stage and the robot's card is not
+   there; at the hand-off the window glides to the left to its place and the card comes in (the way back, on a new tab, is instant).
+   The card grows with its parts up to the height of the window (measure — as it will be in the end, for the script) */
 @media (min-width:1100px){
-  .sheet-scroll{transform-origin:50% 0}
-  .scene[data-lay="solo"] .sheet-scroll{transform:translateX(var(--cx,0px)) scale(var(--ck,1))}
-  .scene[data-lay="duo"] .sheet-scroll{transition:transform .95s cubic-bezier(.65,0,.35,1)}
+  .scene[data-lay="solo"] .col-doc{transform:translateX(var(--cx,0px))}
+  .scene[data-lay="duo"] .col-doc{transition:transform .95s cubic-bezier(.65,0,.35,1)}
   .scene[data-lay="solo"] .engine{opacity:0;transform:translateY(14px);pointer-events:none}
   .scene[data-lay="duo"] .engine{transition:opacity .5s var(--ease) .6s,transform .7s var(--ease) .5s}
+  .engine{align-self:start;max-height:100%}
+  .engine.measure{max-height:none}
+  /* the run is over: the document can be read to its end with the wheel (no scrollbar: the window keeps its width) */
+  .scene[data-phase="done"] .col-doc{overflow-y:auto;scrollbar-width:none}
+  .scene[data-phase="done"] .col-doc::-webkit-scrollbar{display:none}
 }
-/* a laptop window: the same scene set tighter, so that it stands in the window whole (or nearly) once it is scrolled to */
-@media (min-width:1100px) and (max-height:860px){
-  .hero{padding:24px 0 18px}
-  .scene{padding:22px 24px 24px}
-  .race{margin-bottom:12px}
-  .lane{min-height:88px;padding:12px 18px 16px}
-  .lane .av{width:40px;height:40px}
-  .lane .tm{font-size:22px}
-  .flow{margin-bottom:10px}
-  .flow li{min-height:38px;padding-top:4px;padding-bottom:4px}
-  .engine{--g:14px;padding:24px}
-  .log{gap:8px}
-  .log li{min-height:42px;padding-top:5px;padding-bottom:5px}
-  .r-card{padding-top:14px}
-  .r-big{font-size:34px}
-  .r-src{margin-top:10px;padding-top:10px}
-  .r-acts{margin-top:12px;padding:10px 20px 12px}
-}
+/* a narrow desktop (1100–1279): a long name of a document goes to a second line of its folder, the department stays */
 @media (min-width:1100px) and (max-width:1279px){
-  .scene{padding:24px}
+  .demo{padding-left:18px;padding-right:18px}
+  .seg{gap:10px}
+  .tab .front{padding:0 10px 0 12px}
+}
+/* a low laptop window (1366×650 and the like): the folders and the lanes are set tighter, so the window of the sheet keeps its height */
+@media (min-width:1100px) and (max-height:720px){
+  .hero{padding:12px 0 10px}
+  .demo{padding:10px 20px 14px}
+  .seg-wrap{margin-bottom:8px}
+  .tab{height:76px}
+  .tab .paper{height:48px}
+  .tab .front{height:54px}
+  .lane{min-height:68px;padding:9px 18px 11px}
+  .lane .av{width:40px;height:40px}
+  .race{margin-bottom:10px}
+  .engine{padding:18px}
+  .r-h{font-size:22px}
 }
 /* phone and tablet: one column — the race, the document, the robot's work */
 @media (max-width:1099px){
@@ -349,16 +395,25 @@ i,em{font-style:normal}
   .btn-hdr .l{display:none}
   .btn-hdr .s{display:inline}
   .wrap{padding-bottom:64px}
-  .hero{padding:24px 0 8px}
-  .hero h1 .ln{display:inline}
-  .seg-wrap{justify-content:flex-start;padding:8px var(--gut) 10px}
-  .tab{padding:6px 14px 7px}
-  .scene{padding:16px 12px 12px;border-radius:22px}
+  .hero{padding:20px 0 12px}
+  .demo{margin:0 -4px;padding:0 12px 12px;border-radius:22px}
+  /* the folders are a strip that scrolls sideways; it stays pinned over the scene while the page is scrolled through it, so
+     another document is chosen without going back up */
+  .seg-wrap{position:sticky;top:0;margin:0 -12px 10px;padding:10px 12px 8px;border-radius:22px 22px 0 0;background:#EFE9DF}
+  .seg{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-right:24px}
+  .seg::-webkit-scrollbar{display:none}
+  .tab{flex:none;width:222px;height:72px}
+  .lane .who b,.lane .who span,.lane .who span.left{white-space:normal}
+  .tab .paper{left:12px;right:12px;height:44px}
+  .tab .front{height:52px;padding:0 14px;border-radius:11px}
+  .tab .front b{font-size:16px}
+  .tab:hover .front{transform:none}
+  .scene{padding:0}
   .race{grid-template-columns:1fr;gap:12px;margin-bottom:16px}
-  /* a block on the phone: the same parts, the clock a little smaller, «Повторить» — a round button */
-  .lane{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;min-height:92px;padding:14px 16px 18px;border-radius:16px}
+  /* a block on the phone: the same parts, «Повторить» — a round button */
+  .lane{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;min-height:0;padding:12px 16px 16px;border-radius:16px}
   .lane .av{width:40px;height:40px}
-  .lane .tm{font-size:21px}
+  .lane .tm{font-size:36px}
   .lane .tm small{font-size:17px}
   .lane.bot{grid-template-columns:40px minmax(0,1fr) auto auto}
   /* the path in one row: the step that is on shows its name, the others — their numbers; the height is kept for two lines */
@@ -380,8 +435,6 @@ i,em{font-style:normal}
   .sheetbox{margin:0 auto}
   .engine{--g:20px;padding:26px 22px;border-radius:20px}
   .engine::before{inset:6px;border-radius:14px}
-  .r-big{font-size:38px}
-  /* the rows of the comparison: phone.css (one rule for the phone and the tablet) */
   /* before the run both lane blocks say what they wait for, so neither stands empty; the script puts its own line there
      from the first moment of the run */
   #hS:empty::before,#bS:empty::before{content:"ждёт документ"}
@@ -396,18 +449,11 @@ i,em{font-style:normal}
 /* a phone: the document comes sooner — a shorter lead, tighter lane blocks; the person's label on the sheet is his avatar only
    (the block with his name stands right over the sheet, a full label would cover half of its width) */
 @media (max-width:560px){
-  .hero{padding:20px 0 4px}
-  .hero .sub .x{display:none}
+  .hero{padding:16px 0 10px}
   .lane{min-height:0;padding:12px 14px 16px;column-gap:10px}
   .lane .av{width:36px;height:36px}
   .lane .av svg{width:20px;height:20px}
   .lane .av img{width:19px}
-  .lane .tm{font-size:20px}
-  .lane .tm small{font-size:16px}
-  .lane .tm .w{display:none}
-  /* nothing below may move while the run goes: two lines are kept for what he does now, and the place of the robot's clock from the start */
-  .lane .who span{min-height:2.8em}
-  .lane.bot .tm{min-width:90px}
   .race{gap:10px;margin-bottom:12px}
   .cur b{gap:0;padding:0 3px;font-size:0}
 }
