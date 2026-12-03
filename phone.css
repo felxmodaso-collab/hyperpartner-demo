@@ -139,3 +139,6 @@
   .r-act svg{width:13px;height:13px}
   .r-go{margin:8px -14px 0;padding:8px 14px 9px;font-size:16px}
 }
+
+/* the headline on a phone: the capitals are a little smaller so that «цифровой сотрудник» with the mark stays in one line */
+@media (max-width:699px){ .hero h1 .h-logo{font-size:.74em} .hero h1 .h-mark{width:.54em;height:.52em;margin-right:.16em} }

@@ -470,3 +470,12 @@ i,em{font-style:normal}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 .static *,.static *::before,.static *::after{animation:none!important;transition:none!important}
+
+/* ---------- the headline, the owner's choice of 03.12 (variant 9 with «быстрее» as in variant 8) ----------
+   «цифровой сотрудник» is set in the manner of the wordmark — capitals, a slant, a dense weight — with the mark of the
+   brand before it (the logo is drawn: there is no font file of it, and no Cyrillic); «быстрее» lies on a stroke of a
+   peach marker. The words are the same; the second line is ink. */
+.hero h1 .h-brand{white-space:nowrap}
+.hero h1 .h-mark{display:inline-block;width:.62em;height:.6em;margin-right:.2em;vertical-align:-.02em}
+.hero h1 .h-logo{display:inline-block;font-weight:600;font-size:.84em;letter-spacing:.005em;text-transform:uppercase;color:var(--mint-deep);transform:skewX(-12deg);transform-origin:50% 80%}
+.hero h1 .h-fast{font-weight:600;padding:0 .1em;margin:0 -.1em;border-radius:3px;background:linear-gradient(transparent 46%,var(--peach) 46%,var(--peach) 92%,transparent 92%)}
