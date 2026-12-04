@@ -16,7 +16,7 @@
   .e-in{display:contents}
   .engine{gap:var(--g)}
   /* the window of the stage */
-  .stage{position:relative;display:block;height:460px;height:min(640px,max(460px,calc(100dvh - 250px)));border-radius:16px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-sheet)}
+  .stage{position:relative;display:block;height:460px;height:min(640px,max(460px,calc(100svh - 250px)));border-radius:16px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-sheet)}
   .col-doc{display:block;height:100%;overflow:hidden;padding-bottom:70%;border-radius:0;box-shadow:none}
   /* «Весь документ»: the card is lowered and the document is read by hand; at its end the gesture goes on to the page */
   .scene.peek .col-doc{overflow-y:auto;scrollbar-width:none}
@@ -63,18 +63,33 @@
   .hero{padding:14px 0 10px}
   /* v23: the lead-in is large on a phone too; each half wraps by itself, balanced. TASK-FIX-V23 п. 1: 32 px at 360, 34 at 393 —
      a step over the headings of the sections (25–27 px) */
-  .hero h1{margin-top:0;font-size:clamp(32px,calc(10.18px + 6.06vw),42px);line-height:1.1}
+  /* v24 (TASK-UI-V24-A п. B): 36 px at 393, 34 at 360 — «ещё более большой» */
+  /* the widest line, the mark with «ЦИФРОВОЙ СОТРУДНИК:», is 10.24 em: the size is taken from the width, so the line keeps the
+     16 px gutters on every phone (31.8 px at 360, 35 at 393, 38.6 at 430; at 34 px it stood 6 px from the edge of a 360 px screen) */
+  .hero h1{margin-top:0;font-size:clamp(30px,calc((100vw - 32px) / 10.3),44px);line-height:1.1}
   .demo{padding:0 8px 8px;border-radius:20px}
-  .seg-wrap{margin:0 -8px 8px;padding:8px 8px 6px;border-radius:20px 20px 0 0}
-  .seg{gap:8px}
-  /* a folder on a phone: 64 px, the name and the department; the next folder peeps from the right edge */
-  .tab{width:164px;height:64px}
-  .tab .back{top:9px}
-  .tab .back::before{top:-8px;height:11px}
-  .tab .paper{left:10px;right:10px;top:2px;height:38px;transform:translateY(8px)}
-  .tab[aria-selected="true"] .paper{transform:translateY(-3px)}
-  .tab .front{height:48px;padding:0 12px;border-radius:10px}
-  .tab .front b{font-size:16px}
+  /* v24 (TASK-UI-V24-B п. C): the choice of a document is a switch, not cards. The customer, 04.12: the folders «Счёт на оплату»,
+     «Письмо → 1С» and the cards of the person and the digital employee under them were «в сильно одном стиле», it was not clear
+     which zone to tap, nor that the folders scroll to the right. On a phone the folders become a strip of pills (the pattern of
+     the segmented filters of the App Store and Google Play): one line of 46 px, the open one dark, the others light with a
+     hairline; it scrolls sideways and snaps to a pill; the strip runs from edge to edge of the pedestal, so the next pill always
+     peeps from under the fading right edge (phone.css above). Once, on the first load, the strip slides a little and comes back
+     (module.js nudgeTabs). The lanes under it stay cards with clocks: square corners, no hairline pill, nothing to tap */
+  .seg-wrap{margin:0 -8px 8px;padding:8px 0 8px;border-radius:20px 20px 0 0;box-shadow:0 1px 0 rgba(30,29,26,.08)}
+  /* the fade at the right edge is shorter than the one of the folders (32 px, not to nothing), so the next pill reads */
+  .seg{gap:8px;padding:0 8px;scroll-snap-type:x mandatory;scroll-padding-inline:8px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 32px),rgba(0,0,0,.25))}
+  .tab{display:inline-flex;align-items:center;width:auto;height:46px;padding:0 16px;border-radius:var(--r-pill);background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(30,29,26,.18);scroll-snap-align:start;transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+  .tab .back,.tab .paper{display:none}
+  .tab .front,.tab:hover .front{position:static;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;transform:none}
+  .tab .front b{display:block;font-size:16px;line-height:1.2;white-space:nowrap;color:var(--ink)}
+  .tab:active{background:rgba(255,255,255,.85)}
+  .tab[aria-selected="true"]{background:var(--forest);box-shadow:none}
+  .tab[aria-selected="true"] .front{background:none;box-shadow:none}
+  .tab[aria-selected="true"] .front b{color:#F3EFE6}
+  /* the strip clips its content: the ring of the keyboard focus is drawn inside the pill */
+  .tab:focus-visible{outline:2px solid var(--mint-bright);outline-offset:-4px}
+  .tab:focus-visible .front{outline:none}
+  .seg.nudge .tab{animation:segNudge 1.2s cubic-bezier(.45,0,.3,1)}
   .scene{padding:0}
   .flow{display:none}
   /* each lane block is as high as its own content (TASK-FIX-V21 п. 5): the room for the longest lines (two of the name, three
@@ -87,10 +102,6 @@
   .lane.bot{grid-template-columns:minmax(0,1fr) auto}
   .lane .av{display:none}
   .lane .who b{grid-area:1/1;min-height:0;font-size:16px;line-height:1.25;white-space:normal}
-  /* a long name of a document goes to a second line of its folder */
-  .tab{height:70px}
-  .tab .front{height:56px}
-  .tab .front b{white-space:normal;line-height:1.1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   /* v15: the clocks are the largest thing of the block on a phone too */
   .lane .tm{grid-area:2/1/3/3;min-height:1.1em;font-size:30px;line-height:1.1;text-align:left;transform-origin:0 50%}
   .lane .tm small{font-size:15px;letter-spacing:0}
@@ -99,13 +110,20 @@
   .lane.bot .tm{min-width:0}
   .lane .who span{grid-area:3/1/4/3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:0;font-size:15px;line-height:1.3;white-space:normal}
   .lane .tr{height:4px}
+  /* v24: the sign of the fast-forward is a fourth row of the person's block, under his status (the race keeps room for three
+     lines of status; while the time runs fast the status is one line), shown only while it runs */
+  .lane .ff{position:static;grid-area:4/1/5/3;margin-top:2px;font-size:15px;transform:none}
+  .lane:not(.ff) .ff{display:none}
+  .lane.hum.ff .tm{transform:none}
   /* «Повторить» is a 28 px circle to the eye; its zone of the tap is 44 px (it stays inside the padding of the block) */
   .again{position:relative;grid-area:1/2;align-self:start;width:28px;height:28px}
   .again::after{content:"";position:absolute;inset:-8px;border-radius:var(--r-round)}
   .again svg{width:15px;height:15px}
   /* the window: the lane blocks and the window stand on one screen of a phone; 30 px taller than in v14 before, so that the strip
      of the document over the card (120 px) takes nothing from the result */
-  .stage{height:450px;height:min(600px,max(440px,calc(100dvh - 362px)))}
+  /* TASK-UI-V24-B п. D: the small viewport (svh), not the dynamic one — with dvh the window grew and shrank while the address bar
+     of a phone browser hid and came back during the scroll, and the document jumped under the finger */
+  .stage{height:450px;height:min(600px,max(440px,calc(100svh - 362px)))}
   .engine{--ep:12px;--g:10px;padding-bottom:14px}
   .scene.peek[data-lay="duo"] .engine{transform:translateY(calc(100% - 48px))}
   /* 5 px over and under: a name in two lines (360–375 px, п. 3) keeps the handle at 48 px, the part of the lowered card
@@ -140,5 +158,17 @@
   .r-go{margin:8px -14px 0;padding:8px 14px 9px;font-size:16px}
 }
 
+@keyframes segNudge{0%,100%{transform:none}45%{transform:translateX(-56px)}}
+
 /* the headline on a phone: the capitals are a little smaller so that «цифровой сотрудник» with the mark stays in one line */
 @media (max-width:699px){ .hero h1 .h-logo{font-size:.74em} .hero h1 .h-mark{width:.54em;height:.52em;margin-right:.16em} }
+
+/* ---------- v24: a tablet lying on its side (900–1099 px) — the five folders stand in one row, as on a desktop. In the strip
+   of the narrower screens (five folders of 222 px) the fifth one was cut by the edge here, with nothing to scroll for
+   (TASK-TEST-V24 п. 7) ---------- */
+@media (min-width:900px) and (max-width:1099px){
+  .seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}
+  .seg::after{display:none}
+  .tab{width:auto}
+  .tab .front{padding:0 10px 0 12px}
+}

@@ -80,19 +80,75 @@
    its unit — a bare number is dropped, and px here are the units of the path, scaled by pathLength). The parts follow one another
    (--o of their group), each plate after its own rise (--i). The hidden start is set only with rv-on (sections.js): with
    reduced motion, ?static=1 or without the script a drawing is whole from the first frame. The strokes are picked by
-   path:not(.f):not(.run), not by [pathLength]: Chrome does not restyle an SVG element by a mixed-case attribute selector when a
+   path:not(.f):not(.lv), not by [pathLength]: Chrome does not restyle an SVG element by a mixed-case attribute selector when a
    class of an ancestor changes (measured: the selector matched, the computed style stayed old) */
-.ill .art path:not(.f):not(.run){stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1),opacity .25s linear;transition-delay:calc(var(--i,0) * 110ms + 250ms + var(--o,0) * 170ms)}
+.ill .art path:not(.f):not(.lv){stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1),opacity .25s linear;transition-delay:calc(var(--i,0) * 110ms + 250ms + var(--o,0) * 170ms)}
 .ill .art .f{transition:opacity .5s var(--ease);transition-delay:calc(var(--i,0) * 110ms + 650ms + var(--o,0) * 170ms)}
-.ill .art .run{stroke-dasharray:3 6;transition:opacity .6s var(--ease);transition-delay:calc(var(--i,0) * 110ms + 250ms + var(--o,0) * 170ms)}
 /* the hidden start is taken at once (no transition): otherwise adding rv-on would play the drawing backwards with the
    delays above, and a plate seen early would start from a half-erased line */
-.rv-on .step:not(.seen) .ill .art path:not(.f):not(.run){stroke-dashoffset:1.05px;opacity:0;transition:none}
-.rv-on .step:not(.seen) .ill .art .f,.rv-on .step:not(.seen) .ill .art .run{opacity:0;transition:none}
-/* the line of the check runs to its source for about six seconds once the plate is seen, then stands (nothing moves by itself
-   for long, as in the scene) */
-.seen .ill .art .run{animation:illRun 1s linear 6;animation-delay:calc(var(--i,0) * 110ms + 900ms)}
-@keyframes illRun{to{stroke-dashoffset:-9px}}
+.rv-on .step:not(.seen) .ill .art path:not(.f):not(.lv){stroke-dashoffset:1.05px;opacity:0;transition:none}
+.rv-on .step:not(.seen) .ill .art .f{opacity:0;transition:none}
+
+/* v24 (TASK-UI-V24-B п. A): the drawings live. The customer, 04.12: on a desktop the graphics «полностью зависла — не двигается»
+   (the drawing is drawn once, and the only motion — the running dashes of the second one — stopped after six seconds and jerked).
+   Now, once a drawing is drawn, an endless quiet cycle of its own story goes on (index.html, the parts .lv):
+     1 — a gloss passes over the three tapes in turn (each is closed again), then a ring leaves the lock;
+     2 — a dot runs along each line to its source, a second apart, and the tick of the source flashes when it comes;
+     3 — the pause breathes, a dot runs along the arrow, the person answers and ticks the second point, the tick holds and goes.
+   All three: a wave leaves the inner ring of the pedestal, a satellite goes round each of two rings.
+   Only opacity, transform and stroke-dashoffset move. The cycles are 7.5, 6.5 and 8 s, so the three plates never pulse together;
+   the first round begins when the drawing is done (--d). The cycle runs only while its plate is on the screen (.live, set by
+   sections.js), paused otherwise; with reduced motion or ?static=1 no animation runs at all (module.css) and the drawing stands
+   whole with the three dots of the satellites, as before. A dot on a ring or a line is a dash of the path (pathLength 1):
+   «0 1» is one round dot that comes back to its start after a whole turn, so the loop has no jump */
+.ill{--d:calc(2.5s + var(--i,0) * .35s)}
+.step:nth-child(1) .ill{--cy:7.5s}
+.step:nth-child(2) .ill{--cy:6.5s}
+.step:nth-child(3) .ill{--cy:8s}
+.ill .art .lv{opacity:0;transform-box:fill-box;transform-origin:50% 50%;fill:none;stroke:var(--c1);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ill .art .wave,.ill .art .ring,.ill .art .fl,.ill .art .halo{vector-effect:non-scaling-stroke}
+.ill .art .orb{stroke-width:4.2;stroke-dasharray:0 1}
+.ill .art .dot{stroke-width:5;stroke-dasharray:.13 2}
+.ill .art .tick{stroke-dasharray:1 2;stroke-dashoffset:1.05px}
+.ill .art .gl{fill:url(#illAg);stroke:none}
+.ill .art .fd{fill:var(--c1);fill-opacity:.5;stroke:none}
+.seen .ill .art .sat{animation:illOut .9s var(--ease) var(--d) both}
+.seen .ill .art .wave{animation:illWave 3.6s cubic-bezier(.3,.5,.4,1) calc(var(--d) + .4s) infinite both}
+.seen .ill .art .orb{animation:illOrb 11s linear var(--d) infinite,illIn .9s var(--ease) var(--d) both}
+.seen .ill .art .o2{animation-name:illOrb,illIn;animation-duration:7.5s,.9s;animation-direction:reverse,normal}
+.seen .ill .art .gl{animation:illSweep var(--cy) cubic-bezier(.45,0,.4,1) calc(var(--d) + var(--k,0) * .55s) infinite both}
+.seen .ill .art .ring{animation:illRing var(--cy) cubic-bezier(.2,.6,.35,1) calc(var(--d) + 2.15s) infinite both}
+.seen .ill .art .dot{animation:illDot var(--cy) cubic-bezier(.45,0,.4,1) calc(var(--d) + var(--k,0) * 1s) infinite both}
+.seen .ill .art .fd{animation:illFlash var(--cy) ease-out calc(var(--d) + var(--k,0) * 1s + 1.4s) infinite both}
+.seen .ill .art .fl{animation:illRing var(--cy) cubic-bezier(.2,.6,.35,1) calc(var(--d) + var(--k,0) * 1s + 1.4s) infinite both}
+.seen .ill .art .halo{animation:illHalo calc(var(--cy) / 3) cubic-bezier(.3,.5,.4,1) var(--d) infinite both}
+/* the first plate: its three marks are closed one after another over the whole round and the lock answers after the third —
+   earlier all of it happened in the first three seconds and the drawing stood still for the other four */
+.step:nth-child(1) .ill .art .gl{animation-delay:calc(var(--d) + var(--k,0) * 1.75s)}
+.step:nth-child(1) .ill .art .ring{animation-delay:calc(var(--d) + 4.9s)}
+.step:nth-child(3) .ill .art .dot{animation-delay:calc(var(--d) + .4s)}
+.step:nth-child(3) .ill .art .ring{animation-delay:calc(var(--d) + 2s)}
+.seen .ill .art .tick{animation:illTick var(--cy) var(--ease) calc(var(--d) + 2.3s) infinite both}
+/* off the screen the cycle stands where it is (the shorthands above would set it running, hence the weight) */
+/* TASK-TEST-V24 п. 6: with the marks alone only a fraction of a per cent of the drawing changed from second to second — «не
+   двигается» again at a glance. The whole drawing now hangs over its pedestal and slowly rises and sinks (4 px, a round of
+   5–6 s, each plate at its own pace); the wave leaves the pedestal twice as often and the satellites go round faster.
+   Everything over the pedestal moves as one piece (.lev), so nothing parts from anything */
+.seen .ill .art .lev{animation:illLev 2.8s cubic-bezier(.45,0,.55,1) var(--d) infinite alternate both}
+.step:nth-child(2) .ill .art .lev{animation-duration:3.3s}
+.step:nth-child(3) .ill .art .lev{animation-duration:2.5s}
+.step:not(.live) .ill .art .lv,.step:not(.live) .ill .art .sat,.step:not(.live) .ill .art .lev{animation-play-state:paused!important}
+@keyframes illLev{from{transform:translateY(1.5px)}to{transform:translateY(-4px)}}
+@keyframes illOut{to{opacity:0}}
+@keyframes illIn{from{opacity:0}to{opacity:1}}
+@keyframes illOrb{from{stroke-dashoffset:0}to{stroke-dashoffset:-1px}}
+@keyframes illWave{0%{opacity:0;transform:scale(1)}12%{opacity:1}100%{opacity:0;transform:scale(2.45)}}
+@keyframes illSweep{0%{opacity:0;transform:translateX(0)}3%{opacity:1}11%{opacity:1}14%,100%{opacity:0;transform:translateX(64px)}}
+@keyframes illRing{0%{opacity:0;transform:scale(1)}4%{opacity:.9}22%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes illDot{0%{opacity:0;stroke-dashoffset:.13px}3%{opacity:1}18%{opacity:1}20%,100%{opacity:0;stroke-dashoffset:-1px}}
+@keyframes illFlash{0%{opacity:0}4%{opacity:1}24%,100%{opacity:0}}
+@keyframes illHalo{0%{opacity:0;transform:scale(1)}18%{opacity:.8}100%{opacity:0;transform:scale(1.65)}}
+@keyframes illTick{0%{opacity:1;stroke-dashoffset:1.05px}9%{stroke-dashoffset:0}64%{opacity:1}72%,100%{opacity:0;stroke-dashoffset:0}}
 
 /* ---------- the heading of the request: «вашей компании» underlined by hand ---------- */
 .ul{position:relative;display:inline-block;white-space:nowrap}
@@ -117,7 +173,9 @@
 .facts li{display:grid;gap:8px;align-content:start;padding:0 28px}
 .facts li:first-child{padding-left:0}
 .facts li+li{border-left:1px solid rgba(241,237,228,.10)}
-.facts b{font-size:40px;font-weight:600;line-height:1.08;letter-spacing:-.035em;color:var(--cream)}
+/* v24: «В 3–4 раза дешевле» (the customer, 04.12) is the longest of the three: all three are set alike, small enough for it to
+   stay one line in its column (34 px at 1440 and wider, 30 at 1100–1270) */
+.facts b{font-size:clamp(30px,2.36vw,34px);font-weight:600;line-height:1.08;letter-spacing:-.035em;color:var(--cream)}
 .facts span{max-width:20em;font-size:18px;line-height:1.42;color:rgba(241,237,228,.72)}
 
 /* ---------- the request: the words, a sample sheet of the PDF, the dark card of the form ---------- */
@@ -202,7 +260,6 @@
 /* a narrow desktop: the columns of the request get smaller (a drawing follows the width of its plate by itself) */
 @media (min-width:1100px) and (max-width:1279px){
   .lq{grid-template-columns:minmax(0,1fr) 300px 380px;gap:40px}
-  .facts b{font-size:36px}
 }
 /* a tablet and a phone: every block in one column */
 @media (max-width:1099px){
@@ -213,8 +270,9 @@
   .facts li+li{padding-top:24px;border-left:0;border-top:1px solid rgba(241,237,228,.10)}
   .facts b{font-size:36px}
   .lq{grid-template-columns:minmax(0,1fr);gap:40px;max-width:600px;margin:0 auto}
-  /* one column: the form comes right under its words, the sample of the PDF after it (as v15 on a phone) */
-  .pdf{order:3}
+  /* one column: the words, then the sample of the PDF, then the form (TASK-UI-V24-B п. B; the customer, 04.12: «сначала что-то
+     введи, потом что-то получишь… стоит поменять местами» — what one gets is seen before one is asked for anything). Until v24
+     the form came first here; the order of the page itself is this one, so nothing is reordered any more */
   .belt-row li{padding:12px 22px 12px 18px;font-size:18px}
 }
 /* a tablet: the drawing of a step on the left of its words (as the scene in v20) */
@@ -263,3 +321,43 @@
 @media (min-width:700px) and (max-width:1099px){ .step p{border-top:0;padding-top:0} }
 /* the statements stand on one line under the hairline, the last lines of the three texts — on one line at the bottom */
 @media (min-width:1100px){ .step p{height:100%;align-content:space-between} }
+
+/* ---------- v24 (TASK-UI-V24-B п. D): the rules of adaptation, measured on twelve sizes (360×740 … 2560×1300) ----------
+   The zones of a tap are at least 44 × 44 px (Apple HIG): the logo link, the links of the header and the footer, the line of
+   the consent, «Повторить» on a tablet and a desktop. Where the picture must not change, the zone grows by padding that does
+   not take room (an inline link) or by an invisible ring (::after) */
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.btn-hdr{height:44px}
+@media (min-width:1100px){ .hdr-nav a{padding:12px 0} .hdr-nav a::after{bottom:6px} }
+.chk{min-height:44px}
+.chk a,.foot p:not(.foot-c) a{padding:11px 0}
+.foot-c{gap:0 22px}
+.foot-c a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:700px){
+  .again{position:relative}
+  .again::after{content:"";position:absolute;inset:-5px;border-radius:var(--r-round)}
+}
+/* a hover has its pair for the keyboard (focus) and for the finger (a press) */
+.btn-hdr:focus-visible{background:#fff}
+.btn-hdr:active{transform:scale(.97)}
+.btn-hdr{transition:background .25s var(--ease),transform .25s var(--ease)}
+@media (min-width:1100px){ .hdr-nav a:focus-visible{color:#fff} .hdr-nav a:focus-visible::after{transform:scaleX(1)} }
+.btn:focus-visible{background:#E6F5EF;outline-offset:3px}
+.btn:focus-visible::after{transform:translateX(4px) rotate(45deg)}
+.again:active{background:rgba(255,255,255,.24)}
+.e-peek:active span,.e-peek:focus-visible span{background:rgba(255,255,255,.24)}
+.e-peek:focus-visible{outline-offset:-3px}
+.sent button:focus-visible,.sent button:active{background:rgba(123,232,205,.14)}
+.belt:focus-within .belt-row{animation-play-state:paused}
+/* a tablet: the three facts were a phone column stretched to 700–1000 px (a 36 px number over a short line, a third of the
+   width used, 150 px of air under each). Here a fact is one row — the number on the left, its words on the right, on one
+   baseline — as the steps above put their drawing beside their words */
+@media (min-width:700px) and (max-width:1099px){
+  .facts li{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-items:baseline}
+  .facts b{font-size:34px}
+}
+/* the notch of a phone held sideways (viewport-fit=cover): the header, the page and the footer keep clear of it */
+.hdr-in{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.wrap{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right))}
+.foot-in{padding-left:max(var(--gut),env(safe-area-inset-left));padding-right:max(var(--gut),env(safe-area-inset-right));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+@media (max-width:699px){ .foot-in{padding-bottom:calc(36px + env(safe-area-inset-bottom))} }

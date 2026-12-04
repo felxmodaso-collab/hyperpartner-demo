@@ -12,8 +12,13 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <script>
 (function () {
-  /* entrance class before the first paint, so nothing flashes before the script runs */
-  if (!location.search && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro');
+  /* v24: the entrance — the rules of the game first, then the action (the customer, 04.12: «правила игры, чтобы мне были
+     подсвечены ещё до введения меня в экшен»). Three variants for the customer to choose: ?intro=a (the default) | b | c,
+     ?intro=off — none. The class is set before the first paint, so the scene never flashes before the script hides it.
+     Never on still pictures (static=1), deep links to a state, a page opened at an anchor, or with reduced motion */
+  var s = location.search, m = s.match(/[?&]intro=(a|b|c|off)\b/), v = m ? m[1] : 'a';
+  if (v !== 'off' && !/[?&](static=1|state=)/.test(s) && !location.hash && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.documentElement.classList.add('intro', 'intro-' + v);
   /* preload of the two font files; skipped on file:// where a CORS preload is always refused (local preview only) */
   if (location.protocol === 'file:') return;
   ['fonts/plexsans-400-cyrillic.woff2', 'fonts/plexsans-600-cyrillic.woff2'].forEach(function (h) {
@@ -23,12 +28,12 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="plex.css?v=1203-2232">
-<link rel="stylesheet" href="onec.css?v=1203-2232">
-<link rel="stylesheet" href="forms.css?v=1203-2232">
-<link rel="stylesheet" href="module.css?v=1203-2232">
-<link rel="stylesheet" href="phone.css?v=1203-2232">
-<link rel="stylesheet" href="sections.css?v=1203-2232">
+<link rel="stylesheet" href="plex.css?v=1204-v24c">
+<link rel="stylesheet" href="onec.css?v=1204-v24c">
+<link rel="stylesheet" href="forms.css?v=1204-v24c">
+<link rel="stylesheet" href="module.css?v=1204-v24c">
+<link rel="stylesheet" href="phone.css?v=1204-v24c">
+<link rel="stylesheet" href="sections.css?v=1204-v24c">
 </head>
 <body>
 
@@ -46,7 +51,9 @@
        and the plate on the sheet already show). v23: the line is a large lead-in in two lines (the customer, 03.12: «эту фразу
        сделал бы сильно больше… объясняющая человеку сразу после перехода по ссылке — что он сейчас увидит ниже») -->
   <div class="hero">
-    <h1><span class="ln">Человек или <span class="h-brand"><img class="h-mark" src="logo/hyperpartner-mark-on-light.svg" alt="" width="206" height="199"><span class="h-logo">цифровой сотрудник</span></span>:</span> <span class="ln">кто <span class="h-fast">быстрее</span> справится с&nbsp;документом?</span></h1>
+    <!-- v24: every word is a box of its own (.w), so the entrance shows them one by one; data-o — the order of appearance
+         (the mark comes with «цифровой», the colon with «сотрудник»). The colon is inside the brand now: it never parts from it -->
+    <h1 id="heroH"><span class="ln"><span class="w" data-o="0">Человек</span> <span class="w" data-o="1">или</span> <span class="h-brand"><span class="w" data-o="2"><img class="h-mark" src="logo/hyperpartner-mark-on-light.svg" alt="" width="206" height="199"></span><span class="h-logo"><span class="w" data-o="2">цифровой</span> <span class="w" data-o="3">сотрудник</span></span><span class="w" data-o="3">:</span></span></span> <span class="ln"><span class="w" data-o="4">кто</span> <span class="w h-fast" data-o="5">быстрее</span> <span class="w" data-o="6">справится</span> <span class="w" data-o="7">с&nbsp;документом?</span></span></h1>
   </div>
 
   <div class="demo" id="demo">
@@ -68,6 +75,8 @@
           <i class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4.5 20.5c.8-4 3.9-6.3 7.5-6.3s6.7 2.3 7.5 6.3" fill="currentColor"/></svg></i>
           <p class="who"><b id="hN">Бухгалтер</b><span id="hS"></span></p>
           <b class="tm" id="hT"></b>
+          <!-- v24: while the person's time is fast-forwarded to its end, a sign over his clock says so (module.js humFF) -->
+          <i class="ff" id="hF" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1.5 3.2v9.6L7.6 8zM8.2 3.2v9.6L14.3 8z" fill="currentColor"/></svg><span id="hFT"></span></i>
           <i class="tr"><i id="hB"></i></i>
         </div>
         <div class="lane bot" id="laneB">
@@ -134,14 +143,23 @@
           <defs>
             <mask id="illA1" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="204" cy="140" r="27" fill="#000"/></mask>
             <mask id="illA2" maskUnits="userSpaceOnUse" x="-20" y="-20" width="380" height="230"><rect x="-20" y="-20" width="380" height="230" fill="#fff"/><circle cx="204" cy="140" r="27" fill="#000"/><path transform="translate(110 22)" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z" fill="#000" stroke="#000" stroke-width="10" stroke-linejoin="round"/></mask>
+            <!-- v24: the gloss that passes over a tape is cut by the three tapes; a soft light band, transparent at both ends -->
+            <clipPath id="illAc"><path d="M33,30 H77 Q80,30 80,33 V39 Q80,42 77,42 H33 Q30,42 30,39 V33 Q30,30 33,30 Z M39,58 H75 Q78,58 78,61 V67 Q78,70 75,70 H39 Q36,70 36,67 V61 Q36,58 39,58 Z M31,97 H65 Q68,97 68,100 V110 Q68,113 65,113 H31 Q28,113 28,110 V100 Q28,97 31,97 Z"/></clipPath>
+            <linearGradient id="illAg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#E4FFF7" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           </defs>
           <g class="art">
+            <!-- v24 (TASK-UI-V24-B п. A): .lv — the parts of the endless cycle after the drawing (sections.css «the drawings live»):
+                 a wave from the inner ring, a satellite on each of two rings (the three standing dots, .sat, give way to them) -->
             <g style="--o:0" mask="url(#illA1)">
               <path class="t" pathLength="1" d="M74,172 A84,11 0 1 0 242,172 A84,11 0 1 0 74,172"/>
               <path class="s" pathLength="1" d="M98,172 A60,7.8 0 1 0 218,172 A60,7.8 0 1 0 98,172"/>
               <path pathLength="1" d="M122,172 A36,4.7 0 1 0 194,172 A36,4.7 0 1 0 122,172"/>
-              <path pathLength="1" d="M77,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M235.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M186.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="sat" pathLength="1" d="M77,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M235.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M186.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M122,172 A36,4.7 0 1 0 194,172 A36,4.7 0 1 0 122,172"/>
+              <path class="lv orb" pathLength="1" d="M74,172 A84,11 0 1 0 242,172 A84,11 0 1 0 74,172"/>
+              <path class="lv orb o2" pathLength="1" d="M98,172 A60,7.8 0 1 0 218,172 A60,7.8 0 1 0 98,172"/>
             </g>
+            <g class="lev">
             <g style="--o:0" mask="url(#illA2)"><path class="s" pathLength="1" transform="translate(110 22)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
             <g style="--o:1" mask="url(#illA1)"><g transform="translate(110 22)">
               <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
@@ -161,6 +179,12 @@
               <path class="f tape" d="M33,30 H77 Q80,30 80,33 V39 Q80,42 77,42 H33 Q30,42 30,39 V33 Q30,30 33,30 Z"/>
               <path class="f tape" d="M39,58 H75 Q78,58 78,61 V67 Q78,70 75,70 H39 Q36,70 36,67 V61 Q36,58 39,58 Z"/>
               <path class="f tape" d="M31,97 H65 Q68,97 68,100 V110 Q68,113 65,113 H31 Q28,113 28,110 V100 Q28,97 31,97 Z"/>
+              <!-- v24: one after another the tapes are closed again — a gloss runs over each from left to right -->
+              <g clip-path="url(#illAc)">
+                <path class="lv gl" style="--k:0" d="M19,30 h12 l-4,12 h-12 z"/>
+                <path class="lv gl" style="--k:1" d="M25,58 h12 l-4,12 h-12 z"/>
+                <path class="lv gl" style="--k:2" d="M17,97 h12 l-5,16 h-12 z"/>
+              </g>
             </g>
             <g style="--o:4">
               <path pathLength="1" d="M182,140 A22,22 0 1 0 226,140 A22,22 0 1 0 182,140"/>
@@ -169,12 +193,15 @@
               <path pathLength="1" d="M198.5,138 V134 A5.5,5.5 0 0 1 209.5,134 V138"/>
               <path pathLength="1" d="M204,142.5 V146.5"/>
             </g>
+            <!-- v24: the lock answers when the last tape is closed: a ring leaves it and fades -->
+            <path class="lv ring" d="M182,140 A22,22 0 1 0 226,140 A22,22 0 1 0 182,140"/>
             <g style="--o:3">
               <path class="t" pathLength="1" d="M66,52 V60 M62,56 H70"/>
               <path class="t" pathLength="1" d="M270,62 V68 M267,65 H273"/>
               <path class="s" pathLength="1" d="M256,108 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
               <path class="s" pathLength="1" d="M82,118 a1.4,1.4 0 1 0 2.8,0 a1.4,1.4 0 1 0 -2.8,0"/>
             </g>
+          </g>
           </g>
         </svg>
         <p><span class="st-a">ФИО, контакты и&nbsp;подписи маскируются ещё до&nbsp;анализа.</span> <span class="st-b">Система видит реквизиты компании и&nbsp;цифры, <b>но&nbsp;не&nbsp;людей.</b></span></p>
@@ -193,8 +220,12 @@
               <path class="t" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
               <path class="s" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
               <path pathLength="1" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
-              <path pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="sat" pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="lv orb" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="lv orb o2" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
             </g>
+            <g class="lev">
             <g style="--o:0" mask="url(#illB2)"><path class="s" pathLength="1" transform="translate(34 24)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
             <g style="--o:1" mask="url(#illB1)"><g transform="translate(34 24)">
               <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
@@ -209,11 +240,23 @@
               <path class="s" pathLength="1" d="M14,92 H38"/><path class="s" pathLength="1" d="M44,92 H62"/>
               <path class="s" pathLength="1" d="M14,106 H24"/><path class="s" pathLength="1" d="M32,106 H58"/>
             </g>
-            <!-- three lines go to their sources; the middle one runs — the check is going on -->
+            <!-- three lines go to their sources. v24: the running dashes of the middle one are gone (they jerked, TASK-UI-V24-B
+                 п. A) — a light dot runs along each line in turn and the tick of its source flashes when it comes -->
             <g style="--o:3">
               <path pathLength="1" d="M118,74 C170,74 182,40 227,40"/>
-              <path class="run" d="M112,88 C160,88 186,95 227,95"/>
+              <path pathLength="1" d="M112,88 C160,88 186,95 227,95"/>
               <path pathLength="1" d="M118,102 C170,102 182,150 227,150"/>
+            </g>
+            <g>
+              <path class="lv dot" style="--k:0" pathLength="1" d="M118,74 C170,74 182,40 227,40"/>
+              <path class="lv dot" style="--k:1" pathLength="1" d="M112,88 C160,88 186,95 227,95"/>
+              <path class="lv dot" style="--k:2" pathLength="1" d="M118,102 C170,102 182,150 227,150"/>
+              <path class="lv fd" style="--k:0" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40"/>
+              <path class="lv fd" style="--k:1" d="M229,95 A7,7 0 1 0 243,95 A7,7 0 1 0 229,95"/>
+              <path class="lv fd" style="--k:2" d="M229,150 A7,7 0 1 0 243,150 A7,7 0 1 0 229,150"/>
+              <path class="lv fl" style="--k:0" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40"/>
+              <path class="lv fl" style="--k:1" d="M229,95 A7,7 0 1 0 243,95 A7,7 0 1 0 229,95"/>
+              <path class="lv fl" style="--k:2" d="M229,150 A7,7 0 1 0 243,150 A7,7 0 1 0 229,150"/>
             </g>
             <g style="--o:4">
               <path pathLength="1" d="M229,40 A7,7 0 1 0 243,40 A7,7 0 1 0 229,40 M232.8,40.3 L235.2,42.8 L239.4,37.6"/>
@@ -244,6 +287,7 @@
               <path class="t" pathLength="1" d="M322,120 V126 M319,123 H325"/>
             </g>
           </g>
+          </g>
         </svg>
         <p><span class="st-a">Суммы, номенклатура и&nbsp;статусы сверяются с&nbsp;1С, регламентами и&nbsp;реестрами.</span> <span class="st-b">По&nbsp;каждому пункту сразу видно, <b>откуда взяты данные.</b></span></p>
       </article>
@@ -261,8 +305,12 @@
               <path class="t" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
               <path class="s" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
               <path pathLength="1" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
-              <path pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="sat" pathLength="1" d="M1,175.8 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M159.4,168.2 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 M110.4,178.8 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
+              <path class="lv wave" d="M46,172 A36,4.7 0 1 0 118,172 A36,4.7 0 1 0 46,172"/>
+              <path class="lv orb" pathLength="1" d="M-2,172 A84,11 0 1 0 166,172 A84,11 0 1 0 -2,172"/>
+              <path class="lv orb o2" pathLength="1" d="M22,172 A60,7.8 0 1 0 142,172 A60,7.8 0 1 0 22,172"/>
             </g>
+            <g class="lev">
             <g style="--o:0" mask="url(#illC2)"><path class="s" pathLength="1" transform="translate(34 24)" d="M17,-9 H97 Q105,-9 105,-1 V107 Q105,115 97,115 H17 Q9,115 9,107 V-1 Q9,-9 17,-9 Z"/></g>
             <g style="--o:1" mask="url(#illC1)"><g transform="translate(34 24)">
               <path pathLength="1" d="M8,0 H78 L96,18 V116 Q96,124 88,124 H8 Q0,124 0,116 V8 Q0,0 8,0 Z"/>
@@ -307,11 +355,20 @@
               <path pathLength="1" d="M307.8,129 A4.2,4.2 0 1 0 316.2,129 A4.2,4.2 0 1 0 307.8,129"/>
               <path pathLength="1" d="M304,142 Q304.5,135.5 312,135.5 Q319.5,135.5 320,142"/>
             </g>
+            <!-- v24: the pause breathes; a dot runs along the arrow to the task, the person answers when it comes and ticks the
+                 second point; the tick holds and is taken off for the next round -->
+            <g>
+              <path class="lv halo" d="M119,88 A11,11 0 1 0 141,88 A11,11 0 1 0 119,88"/>
+              <path class="lv dot" pathLength="1" d="M145,88 C170,88 176,100 196,100"/>
+              <path class="lv ring" d="M297,134 A15,15 0 1 0 327,134 A15,15 0 1 0 297,134"/>
+              <path class="lv tick" pathLength="1" d="M218.6,103.6 L220.9,106 L224.6,101.2"/>
+            </g>
             <g style="--o:3">
               <path class="t" pathLength="1" d="M168,40 V46 M165,43 H171"/>
               <path class="s" pathLength="1" d="M182,150 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0"/>
               <path class="t" pathLength="1" d="M330,28 V34 M327,31 H333"/>
             </g>
+          </g>
           </g>
         </svg>
         <p><span class="st-a">Документ с&nbsp;ошибкой ставится на&nbsp;паузу.</span> <span class="st-b">Менеджер получает задачу и&nbsp;готовый текст для контрагента&nbsp;— <b>финальное решение всегда за&nbsp;вами.</b></span></p>
@@ -330,7 +387,8 @@
       </div>
       <ul class="facts">
         <li class="rv" style="--i:0"><b>1,2&nbsp;млн часов</b><span>ручного труда перевели на&nbsp;цифровых сотрудников в&nbsp;одном холдинге</span></li>
-        <li class="rv" style="--i:1"><b>Более 20</b><span>штатных инженеров и&nbsp;аналитиков</span></li>
+        <!-- v24: the customer's words, 04.12 («про 20 сотрудников мало впечатляет») -->
+        <li class="rv" style="--i:1"><b>В&nbsp;3–4&nbsp;раза дешевле</b><span>содержания штатного специалиста на&nbsp;тех же задачах</span></li>
         <li class="rv" style="--i:2"><b>Минцифры</b><span>ООО «Хайперпартнер»&nbsp;— аккредитованная ИТ-компания в&nbsp;реестре</span></li>
       </ul>
     </div>
@@ -407,10 +465,10 @@
 </footer>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
-<script src="data.js?v=1203-2232"></script>
-<script src="onec.js?v=1203-2232"></script>
-<script src="forms.js?v=1203-2232"></script>
-<script src="module.js?v=1203-2232"></script>
-<script src="sections.js?v=1203-2232"></script>
+<script src="data.js?v=1204-v24c"></script>
+<script src="onec.js?v=1204-v24c"></script>
+<script src="forms.js?v=1204-v24c"></script>
+<script src="module.js?v=1204-v24c"></script>
+<script src="sections.js?v=1204-v24c"></script>
 </body>
 </html>

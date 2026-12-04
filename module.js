@@ -16,8 +16,8 @@
    The robot's card names what it is connected to; the result names the source of the conclusion and shows its record.
    The person's lane runs in real time from the moment the document arrived, and his named cursor reads the sheet itself —
    slowly, the place his current step is about: when the robot is done, the person is still on the first lines.
-   Twelve seconds after the robot's finish the person's lane and cursor stop where they are (WCAG 2.2.2: nothing moves
-   by itself longer than five seconds without a way to stop it); «Повторить» and another tab start everything again.
+   v24: five seconds after the robot's finish the person's time is fast-forwarded to its end (humFF) and his lane stands
+   finished; after that nothing moves by itself (WCAG 2.2.2); «Повторить» and another tab start everything again.
    Motion is transform, opacity and clip-path only: a part of the robot's card takes its place in one step and is revealed. */
 (function () {
   'use strict';
@@ -64,13 +64,22 @@
     RES_IN: 600,         /* the result comes under the last check */
     RES_SCROLL: 680,     /* a phone: the card is scrolled to the result when it has come in */
     HUM_TICK: 250,       /* the person's clock is redrawn */
-    HUM_FREEZE: 12000,   /* after the robot's finish: the person's lane and cursor stop (WCAG 2.2.2) */
+    /* v24: after the robot's finish the person's time is fast-forwarded to its end (the owner, 04.12: «быстренько добегал до
+       максимума… чтоб это было логически законченно»): FF_AT after the finish, FF_PER for each place left on his way (about
+       eight times his usual pace), FF_MIN..FF_MAX in all; then nothing moves by itself any more (WCAG 2.2.2) */
+    FF_AT: 5000, FF_PER: 340, FF_TAIL: 300, FF_MIN: 2200, FF_MAX: 3000, FF_HOP: [285, 475],
     AUTOSTART: 800,      /* the scene is in sight: the run starts after this pause */
     RESIZE: 80,          /* a new width is laid out after this pause */
     /* v15, a desktop: the window of the sheet (see winH) */
     /* v23: the title over the scene is a large lead-in of two lines (+50 px), so on 1440×780 the window gets 380 px instead of
        421 and the scene still stands whole on the first screen; never lower than 330 (TASK-UI-V23 п. C) */
     WIN_FIRST: 360, WIN_MIN: 330, WIN_AIR: 10,
+    WIN_CAP: 500,        /* v24, from 1280 px: the window of the sheet is never taller — on a large monitor the scene no longer grows
+                            to the bottom of the screen, and the window is one height for every document (the documents need
+                            different heights: 614 and 632 at 1920×1080, 510 and 516 at 1280×720 — the cap is under all of them) */
+    WIN_SLACK: 34,       /* v24, from 1280 px: a screen this much too low for the smallest window still gets it on the first screen
+                            (1536×730 — a laptop at 125 % — lacked 21 px and the scene went 170 px under the fold instead) */
+    WIN_AIR_WIDE: 22,    /* v24, from 1280 px: air under the scene (the customer: the scene took the whole screen) */
     WIN_EDGE: 36,        /* a place the window scrolls to keeps this much of the sheet around it */
     HUM_DRIVE: 1400,     /* after the robot's finish the window shows the finding this long, then it follows the person */
     COPY: 140,           /* the person: «Ctrl+C» this much after the selection is made */
@@ -85,7 +94,7 @@
 
   var el = {
     tabs: $('#tabs'), scene: $('#scene'),
-    race: $('#race'), hN: $('#hN'), hS: $('#hS'), hT: $('#hT'), hB: $('#hB'), bS: $('#bS'), bT: $('#bT'), bB: $('#bB'), again: $('#again'),
+    race: $('#race'), laneH: $('#laneH'), laneB: $('#laneB'), hF: $('#hF'), hFT: $('#hFT'), heroH: $('#heroH'), hN: $('#hN'), hS: $('#hS'), hT: $('#hT'), hB: $('#hB'), bS: $('#bS'), bT: $('#bT'), bB: $('#bB'), again: $('#again'),
     colDoc: $('#colDoc'), scroll: $('#sheetScroll'), sheetBox: $('#sheetBox'), sheet: $('#sheet'), doc: $('#doc'), beam: $('#beam'),
     flow: $('#flow'), hud: $('#hud'), hudT: $('#hudT'), hudS: $('#hudS'), cur: $('#cur'), curT: $('#curT'), sel: $('#sel'),
     stage: $('#stage'), engine: $('#engine'), eIn: $('#eIn'), demo: $('#demo'), segWrap: $('#segWrap'), peek: $('#ePeek'), peekT: $('#ePeekT'), eAcc: $('#eAcc'), eSt: $('#eSt'), log: $('#log'), res: $('#res'), onecBox: $('#onecBox'), onec: $('#onec'), flies: $('#flies')
@@ -115,6 +124,7 @@
     st.anims.forEach(function (a) { a.cancel(); }); st.anims = [];
     cancelAnimationFrame(st.raf); clearInterval(st.hTimer); st.hTimer = 0;
     st.humFrozen = false; st.hop = null; st.hopWait = false; st.humDrive = false; st.botDone = false; st.hr = null;
+    st.humFin = false; st.hg = (st.hg || 0) + 1; st.ff = null;  /* the person's way of the last run is dropped (see atg) */
     el.flies.innerHTML = '';
   }
   function keyEls(k) { return $$('[data-k="' + k + '"]', el.doc); }
@@ -181,8 +191,13 @@
   function winH(need) {
     var seg = pageTop(el.segWrap), top = pageTop(el.stage);
     var padB = parseFloat(getComputedStyle(el.demo).paddingBottom) || 0, vh = window.innerHeight;
-    var H0 = vh - top - padB - TM.WIN_AIR, H1 = vh - (top - seg) - padB - 2 * TM.WIN_AIR;
+    var air = window.innerWidth >= 1280 ? TM.WIN_AIR_WIDE : TM.WIN_AIR;
+    var H0 = vh - top - padB - air, H1 = vh - (top - seg) - padB - 2 * air;
     var H = H0 >= TM.WIN_FIRST ? H0 : H1;
+    if (window.innerWidth >= 1280) {
+      if (H0 < TM.WIN_FIRST && H0 >= TM.WIN_MIN - TM.WIN_SLACK) H = Math.max(TM.WIN_MIN, H0);
+      H = Math.min(H, TM.WIN_CAP);
+    }
     return Math.round(Math.min(need, Math.max(TM.WIN_MIN, H)));
   }
   /* the 1С window keeps the width its form needs and is zoomed to the width of the card — never smaller than that */
@@ -251,6 +266,8 @@
   function engShow(node, whole, instant) {
     if (phone() || !node) return;
     var w = el.eIn, y = offIn(node);
+    /* v24, the letter: its result sticks to the bottom of the card over the 1С window (module.css) — the window goes back to its top */
+    if (st.mail && node === el.res) { if (w.scrollTop > 1) w.scrollTo({ top: 0, behavior: reduce || instant ? 'auto' : 'smooth' }); return; }
     var h = w.clientHeight, b = y + node.offsetHeight, to = w.scrollTop;
     if (b > to + h) to = b - h;
     /* the result is seen whole together with its title bar — the row of the finding over it */
@@ -436,7 +453,7 @@
   function humList(d) { return seqRuns(d) || humRuns(humEls(d, humStep())); }
   /* a still picture: he stands with the first fragment of his way selected */
   function humPlace() {
-    if (!HUM || small()) return;
+    if (!HUM || small() || st.humFin) return;                  /* v24: his work is over — his cursor has left the sheet */
     var B = boxRect(), run = humList(D())[0], r = run && runRect(run, B);
     el.cur.classList.add('on');
     if (!r) { curXY(40, 40, 0, null, B); return; }
@@ -470,14 +487,18 @@
   /* the moment of «Ctrl+C»: a small sign of copying blinks at the arrow, no words */
   function copied() { if (reduce) return; el.cur.classList.remove('cp'); void el.cur.offsetWidth; el.cur.classList.add('cp'); }
   function rnd(a) { return a[0] + Math.random() * (a[1] - a[0]); }
+  /* v24: a step of the person's slow way; dropped as soon as the fast-forward takes his cursor over (st.hg), so a move that
+     was already planned never pulls the cursor back in the middle of it */
+  function atg(ms, fn) { var g = st.hg; at(ms, function () { if (g === st.hg) fn(); }); }
   function humStart() {
     if (!HUM || small()) return;
-    var n = 0, first = true;
+    var first = true, at = atg;                                /* every step below is dropped with the slow way */
+    st.hn = 0;                                                 /* the next place of his way (the fast-forward goes on from it) */
     st.hop = function hop() {
       if (st.humFrozen) return;
       if (document.hidden) { st.hopWait = true; return; }
       var B = boxRect(), list = humList(D());
-      var run = list.length && list[n++ % list.length], r = run && runRect(run, B);
+      var run = list.length && list[st.hn++ % list.length], r = run && runRect(run, B);
       if (!r) { at(TM.HOP_RETRY, hop); return; }
       /* after the robot's finish (and a look at the finding) the window of the sheet follows him */
       st.hr = r;
@@ -518,6 +539,7 @@
     el.hS.textContent = ''; el.hS.className = '';
     el.hT.innerHTML = '0:00 <small>из' + NB + fmtMS(d.min * 60) + '</small>';
     el.hB.style.transform = 'scaleX(0)';
+    el.laneH.classList.remove('ff');
     el.bS.textContent = ''; el.bS.className = '';
     el.bT.innerHTML = '0,0' + NB + 'с'; el.bT.className = 'tm';   /* dim until the robot has the document: nothing is counted for it */
     el.bB.style.transform = 'scaleX(0)';
@@ -528,7 +550,7 @@
     var d = D(), total = d.min * 60, e = Math.min(total, (performance.now() - st.t0) / 1000);
     var n = d.hum.length, i = Math.min(n - 1, Math.floor(e / total * n));
     /* v15: once the robot is done, the person's lane says how much of his work is still ahead (no sign in front of the number) */
-    if (e >= total) { el.hS.textContent = 'готово'; el.hS.className = ''; }
+    if (e >= total) { el.hS.textContent = humDone(d); el.hS.className = 'done'; }
     else if (st.botDone) { el.hS.textContent = 'ещё ' + Math.max(1, Math.round(100 * (1 - e / total))) + NB + '% работы'; el.hS.className = 'left'; }
     else { el.hS.textContent = d.hum[i]; el.hS.className = ''; }
     el.hT.innerHTML = fmtMS(e) + ' <small>из' + NB + fmtMS(total) + '</small>';
@@ -536,11 +558,69 @@
     if (e >= total) { clearInterval(st.hTimer); st.hTimer = 0; }
   }
   function humRun() { if (!st.hTimer && !st.humFrozen && !frozen) st.hTimer = setInterval(humTick, TM.HUM_TICK); }
-  /* the lane and the cursor stop where they are: his clock keeps its value, the bar stands, the cursor stays on his selection */
-  function humFreeze() {
-    if (st.humFrozen) return;
-    humTick();
-    st.humFrozen = true; clearInterval(st.hTimer); st.hTimer = 0;
+  /* ---------- v24: the person's time is fast-forwarded to its end. Before, his lane stopped at 0:19–0:20 twelve seconds after
+     the robot's finish and the race never ended (the customer and the owner, 04.12). Now, FF_AT after the finish: a sign over
+     his clock says the time is sped up, the clock runs to his whole time (min of data.js) with an ease in and out, «ещё N %
+     работы» runs down to nothing with it, his cursor goes over the places left on his way at about eight times his pace —
+     a quick move, a selection, «Ctrl+C» — and the lane ends: the clock on its maximum, the line says what he has done, the
+     cursor leaves the sheet. Another document or «Повторить» meanwhile drops all of it (stop(): st.run, st.hg) ---------- */
+  /* the words are those of data.js; until it names them the lane says «готово» (as v23 did at the end of his time) and the sign
+     uses the words of TASK-UI-V24-A */
+  function humDone(d) { return d.humDone || 'готово'; }
+  function ffWord() { return TERMS.fast || 'время ускорено'; }
+  function humDraw(d, e, left) {
+    var tot = d.min * 60;
+    el.hT.innerHTML = fmtMS(e) + ' <small>из' + NB + fmtMS(tot) + '</small>';
+    el.hB.style.transform = 'scaleX(' + (e / tot).toFixed(4) + ')';
+    el.hS.textContent = 'ещё ' + left + NB + '% работы'; el.hS.className = 'left';
+  }
+  function humFinal(instant) {
+    var d = D(), tot = d.min * 60;
+    st.humFin = true; st.humFrozen = true; st.hg++; clearInterval(st.hTimer); st.hTimer = 0;
+    el.hT.innerHTML = fmtMS(tot) + ' <small>из' + NB + fmtMS(tot) + '</small>';
+    el.hB.style.transform = 'scaleX(1)';
+    el.hS.textContent = humDone(d); el.hS.className = 'done';
+    el.laneH.classList.remove('ff');
+    /* the cursor leaves the sheet: it drifts aside and fades (.cur>* opacity in module.css) */
+    selHide();
+    if (!instant && st.cx != null && el.cur.classList.contains('on')) curXY(st.cx + 36, st.cy + 28, 450, EASE);
+    el.cur.classList.remove('on', 'cp');
+  }
+  function humFF() {
+    if (st.humFin || st.phase !== 'done') return;
+    var d = D(), tot = d.min * 60, t1 = performance.now(), e0 = Math.min(tot, (t1 - st.t0) / 1000), run = st.run;
+    st.humFrozen = true; st.hg++; clearInterval(st.hTimer); st.hTimer = 0;   /* the slow way and the real-time clock stop */
+    /* the places left on his way: from the next one to the end of humSeq */
+    var list = HUM && !small() && el.cur.classList.contains('on') ? humList(d) : [], n0 = list.length ? st.hn % list.length : 0;
+    var rest = list.slice(n0);
+    var dur = clamp(rest.length * TM.FF_PER + TM.FF_TAIL, TM.FF_MIN, TM.FF_MAX);
+    var hopT = rest.length ? clamp((dur - TM.FF_TAIL) / rest.length, TM.FF_HOP[0], TM.FF_HOP[1]) : 0;
+    st.ff = { at: t1, dur: dur };                               /* for the checks: when it began and how long it runs */
+    el.hFT.textContent = ffWord();
+    el.laneH.classList.add('ff');
+    /* a step of the fast way never comes after the end (the cursor has left the sheet by then) */
+    function ffAt(ms, fn) { at(ms, function () { if (!st.humFin) fn(); }); }
+    rest.forEach(function (run1, j) {
+      ffAt(j * hopT, function () {
+        var B = boxRect(), r = runRect(run1, B); if (!r) return;
+        st.hr = r; st.hn++;
+        humShow(true);
+        selHide();
+        curXY(r.x - 1, r.y + r.h * 0.55, Math.round(hopT * 0.36), FAST);
+        ffAt(Math.round(hopT * 0.4), function () {
+          selShow(r, Math.round(hopT * 0.3));
+          curXY(r.x + r.w + 1, r.y + r.h * 0.6, Math.round(hopT * 0.3), DRAG);
+        });
+        ffAt(Math.round(hopT * 0.74), copied);
+      });
+    });
+    /* the clock: slow at first, fastest in the middle, landing on its maximum */
+    (function f(now) {
+      if (run !== st.run) return;
+      var p = clamp((now - t1) / dur, 0, 1), k = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, e = e0 + (tot - e0) * k;
+      if (p < 1) { humDraw(d, e, Math.round(100 * (1 - e / tot))); st.raf2 = requestAnimationFrame(f); }
+      else humFinal();
+    })(t1);
   }
   /* the whole way of the document, seconds: the filter, the hand-off, the robot's own work */
   function whole(d) { return (TM.MASK + TM.HAND + st.mv) / 1000 + d.time; }
@@ -767,13 +847,17 @@
       el.engine.scrollTo({ top: top, behavior: instant || reduce ? 'auto' : 'smooth' });
       if (instant) docTo(findingEl(d));
     });
-    if (instant) {
-      /* the person is where he would be at the moment the robot finished */
-      st.t0 = performance.now() - whole(d) * 1000; humTick(); humPlace();
-      humRun();
+    /* v24: reduced motion and still pictures show the person's lane at its end at once (nothing runs by itself there) */
+    if (instant && reduce) humFinal(true);
+    else {
+      if (instant) {
+        /* the person is where he would be at the moment the robot finished */
+        st.t0 = performance.now() - whole(d) * 1000; humTick(); humPlace();
+        humRun();
+      }
+      /* a while after the finish his time is fast-forwarded to its end; then nothing moves by itself */
+      at(TM.FF_AT, humFF);
     }
-    /* the person's lane and cursor stop a while after the finish: nothing keeps moving by itself */
-    if (!frozen) at(TM.HUM_FREEZE, humFreeze);
     goal('hp_step2', { doc: d.id });
   }
   function begin() {
@@ -805,6 +889,21 @@
     }).join('');
   }
   function movePill() {}
+  /* v24 (TASK-UI-V24-B п. C): on a phone the strip of pills says once that it scrolls — when the scene is first shown (after the
+     entrance, if there is one) the pills slide a little to the left and come back (phone.css .seg.nudge). Not with reduced
+     motion or on a still picture, not when everything fits */
+  function nudgeTabs() {
+    if (reduce || !smallMQ.matches) return;
+    var go = function () {
+      if (document.documentElement.classList.contains('intro')) { setTimeout(go, 400); return; }
+      setTimeout(function () {
+        if (el.tabs.scrollWidth <= el.tabs.clientWidth + 4) return;
+        el.tabs.classList.add('nudge');
+        setTimeout(function () { el.tabs.classList.remove('nudge'); }, 1300);
+      }, 900);
+    };
+    go();
+  }
   function selectTab() {
     $$('.tab', el.tabs).forEach(function (b, i) { var on = i === st.doc; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
     el.scene.setAttribute('aria-labelledby', 'tab' + st.doc);
@@ -855,10 +954,12 @@
   /* another document is chosen: it simply changes and its run begins (v23: the turning column of v21 is gone — the owner,
      03.12: «уходим от куба»; the swipe lived in that layer, so a document is chosen by its folder only) */
   function go(i) {
+    if (IN && IN.on) introEnd(true, true);                     /* v24: a document chosen during the entrance ends it (without a pointer — by a script) */
     st.autoPending = false;
     open(i); begin();
   }
-  window.HP_SCENE = { docId: function () { return D().id; }, nb: nb, goal: goal, okIcon: ICON.ok, reduce: reduce, phone: phone };
+  window.HP_SCENE = { docId: function () { return D().id; }, nb: nb, goal: goal, okIcon: ICON.ok, reduce: reduce, phone: phone,
+    ff: function () { return st.ff || null; } };                /* v24, for the checks: when the fast-forward began, how long it runs */
 
   /* ---------- events ---------- */
   el.tabs.addEventListener('click', function (e) {
@@ -897,6 +998,7 @@
   var doc0 = byId > -1 ? byId : Math.min(DOCS.length - 1, Math.max(0, +docQ || 0));
   renderTabs();
   open(doc0);
+  nudgeTabs();
   if (q.get('state') === 'done') { st.phase = 'run'; st.played = true; finishAll(D()); }
   /* a still picture of the depersonalisation in progress: ?state=mask&static=1 */
   if (q.get('state') === 'mask') {
@@ -909,8 +1011,156 @@
     /* the window follows the line (as followScan does in a run) */
     var mx = Math.max(0, el.sheetBox.offsetHeight - el.colDoc.clientHeight + 10); el.colDoc.scrollTop = mx * cut;
   }
-  /* the comparison starts by itself, once, when the document is on the screen: half of the stage on a desktop, its top part on a phone */
-  function autoStart() { if (st.played || frozen) return; st.played = true; st.autoPending = true; at(TM.AUTOSTART, autoGo); }
+  /* ---------- v24: the entrance — the rules of the game first, then the action (TASK-UI-V24-A п. C). The customer, 04.12: the
+     run started while he was reading the title, «успеваю прочитать только „человек“… взгляд переключается туда и получается
+     бардак»; he asked for the words to come «из пустоты друг за другом», the letters «мега огромными», and a couple of variants.
+     The head sets html.intro and html.intro-a|b|c before the first paint (index.html); the scene is hidden by opacity only and
+     keeps its place, so the height of the page never changes. Each word comes out of nothing: transparent, a little low,
+     blurred → sharp (WORD, a step of STEP between the words); the marker under «быстрее» is drawn as its word comes.
+       a «Титр»      — the title stands alone in the middle of the first screen, about twice as large (one and a half on a phone),
+                       on a card over the page; after a pause the card moves to the place of the title as one piece, shrinking
+                       and dissolving, and the real title comes into focus there (settle); the scene rises under it;
+       b «На месте»  — the words come in the real title, in place; after a pause the scene comes in;
+       c «Поединок»  — the whole title comes; then the two participants come in from both sides with their clocks at nothing;
+                       then the folders and the sheet come in.
+     Then the comparison starts after GO. Any action of the visitor (a click, a key, the wheel, a touch, a scroll) ends the
+     entrance at once in its final picture and starts the comparison. Reduced motion, ?static=1, ?state=, an anchor, ?intro=off:
+     no entrance; another document later never has one ---------- */
+  /* STEP, PAUSE — the customer asked for the words to come «не спеша», one after another: the first cut (110 ms between the
+     words, the whole title in 1.3 s) read as one appearance (TASK-TEST-V24 п. 1). A word every 220 ms, the whole title stands
+     alone for PAUSE. a: the scene starts to rise with the real title, when the card is gone (OUT) */
+  var IT = { FONT_WAIT: 450, WORD: 560, STEP: 220, PAUSE: 1400, OUT: 380, IN: 560, RISE: 600, REVEAL: 600, GO: 330,
+    C_PAUSE: 600, C_LANES: 650, C_GAP: 150 };
+  var IN = { on: document.documentElement.classList.contains('intro') && !frozen, tm: [], an: [], card: null, started: false };
+  IN.v = document.documentElement.classList.contains('intro-c') ? 'c' : document.documentElement.classList.contains('intro-b') ? 'b' : 'a';
+  var WORD_IN = [{ opacity: 0, transform: 'translateY(.32em)', filter: 'blur(12px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }];
+  var RISE = [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }];
+  function inAt(ms, fn) { IN.tm.push(setTimeout(fn, ms)); }
+  function inAnim(node, kf, o) {
+    var opt = { fill: 'both', easing: EASE }; for (var k in o) opt[k] = o[k];
+    var a = node.animate(kf, opt); IN.an.push(a); return a;
+  }
+  /* the words of a title by their order of appearance (data-o), from..to */
+  function groups(root, from, to) {
+    var out = [];
+    $$('.w', root).forEach(function (w) { var o = +w.dataset.o; if (o >= from && o <= to) (out[o - from] = out[o - from] || []).push(w); });
+    return out.filter(Boolean);
+  }
+  function wordsIn(gs, t0) {
+    gs.forEach(function (g, i) {
+      g.forEach(function (w) {
+        inAnim(w, WORD_IN, { duration: IT.WORD, delay: t0 + i * IT.STEP });
+        if (w.classList.contains('h-fast')) inAnim(w, [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }], { duration: 460, delay: t0 + i * IT.STEP + 180, easing: 'cubic-bezier(.5,0,.2,1)' });
+      });
+    });
+    return t0 + (gs.length - 1) * IT.STEP + IT.WORD;               /* when the last word is in */
+  }
+  /* a: the title card — a copy of the title over the page. Its brand is rebuilt so it may part between its two words at that
+     size: the mark goes with «цифровой», the colon with «сотрудник», each carrying its own skewed capitals (the skew of the
+     real brand turns about a point at 80 % of its height; a shear along x does not depend on where along x it turns, so each
+     word is sheared exactly as on the title and lands on its box). data-i — the words of the real title each one becomes */
+  function titleCard() {
+    var c = el.heroH.cloneNode(true), ws = $$('.w', c);
+    c.removeAttribute('id');
+    ws.forEach(function (w, i) { w.dataset.i = i; });
+    var brand = $('.h-brand', c), mark = $('.h-mark', c).parentNode, lw = $$('.h-logo .w', c), colon = brand.lastElementChild;
+    function word(ids, o, html) { var w = document.createElement('span'); w.className = 'w'; w.dataset.i = ids; w.dataset.o = o; w.innerHTML = html; return w; }
+    var a = word(mark.dataset.i + ' ' + lw[0].dataset.i, lw[0].dataset.o, mark.innerHTML + '<span class="h-logo">' + lw[0].innerHTML + '</span>');
+    var b = word(lw[1].dataset.i + ' ' + colon.dataset.i, lw[1].dataset.o, '<span class="h-logo">' + lw[1].innerHTML + '</span>' + colon.innerHTML);
+    brand.innerHTML = ''; brand.appendChild(a); brand.appendChild(document.createTextNode(' ')); brand.appendChild(b);
+    var ov = document.createElement('div'), hero = document.createElement('div');
+    ov.className = 'intro-ov'; ov.setAttribute('aria-hidden', 'true'); hero.className = 'hero';
+    ov.style.top = $('.hdr').offsetHeight + 'px';
+    hero.appendChild(c); ov.appendChild(hero); document.body.appendChild(ov);
+    /* twice the title (one and a half on a phone), smaller if the card would not fit the screen or a word its width */
+    var f = parseFloat(getComputedStyle(el.heroH).fontSize) * (small() ? 1.5 : 2);
+    var ps = getComputedStyle(ov), avH = (window.innerHeight - ov.offsetTop) * 0.82;
+    var cw = ov.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight);
+    for (var i = 0; i < 3; i++) {
+      c.style.fontSize = f.toFixed(1) + 'px';
+      var wmax = Math.max.apply(null, $$('.w', c).map(function (w) { return w.offsetWidth; }));
+      var s = Math.min(1, avH / c.offsetHeight, cw / wmax);
+      if (s > 0.995) break;
+      f *= s * 0.99;
+    }
+    return { ov: ov, h1: c };
+  }
+  /* a: the card settles into the title. The card stands in four lines, the title in two, so words flying each to its own box
+     crossed one another on the way, and a cross-fade showed two blurred titles at once for a moment (TASK-TEST-V24 п. 2) —
+     the very muddle the entrance is there to remove. Now strictly one after the other: the card goes towards the place of the
+     title as one piece, shrinking, and is gone before it gets there (OUT); only then the real title comes into focus in its
+     place, a little low and large at first — the same upward move carried on (IN). Never two texts on the screen */
+  function settle(card) {
+    var C = card.h1.getBoundingClientRect(), R = el.heroH.getBoundingClientRect(), part = 0.6;
+    var k = 1 + (parseFloat(getComputedStyle(el.heroH).fontSize) / parseFloat(getComputedStyle(card.h1).fontSize) - 1) * part;
+    var dx = ((R.left + R.width / 2) - (C.left + C.width / 2)) * part, dy = (R.top - C.top) * part;
+    card.h1.style.transformOrigin = '50% 0';
+    inAnim(card.h1, [{ transform: 'translate(0px,0px) scale(1)', opacity: 1, filter: 'blur(0px)' },
+      { transform: 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')', opacity: 0, filter: 'blur(12px)' }],
+      { duration: IT.OUT, easing: 'cubic-bezier(.5,0,.85,.5)' });
+    document.documentElement.classList.add('intro-land');           /* the real title: its words and the marker stand whole, the heading itself comes in */
+    inAnim(el.heroH, [{ opacity: 0, transform: 'translateY(.3em) scale(1.06)', filter: 'blur(12px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }],
+      { duration: IT.IN, delay: IT.OUT, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  function introRun() {
+    if (!IN.on || IN.started) return;
+    IN.started = true; IN.t0 = performance.now();
+    var end;
+    if (IN.v === 'a') {
+      IN.card = titleCard();
+      var tMove = wordsIn(groups(IN.card.h1, 0, 7), 0) + IT.PAUSE;
+      inAt(tMove, function () { settle(IN.card); inAnim(el.demo, RISE, { duration: IT.RISE, delay: IT.OUT + 80 }); });
+      end = tMove + IT.OUT + Math.max(IT.IN, 80 + IT.RISE);
+    } else if (IN.v === 'b') {
+      var tRev = wordsIn(groups(el.heroH, 0, 7), 0) + IT.PAUSE;
+      inAnim(el.demo, RISE, { duration: IT.REVEAL, delay: tRev });
+      end = tRev + IT.REVEAL;
+    } else {
+      /* the whole question first, then the two who answer it, then the document — one thing at a time (in the first cut the
+         lanes came between the two lines of the title and stood on an empty pedestal for a second and a half) */
+      var tDuel = wordsIn(groups(el.heroH, 0, 7), 0) + IT.C_PAUSE;
+      inAnim(el.demo, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: tDuel });
+      inAnim(el.laneH, [{ opacity: 0, transform: 'translateX(-56px)' }, { opacity: 1, transform: 'none' }], { duration: IT.C_LANES, delay: tDuel });
+      inAnim(el.laneB, [{ opacity: 0, transform: 'translateX(56px)' }, { opacity: 1, transform: 'none' }], { duration: IT.C_LANES, delay: tDuel });
+      var tShow = tDuel + IT.C_LANES + IT.C_GAP;
+      [el.segWrap, el.stage].forEach(function (n) { inAnim(n, RISE, { duration: IT.REVEAL, delay: tShow }); });
+      end = tShow + IT.REVEAL;
+    }
+    inAt(end, function () { introEnd(false); });
+  }
+  /* the end of the entrance, whether it has run its course or the visitor has acted: the classes go first, the animations after
+     them in the same frame — their last frame and the page without the classes are one picture */
+  var SKIP = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  function introSkip() { introEnd(true); }
+  function introScroll() { if (window.scrollY > 2) introEnd(true); }
+  function introEnd(skipped, noStart) {
+    if (!IN.on) return;
+    IN.on = false; IN.endAt = performance.now();
+    IN.tm.forEach(clearTimeout); IN.tm = [];
+    SKIP.forEach(function (ev) { window.removeEventListener(ev, introSkip, true); });
+    window.removeEventListener('scroll', introScroll);
+    document.documentElement.classList.remove('intro', 'intro-a', 'intro-b', 'intro-c', 'intro-land');
+    IN.an.forEach(function (a) { a.cancel(); }); IN.an = [];
+    if (IN.card) { IN.card.ov.remove(); IN.card = null; }
+    st.played = true;
+    if (st.phase !== 'idle' || noStart) return;
+    if (skipped) { st.autoPending = false; begin(); } else { st.autoPending = true; at(IT.GO, autoGo); }
+  }
+  /* v24: the card of the robot scrolled inside its window (a low screen: the result is shown whole, the first rows go up) —
+     its upper edge fades, so a row cut by the edge reads as one that has gone up, not as a clipped one (module.css .e-in.up) */
+  el.eIn.addEventListener('scroll', function () { el.eIn.classList.toggle('up', el.eIn.scrollTop > 2); }, { passive: true });
+  window.HP_INTRO = IN;                                         /* for the checks: the variant, its start and end */
+  if (IN.on) {
+    SKIP.forEach(function (ev) { window.addEventListener(ev, introSkip, { capture: true, passive: true }); });
+    window.addEventListener('scroll', introScroll, { passive: true });
+    /* the words are laid out in their font: the start waits for the fonts, never longer than FONT_WAIT */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(introRun);
+    setTimeout(introRun, IT.FONT_WAIT);
+  } else document.documentElement.classList.remove('intro', 'intro-a', 'intro-b', 'intro-c');
+
+  /* the comparison starts by itself, once, when the document is on the screen: half of the stage on a desktop, its top part on a phone.
+     v24: while the entrance runs it waits — the entrance starts the comparison itself when it ends */
+  function autoStart() { if (st.played || frozen || IN.on) return; st.played = true; st.autoPending = true; at(TM.AUTOSTART, autoGo); }
   if (!frozen && !q.get('state')) {
     if ('IntersectionObserver' in window) {
       var need = small() ? 0.6 : phone() ? 0.15 : 0.5;

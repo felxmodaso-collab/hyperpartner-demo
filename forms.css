@@ -112,6 +112,14 @@
 .sheet.narrow .fi-bank td{padding:2px 4px}
 .sheet.narrow .fi-bank .lb{width:auto}
 .sheet.narrow .fi-bank .vl{width:auto}
+/* TASK-UI-V24-B п. D: at 360 px the window of the sheet is 320 px, and the bank block (two 20-digit accounts beside the INN and
+   the KPP) needed 331: the accounts were cut at the right edge (it was so in v23 too). Only on these phones the block is set at
+   12 px with tighter cells and the sheet has 12 px sides — the numbers stay whole and never break */
+@media (max-width:374px){
+  .sheet.narrow .fi{padding-left:12px;padding-right:12px}
+  .sheet.narrow .fi-bank,.sheet.narrow .fi-bank .bn small{font-size:12px}
+  .sheet.narrow .fi-bank td{padding:2px 3px}
+}
 .sheet.narrow .fi-t{font-size:16px}
 .sheet.narrow .fi-kv{grid-template-columns:1fr;gap:0}
 .sheet.narrow .fi-tb{font-size:13.5px}

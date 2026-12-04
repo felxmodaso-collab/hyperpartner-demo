@@ -261,6 +261,7 @@ i,em{font-style:normal}
 /* v15, a desktop: the card grows with its parts up to the height of the window; its inside then scrolls (by the script) */
 .e-in{position:relative;display:flex;flex-direction:column;gap:var(--g);min-height:0;overflow:hidden}
 .e-in>*{position:relative}
+.e-in.up{-webkit-mask-image:linear-gradient(180deg,transparent,#000 30px);mask-image:linear-gradient(180deg,transparent,#000 30px)}
 .e-in>.sr{position:absolute}
 .e-acc{display:none}
 /* until the hand-off nothing is said over the card: the robot's lane reads «ждёт документ», the coming checks lie out of focus */
@@ -347,10 +348,23 @@ i,em{font-style:normal}
 .onec.nar .tb th:nth-child(6){width:7em}
 .onec.nar .ntf span{white-space:normal}
 
-/* ---------- entrance (first visit only, never with a query string) ---------- */
-.intro .hero>*,.intro .seg-wrap,.intro .scene{animation:rise .7s var(--ease) both}
-.intro .hero h1{animation-delay:.06s}.intro .seg-wrap{animation-delay:.14s}.intro .scene{animation-delay:.22s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- v24: the entrance — the title first, then the action (module.js «the entrance»). The classes come from the head
+   before the first paint; these are only the hidden states the script starts from. Every hidden part keeps its place (opacity,
+   transform, visibility), so the height of the page is the same from the first frame to the last ---------- */
+.intro .hero h1 .w{opacity:0}
+.intro .hero h1 .h-fast{background-size:0% 100%}
+/* a: the title card stands in the middle of the first screen; the real title holds its place, unseen, until the words land on it */
+.intro-a main .hero h1{visibility:hidden}
+.intro-a.intro-land main .hero h1{visibility:visible}
+.intro-land main .hero h1 .w{opacity:1}
+.intro-land main .hero h1 .h-fast{background-size:100% 100%}
+.intro-a .demo,.intro-b .demo,.intro-c .demo{opacity:0}
+.intro-c .seg-wrap,.intro-c .stage,.intro-c .lane{opacity:0}
+.intro-ov{position:fixed;left:0;right:0;top:64px;bottom:0;z-index:40;display:grid;place-items:center;padding:0 var(--gut) 4vh;pointer-events:none}
+.intro-ov .hero{padding:0}
+.intro-ov .hero h1{width:auto;max-width:100%;margin:0}
+/* the card is larger than the title: the brand may part between its two words there (each word carries its own capitals) */
+.intro-ov .hero h1 .h-brand{white-space:normal}
 
 /* ---------- widths and heights ---------- */
 /* an ordinary desktop window: the control is not pinned — the scene needs the whole height */
@@ -371,6 +385,14 @@ i,em{font-style:normal}
   .scene[data-lay="duo"] .engine{transition:opacity .5s var(--ease) .6s,transform .7s var(--ease) .5s}
   .engine{align-self:start;max-height:100%}
   .engine.measure{max-height:none}
+  /* v24, the letter: when the 1С window and the result are taller than the card together, the window stays at its top — its
+     title, the buttons and the fields the phrases flew into — and the result lies over its lower part (it sticks to the
+     bottom of the card). Earlier the card was scrolled to its end and the window was cut from above: a window without its
+     title bar reads as a broken one (TASK-TEST-V24 п. 5). The result is opaque here, with a shadow on the window */
+  .scene.mail .res{position:sticky;bottom:0;z-index:2}
+  /* under the rounded lower corners of the result the card itself is seen, not the white of the window */
+  .scene.mail .engine:not(.measure) .res::before{content:"";position:absolute;inset:50% 0 0;z-index:-1;background:var(--forest-deep)}
+  .scene.mail .engine:not(.measure) .r-card.ok{background:linear-gradient(180deg,#27403A,#1F3530);box-shadow:0 -16px 26px -10px rgba(4,18,15,.7)}
   /* the run is over: the document can be read to its end with the wheel (no scrollbar: the window keeps its width) */
   .scene[data-phase="done"] .col-doc{overflow-y:auto;scrollbar-width:none}
   .scene[data-phase="done"] .col-doc::-webkit-scrollbar{display:none}
@@ -478,4 +500,58 @@ i,em{font-style:normal}
 .hero h1 .h-brand{white-space:nowrap}
 .hero h1 .h-mark{display:inline-block;width:.62em;height:.6em;margin-right:.2em;vertical-align:-.02em}
 .hero h1 .h-logo{display:inline-block;font-weight:600;font-size:.84em;letter-spacing:.005em;text-transform:uppercase;color:var(--mint-deep);transform:skewX(-12deg);transform-origin:50% 80%}
-.hero h1 .h-fast{font-weight:600;padding:0 .1em;margin:0 -.1em;border-radius:3px;background:linear-gradient(transparent 46%,var(--peach) 46%,var(--peach) 92%,transparent 92%)}
+.hero h1 .h-fast{font-weight:600;padding:0 .1em;margin:0 -.1em;border-radius:3px;background:linear-gradient(transparent 46%,var(--peach) 46%,var(--peach) 92%,transparent 92%) 0 0/100% 100% no-repeat}
+/* v24: a word is a box of its own — the entrance moves and fades each one (transforms do not apply to inline text) */
+.hero h1 .w{display:inline-block}
+
+/* ---------- v24: the person's time is fast-forwarded to its end (module.js humFF). A sign over his clock says so for that
+   while; the clock steps down to make room for it, by transform only — the lane keeps its height ---------- */
+.lane .ff{position:absolute;right:20px;top:5px;display:inline-flex;align-items:center;gap:5px;font-size:16px;line-height:1;font-weight:600;color:var(--clay-deep);white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .25s var(--ease),transform .25s var(--ease);pointer-events:none}
+.lane .ff svg{width:13px;height:13px}
+.lane.ff .ff{opacity:1;transform:none}
+.lane.hum .tm{transition:transform .25s var(--ease)}
+.lane.hum.ff .tm{transform:translateY(7px)}
+/* the end of his work: the line says what he has done (humDone in data.js) */
+.lane .who span.done{color:var(--ink);font-weight:600}
+
+/* ---------- v24: a desktop from 1280 px — the scene is farther away, as at a browser zoom of about 80 % (the customer, 04.12:
+   «на ПК чуть-чуть отдалить масштаб… если я масштаб делаю 80 — покомфортнее»). The pedestal is narrower (77 % of 1440,
+   never wider than 1180) and the folders and the lanes are lower; the type outside the sheet stays 18/16 px (the title of the result 20), the clocks stay
+   the largest thing of the scene. No zoom: the sheet is scaled by fit() as before, so the cursor, the selections and the
+   flight into 1С are measured in the same pixels as they are drawn. The title over the scene is the largest on the page ---------- */
+@media (min-width:1280px){
+  .hero{padding:14px 0 10px}
+  /* 54.7 px at 1280, 57.6 at 1366, 60 at 1440, 76 at 1920; wider than the frame when it needs it (1920: 1300 px) */
+  .hero h1{width:min(1400px,calc(100vw - 48px));margin-left:calc(50% - min(700px,50vw - 24px));font-size:clamp(54px,calc(12px + 3.34vw),80px);line-height:1.06}
+  /* 72 % of the window, 1000…1060 px (narrower than 1000 the robot's lane cuts its own name): 1037 at 1440 (v23: 1240), 1060 from 1472 up — on a large monitor the scene of v23 at a
+     zoom of 80 % is about a thousand pixels wide, and the first cut of v24 (1180) changed next to nothing there */
+  .demo{max-width:clamp(1000px,72vw,1060px);margin:0 auto;padding:12px 18px 16px}
+  .seg{gap:12px}
+  .seg-wrap{margin-bottom:10px}
+  .tab{height:62px}
+  .tab .back{top:10px}
+  .tab .back::before{top:-9px;height:12px}
+  .tab .paper{height:40px}
+  .tab .front{height:46px}
+  /* TASK-UI-V24-B п. D: the robot's block is a little wider than at 56/44 — on the narrower pedestal of v24 its line «сверяет
+     документ с источниками» (245 px) was cut with an ellipsis at 1280–1440 (230 px of room) */
+  .race{grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:0 20px;margin-bottom:10px}
+  /* the sheet and the card stand under their lanes edge to edge (52/48 as the lanes; with 56/44 the edges missed by 40 px),
+     and the card has the width its lines need on the narrower pedestal */
+  .stage{grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:20px}
+  .r-h{font-size:20px}
+  .r-card{padding:14px 16px 0}
+  .r-act{font-size:16px}
+  .r-go{margin:12px -16px 0;padding:10px 16px 11px}
+  .lane{grid-template-columns:40px minmax(0,1fr) auto;column-gap:12px;min-height:66px;padding:9px 18px 11px}
+  .lane.bot{grid-template-columns:40px minmax(0,1fr) auto auto}
+  .lane .av{width:40px;height:40px}
+  .lane .tm{font-size:40px}
+  .lane .ff{right:18px;top:4px}
+  .engine{padding:18px}
+}
+@media (min-width:1280px) and (max-height:760px){
+  .hero{padding:10px 0 8px}
+  .demo{padding:10px 18px 12px}
+  .seg-wrap{margin-bottom:8px}
+}

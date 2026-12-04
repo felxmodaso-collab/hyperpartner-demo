@@ -28,6 +28,12 @@
       en.forEach(function (x) { if (x.isIntersecting) { show(x.target); io.unobserve(x.target); } });
     }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
     $$('.rv').forEach(function (n) { io.observe(n); });
+    /* v24 (TASK-UI-V24-B п. A): the endless cycle of a drawing runs only while its plate is on the screen (sections.css
+       «the drawings live»): off the screen it is paused, so three SVG with a glow do not repaint for nobody */
+    var live = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.target.classList.toggle('live', x.isIntersecting); });
+    });
+    $$('.step').forEach(function (n) { live.observe(n); });
   })();
 
   /* ---------- the header button and the link of the result card: to the request, the focus in the INN field ---------- */

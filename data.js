@@ -50,7 +50,8 @@ window.HP_TERMS = {
   hud: 'Деперсонализация данных',
   hudSub: 'Закрываем ФИО, телефоны и подписи',
   hudDone: 'Персональные данные обезличены',
-  mask: 'обезличено'
+  mask: 'обезличено',
+  fast: 'время ускорено'   /* над часами человека, пока его время перематывается */
 };
 
 window.HP_ORG = {
@@ -62,7 +63,7 @@ window.HP_ORG = {
 window.HP_DOCS = [
   /* ---------- 1. Purchasing: a supplier's invoice before payment ---------- */
   {
-    id: 'invoice', kind: 'invoice',
+    id: 'invoice', kind: 'invoice', humDone: 'проверил вручную',
     dept: 'Закупки', tab: 'Счёт на оплату',
     time: 3.4,
     acc: ['1С:Управление торговлей', '1С:Бухгалтерия'],
@@ -105,7 +106,7 @@ window.HP_DOCS = [
 
   /* ---------- 2. Sales: a client's e-mail becomes an order in 1С ---------- */
   {
-    id: 'mail', kind: 'mail',
+    id: 'mail', kind: 'mail', humDone: 'внёс заказ вручную',
     dept: 'Продажи', tab: 'Письмо → 1С',
     time: 4.1,
     acc: ['Почта отдела продаж', '1С:Управление торговлей'],
@@ -164,7 +165,7 @@ window.HP_DOCS = [
 
   /* ---------- 3. Accounting: a supplier's reconciliation statement for the quarter ---------- */
   {
-    id: 'akt', kind: 'akt',
+    id: 'akt', kind: 'akt', humDone: 'сверил вручную',
     dept: 'Бухгалтерия', tab: 'Акт сверки',
     time: 3.8,
     acc: ['1С:Бухгалтерия', '1С-ЭДО'],
@@ -206,7 +207,7 @@ window.HP_DOCS = [
 
   /* ---------- 4. Legal: a new supplier's draft of a supply contract ---------- */
   {
-    id: 'contract', kind: 'contract',
+    id: 'contract', kind: 'contract', humDone: 'проверил вручную',
     dept: 'Юридический отдел', tab: 'Договор поставки',
     time: 4.2,
     acc: ['ЕГРЮЛ', 'Регламент договорной работы'],
@@ -252,7 +253,7 @@ window.HP_DOCS = [
 
   /* ---------- 5. Foreign trade: the certificate of conformity from the set of papers for a declaration ---------- */
   {
-    id: 'cert', kind: 'cert',
+    id: 'cert', kind: 'cert', humDone: 'проверил вручную',
     dept: 'ВЭД', tab: 'Сертификат соответствия',
     time: 3.6,
     acc: ['Реестр Росаккредитации', 'Инвойс и проект ДТ'],
