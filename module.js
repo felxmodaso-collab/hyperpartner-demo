@@ -641,9 +641,9 @@
   function resultHTML(d) {
     var r = d.res, big = r.big || fmt1(total(d)) + ' с';
     return '<div class="r-card' + (d.checks ? '' : ' ok') + '"><p class="r-h">' + esc(nb(r.t)) + ' <b class="r-big">' + esc(nb(big)) + '</b></p><p class="r-cap">' + esc(nb(r.cap)) + '</p>' +
-      /* the way to the form is named as the button in the header: one name for one action */
-      actsHTML(d) + '<a class="r-go" href="#lead" data-lead><span>' + nb('Получить PDF по ИНН') + '</span>' +
-      '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v12M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>';
+      /* v24: no link to the form here (the customer, 04.12: «не нужно пихать прям везде — она только место занимает») —
+         the card ends with the one thing the robot did */
+      actsHTML(d) + '</div>';
   }
   function buildEngine(d) {
     /* v15: the chips of the sources are gone (each check names its source in its own words) */

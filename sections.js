@@ -36,18 +36,6 @@
     $$('.step').forEach(function (n) { live.observe(n); });
   })();
 
-  /* ---------- the header button and the link of the result card: to the request, the focus in the INN field ---------- */
-  function toLead() {
-    var lead = $('#lead');
-    lead.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    /* a block that has not been seen yet is shown at once: the field must not be focused while it is transparent */
-    $$('.rv', lead).forEach(function (n) { n.classList.add('seen'); });
-    setTimeout(function () { $('#inn').focus({ preventScroll: true }); }, reduce ? 0 : 700);
-  }
-  document.addEventListener('click', function (e) {
-    var g = e.target.closest('[data-lead]'); if (!g) return;
-    e.preventDefault(); toLead();
-  });
 
   /* ---------- the request by INN (the logic of v20, the same as in v15 and v16) ---------- */
   (function lead() {

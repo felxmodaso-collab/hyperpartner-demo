@@ -149,13 +149,12 @@
   .log li.err{flex:1 1 100%;min-height:38px;margin-top:2px;padding:5px 7px 5px 14px;border-radius:12px}
   .log li.err b{font-size:16px}
   .log li.err .st{min-height:26px;padding:1px 10px;font-size:15px}
-  .r-card{padding:10px 14px 0}
+  .r-card{padding:10px 14px 12px}
   .r-h{font-size:19px}
   .r-cap{margin-top:2px;font-size:15px}
   /* the robot's next action (TASK-FIX-V21 п. 2): 16 px on a phone, the main text of v21 here */
   .r-act{gap:6px;margin-top:6px;font-size:16px}
   .r-act svg{width:13px;height:13px}
-  .r-go{margin:8px -14px 0;padding:8px 14px 9px;font-size:16px}
 }
 
 @keyframes segNudge{0%,100%{transform:none}45%{transform:translateX(-56px)}}
@@ -172,3 +171,8 @@
   .tab{width:auto}
   .tab .front{padding:0 10px 0 12px}
 }
+
+/* ---------- v24: a phone and a tablet — the robot's card lies over the lower edge of the window of the document, and the fade
+   of that edge (.col-doc::after, z 7) was painted over the card: a light band across its title or across the 1С window. The
+   card is above the fade ---------- */
+@media (max-width:1099px){ .engine{z-index:8} }

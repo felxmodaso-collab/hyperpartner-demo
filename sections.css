@@ -13,19 +13,11 @@
 /* ---------- the header: two links to the sections (a desktop), the button of v15 ---------- */
 .hdr-nav{display:none}
 @media (min-width:1100px){
-  .hdr-nav{display:flex;gap:32px;margin-left:auto;margin-right:32px}
+  .hdr-nav{display:flex;gap:32px;margin-left:auto}
   .hdr-nav a{position:relative;padding:6px 0;font-size:18px;color:var(--cream-2);text-decoration:none;white-space:nowrap;transition:color .3s var(--ease)}
   .hdr-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--mint-bright);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}
   .hdr-nav a:hover{color:#fff}
   .hdr-nav a:hover::after{transform:scaleX(1)}
-}
-/* the header button on a tablet and a phone: a 44 px zone of the tap (the header is 56 px high) */
-@media (max-width:1099px){ .btn-hdr{height:44px} }
-/* the narrowest phones: the logo gives way to «PDF по ИНН» */
-@media (max-width:374px){
-  .hdr .brand{flex:0 1 auto;min-width:0}
-  .hdr .brand img{width:100%;max-width:187px;height:auto}
-  .btn-hdr{padding:0 14px}
 }
 
 /* the 1С window draws its icons in <i class="ic"> boxes; their block box came from the stylesheet of the old request block */
@@ -327,7 +319,6 @@
    the consent, «Повторить» on a tablet and a desktop. Where the picture must not change, the zone grows by padding that does
    not take room (an inline link) or by an invisible ring (::after) */
 .brand{display:inline-flex;align-items:center;min-height:44px}
-.btn-hdr{height:44px}
 @media (min-width:1100px){ .hdr-nav a{padding:12px 0} .hdr-nav a::after{bottom:6px} }
 .chk{min-height:44px}
 .chk a,.foot p:not(.foot-c) a{padding:11px 0}
@@ -338,9 +329,6 @@
   .again::after{content:"";position:absolute;inset:-5px;border-radius:var(--r-round)}
 }
 /* a hover has its pair for the keyboard (focus) and for the finger (a press) */
-.btn-hdr:focus-visible{background:#fff}
-.btn-hdr:active{transform:scale(.97)}
-.btn-hdr{transition:background .25s var(--ease),transform .25s var(--ease)}
 @media (min-width:1100px){ .hdr-nav a:focus-visible{color:#fff} .hdr-nav a:focus-visible::after{transform:scaleX(1)} }
 .btn:focus-visible{background:#E6F5EF;outline-offset:3px}
 .btn:focus-visible::after{transform:translateX(4px) rotate(45deg)}
