@@ -218,6 +218,19 @@
 .chk input:checked::after{transform:rotate(-45deg) scale(1)}
 .chk input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #EDA27C}
 .chk input:focus-visible{outline:2px solid #7BE8CD;outline-offset:3px}
+/* v24: the two consents. A long line stands by the first line of its box; the link is the word «Согласен»; the consent to
+   advertising is closed (dim) until the consent to the processing is given, and a tap on it rings the first box */
+.chk{align-items:flex-start}
+.chk input{margin-top:10px}
+.chk span{padding:calc((44px - 1.35em) / 2) 0;text-wrap:pretty}
+.chk a{font-weight:600}
+/* the two consents are one group: the empty line of the remark between them takes no row of the form */
+#agreeE:empty{display:none}
+.chk-2{margin-top:-6px;font-size:16px;transition:opacity .3s var(--ease)}
+.chk-2.off{opacity:.46;cursor:not-allowed}
+.chk-2.off input{cursor:not-allowed}
+.chk input.ask{animation:chkAsk .7s var(--ease)}
+@keyframes chkAsk{0%{box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.42),0 0 0 0 rgba(52,199,167,.55)}60%{box-shadow:inset 0 0 0 1.5px #34C7A7,0 0 0 9px rgba(52,199,167,0)}100%{box-shadow:inset 0 0 0 1.5px rgba(241,237,228,.42),0 0 0 0 rgba(52,199,167,0)}}
 /* the one white pill of the dark card */
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:58px;margin-top:4px;border-radius:var(--r-pill);background:#FFFEFB;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.01em;box-shadow:0 16px 28px -18px rgba(4,12,10,.9);transition:background-color .35s var(--ease),transform .35s var(--ease)}
 .btn::after{content:"";width:9px;height:9px;color:var(--mint-deep);border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .35s var(--ease)}

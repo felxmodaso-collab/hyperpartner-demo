@@ -39,13 +39,14 @@
 
   /* ---------- the request by INN (the logic of v20, the same as in v15 and v16) ---------- */
   (function lead() {
-    var card = $('#leadCard'), form = $('#leadForm'), inn = $('#inn'), badge = $('#innB'), mail = $('#mail'), agree = $('#agree'), sent = $('#sent');
+    var card = $('#leadCard'), form = $('#leadForm'), inn = $('#inn'), badge = $('#innB'), mail = $('#mail'), agree = $('#agree'), ads = $('#agreeAds'), sent = $('#sent');
     if (!form) return;
     var btn = $('.btn', form), trap = form.querySelector('[name="company_extra"]'), nameF = form.querySelector('[name="name"]');
     /* with JavaScript the form checks itself (the control digit of an INN is beyond a pattern) and sends by fetch */
     form.noValidate = true;
     if (CFG.leadEndpoint) form.action = CFG.leadEndpoint;
     if (CFG.policyUrl) $$('[data-pol]').forEach(function (a) { a.href = CFG.policyUrl; });
+    if (CFG.consentUrl) $$('[data-consent]').forEach(function (a) { a.href = CFG.consentUrl; });
     var BAD = 'Проверьте цифры ИНН';
     function innCheck(v) {
       var s = v.replace(/\D/g, ''); if (s.length !== 10 && s.length !== 12) return { valid: false };
@@ -69,7 +70,22 @@
     /* ten digits with a wrong control digit may still become an entrepreneur's twelve: the remark waits for blur */
     inn.addEventListener('blur', function () { var s = inn.value, c = innCheck(s); if (s.length === 10 && !c.valid) { badge.className = 'inn-b bad'; badge.textContent = 'ошибка в цифрах'; } });
     mail.addEventListener('input', function () { err('mailE', mail, ''); });
-    agree.addEventListener('change', function () { err('agreeE', agree, ''); });
+    /* the two consents (the customer's lawyers, 11.12.2026): nothing is ticked beforehand; the consent to advertising can be
+       given only after the consent to the processing — without it the second box is closed and empty. A tap on the closed
+       box points at the first one (no words: the first box answers with a ring) */
+    function syncAds() {
+      var on = agree.checked;
+      ads.disabled = !on; if (!on) ads.checked = false;
+      ads.parentNode.classList.toggle('off', !on);
+    }
+    agree.addEventListener('change', function () { err('agreeE', agree, ''); syncAds(); });
+    ads.parentNode.addEventListener('click', function (e) {
+      if (!ads.disabled || reduce) return;
+      e.preventDefault(); agree.classList.remove('ask'); void agree.offsetWidth; agree.classList.add('ask');
+    });
+    /* a page restored by the browser (back, a soft reload) may bring old ticks with it: the rule is applied again */
+    window.addEventListener('pageshow', syncAds);
+    syncAds();
     function done(num, email) {
       card.dataset.state = 'sent';
       sent.innerHTML = '<h3 tabindex="-1">Запрос по' + NB + 'ИНН ' + esc(num) + ' принят</h3><p>Собираем сведения из' + NB + 'открытых источников и' + NB + 'готовим пять идей автоматизации.</p>' +
@@ -89,9 +105,10 @@
       btn.disabled = true; var t0 = Date.now();
       var ok = function () { setTimeout(function () { btn.disabled = false; goal('hp_lead_sent'); done(s, email); }, Math.max(0, (reduce ? 0 : 600) - (Date.now() - t0))); };
       var fail = function () { btn.disabled = false; err('sendE', null, 'Не удалось отправить'); };
-      /* the body of the customer's /submit (lead_form.py): urlencoded name, email, consent; company_extra is its trap for bots */
+      /* the body of the customer's /submit (lead_form.py): urlencoded name, email, consent; company_extra is its trap for bots;
+         consent_ads — 1 when the visitor has also agreed to advertising, 0 otherwise */
       var body = new URLSearchParams();
-      body.set('name', 'ИНН ' + s); body.set('email', email); body.set('consent', '1'); body.set('inn', s); body.set('doc', docId()); body.set('page', location.href.split('#')[0]);
+      body.set('name', 'ИНН ' + s); body.set('email', email); body.set('consent', '1'); body.set('consent_ads', ads.checked ? '1' : '0'); body.set('inn', s); body.set('doc', docId()); body.set('page', location.href.split('#')[0]);
       q.forEach(function (v, k) { if (k.indexOf('utm_') === 0 || k === 'yclid') body.set(k, v); });
       body.set('company_extra', trap ? trap.value : '');
       if (nameF) nameF.value = 'ИНН ' + s;

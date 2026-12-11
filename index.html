@@ -28,12 +28,12 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="plex.css?v=1208-v24d">
-<link rel="stylesheet" href="onec.css?v=1208-v24d">
-<link rel="stylesheet" href="forms.css?v=1208-v24d">
-<link rel="stylesheet" href="module.css?v=1208-v24d">
-<link rel="stylesheet" href="phone.css?v=1208-v24d">
-<link rel="stylesheet" href="sections.css?v=1208-v24d">
+<link rel="stylesheet" href="plex.css?v=1211-v24e">
+<link rel="stylesheet" href="onec.css?v=1211-v24e">
+<link rel="stylesheet" href="forms.css?v=1211-v24e">
+<link rel="stylesheet" href="module.css?v=1211-v24e">
+<link rel="stylesheet" href="phone.css?v=1211-v24e">
+<link rel="stylesheet" href="sections.css?v=1211-v24e">
 </head>
 <body>
 
@@ -438,8 +438,12 @@
             <input id="mail" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
             <p class="f-err" id="mailE"></p>
           </div>
-          <label class="chk" for="agree"><input type="checkbox" id="agree" name="consent" value="1" required aria-describedby="agreeE"><span>Согласен на&nbsp;обработку <a id="pol" data-pol href="https://hyperpartner.ru/docs/privacy-policy.pdf" target="_blank" rel="noopener">персональных данных</a></span></label>
+          <!-- v24, the customer's lawyers (11.12.2026): the word «Согласен» is the link to the text of the consent (its own page);
+               a second box — the consent to advertising, in their words; neither is ticked beforehand; the second cannot be
+               ticked without the first (disabled in the markup itself, sections.js opens and closes it) -->
+          <label class="chk" for="agree"><input type="checkbox" id="agree" name="consent" value="1" required autocomplete="off" aria-describedby="agreeE"><span><a data-consent href="consent.html" target="_blank" rel="noopener">Согласен</a> на&nbsp;обработку персональных данных</span></label>
           <p class="f-err" id="agreeE"></p>
+          <label class="chk chk-2 off" for="agreeAds"><input type="checkbox" id="agreeAds" name="consent_ads" value="1" autocomplete="off" disabled><span>Согласен на&nbsp;отправку информации о&nbsp;продуктах ООО&nbsp;«Хайперпартнер» (рекламные предложения, маркетинговые акции)</span></label>
           <button class="btn" type="submit"><span>Получить PDF по&nbsp;ИНН</span></button>
           <p class="f-err" id="sendE" role="alert"></p>
           <p class="safe">Без обязательств с&nbsp;вашей стороны и&nbsp;без спама с&nbsp;нашей</p>
@@ -464,10 +468,10 @@
 </footer>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
-<script src="data.js?v=1208-v24d"></script>
-<script src="onec.js?v=1208-v24d"></script>
-<script src="forms.js?v=1208-v24d"></script>
-<script src="module.js?v=1208-v24d"></script>
-<script src="sections.js?v=1208-v24d"></script>
+<script src="data.js?v=1211-v24e"></script>
+<script src="onec.js?v=1211-v24e"></script>
+<script src="forms.js?v=1211-v24e"></script>
+<script src="module.js?v=1211-v24e"></script>
+<script src="sections.js?v=1211-v24e"></script>
 </body>
 </html>
