@@ -112,6 +112,14 @@
   }
   function fmt1(n) { return n.toFixed(1).replace('.', ','); }
   function fmtMS(sec) { sec = Math.floor(sec); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  /* Metrika. The page is static and stands on its own, so with a counter id (HP_CONFIG.metrikaId) it loads the counter itself —
+     the standard tag, once; without an id the page asks mc.yandex.ru for nothing. The goals: hp_demo_start, hp_doc_switch,
+     hp_step2 (module.js), hp_lead_start, hp_lead_sent (sections.js). What is typed into the form is not recorded by the
+     session replay: its fields carry the class ym-disable-keys (index.html) */
+  if (CFG.metrikaId && typeof window.ym !== 'function') {
+    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym(CFG.metrikaId, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+  }
   function goal(name, params) { if (CFG.metrikaId && typeof window.ym === 'function') window.ym(CFG.metrikaId, 'reachGoal', name, params); }
   function D() { return DOCS[st.doc]; }
   function minutes(n) { return n + NB + (n % 10 === 1 && n % 100 !== 11 ? 'минуты' : 'минут'); }

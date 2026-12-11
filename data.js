@@ -42,6 +42,7 @@
    (the request by INN) and in server/README.md. Empty — the demo mode: the same steps, nothing is sent */
 window.HP_CONFIG = {
   leadEndpoint: '',
+  /* the counter of Yandex Metrika; 0 — none. On the customer's site: 114105876 («Основной HP RU», the counter of hyperpartner.ru) */
   metrikaId: 0,
   policyUrl: 'https://hyperpartner.ru/docs/privacy-policy.pdf',
   /* the page with the text of the consent (the link on the word «Согласен» in the form). Empty — the page of the landing

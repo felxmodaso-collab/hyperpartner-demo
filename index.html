@@ -28,12 +28,12 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="plex.css?v=1211-v24f">
-<link rel="stylesheet" href="onec.css?v=1211-v24f">
-<link rel="stylesheet" href="forms.css?v=1211-v24f">
-<link rel="stylesheet" href="module.css?v=1211-v24f">
-<link rel="stylesheet" href="phone.css?v=1211-v24f">
-<link rel="stylesheet" href="sections.css?v=1211-v24f">
+<link rel="stylesheet" href="plex.css?v=1211-v24g">
+<link rel="stylesheet" href="onec.css?v=1211-v24g">
+<link rel="stylesheet" href="forms.css?v=1211-v24g">
+<link rel="stylesheet" href="module.css?v=1211-v24g">
+<link rel="stylesheet" href="phone.css?v=1211-v24g">
+<link rel="stylesheet" href="sections.css?v=1211-v24g">
 </head>
 <body>
 
@@ -430,12 +430,12 @@
         <form class="lf" id="leadForm" method="post" action="javascript:void(0)" accept-charset="utf-8">
           <div class="f">
             <label for="inn">ИНН вашей компании</label>
-            <div class="inn-box"><input id="inn" name="inn" type="text" inputmode="numeric" autocomplete="off" required minlength="10" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" title="ИНН компании — 10 цифр, ИП — 12" placeholder="10 цифр" enterkeyhint="next" aria-describedby="innE"><b class="inn-b" id="innB" aria-hidden="true"></b></div>
+            <div class="inn-box"><input id="inn" class="ym-disable-keys" name="inn" type="text" inputmode="numeric" autocomplete="off" required minlength="10" maxlength="12" pattern="[0-9]{10}|[0-9]{12}" title="ИНН компании — 10 цифр, ИП — 12" placeholder="10 цифр" enterkeyhint="next" aria-describedby="innE"><b class="inn-b" id="innB" aria-hidden="true"></b></div>
             <p class="f-err" id="innE"></p>
           </div>
           <div class="f">
             <label for="mail">Рабочая почта</label>
-            <input id="mail" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
+            <input id="mail" class="ym-disable-keys" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
             <p class="f-err" id="mailE"></p>
           </div>
           <!-- v24, the customer's lawyers (11.12.2026): the word «Согласен» is the link to the text of the consent (its own page);
@@ -458,7 +458,7 @@
           <p class="lc-p">Отправили шесть цифр на&nbsp;<b id="codeTo"></b></p>
           <div class="f">
             <label for="code">Код подтверждения</label>
-            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр" enterkeyhint="done" aria-describedby="codeE">
+            <input id="code" class="ym-disable-keys" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр" enterkeyhint="done" aria-describedby="codeE">
             <p class="f-err" id="codeE" role="alert"></p>
           </div>
           <button class="btn" type="submit"><span>Подтвердить</span></button>
@@ -481,10 +481,10 @@
 </footer>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
-<script src="data.js?v=1211-v24f"></script>
-<script src="onec.js?v=1211-v24f"></script>
-<script src="forms.js?v=1211-v24f"></script>
-<script src="module.js?v=1211-v24f"></script>
-<script src="sections.js?v=1211-v24f"></script>
+<script src="data.js?v=1211-v24g"></script>
+<script src="onec.js?v=1211-v24g"></script>
+<script src="forms.js?v=1211-v24g"></script>
+<script src="module.js?v=1211-v24g"></script>
+<script src="sections.js?v=1211-v24g"></script>
 </body>
 </html>
