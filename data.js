@@ -37,13 +37,19 @@
       demo's domain (the body is application/x-www-form-urlencoded, so the browser sends no preflight);
    3) add the field «inn» (also doc, page, utm_*) to the letter in lead_form.py — today it mails only name and e-mail;
       the form sends name = «ИНН <digits>», so the INN reaches the mail even before that. */
+/* v24: leadEndpoint is the address of the gate (server/lead_gate.py) — it refuses temporary mailboxes, keeps «one mailbox —
+   one INN», confirms the mailbox by a code and only then lets the paid look-up by INN start. Its contract is in sections.js
+   (the request by INN) and in server/README.md. Empty — the demo mode: the same steps, nothing is sent */
 window.HP_CONFIG = {
   leadEndpoint: '',
   metrikaId: 0,
   policyUrl: 'https://hyperpartner.ru/docs/privacy-policy.pdf',
   /* the page with the text of the consent (the link on the word «Согласен» in the form). Empty — the page of the landing
      itself, consent.html; when the same text is published on hyperpartner.ru, put its address here */
-  consentUrl: ''
+  consentUrl: '',
+  /* the client key of Yandex SmartCaptcha (invisible mode). Empty — no captcha: the page then asks no other host for anything.
+     The server key lives in the gate (HP_GATE_CAPTCHA_SECRET) */
+  captchaKey: ''
 };
 
 /* The words of the depersonalisation, in one place: the step of the path, the line on the sheet while the scanner passes it,

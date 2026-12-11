@@ -242,6 +242,21 @@
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* after sending, the form gives its place to the state of the request */
 .sent{display:none}
+/* v24: the step of the code — the second of the three states of the card (ask → code → sent) */
+.lc{display:none}
+.lq-card[data-state=code] .lf:not(.lc){display:none}
+.lq-card[data-state=code] .lc{display:grid;animation:rowIn .45s var(--ease) both}
+.lc-h{font-size:28px;font-weight:400;line-height:1.12;letter-spacing:-.03em}
+.lc-h:focus{outline:none}
+.lc-p{margin-top:-6px;font-size:18px;line-height:1.45;color:rgba(241,237,228,.74);text-wrap:pretty}
+.lc-p b{font-weight:600;color:#F5F2EA;overflow-wrap:anywhere}
+.f input#code{font-size:26px;font-weight:600;letter-spacing:.3em;font-variant-numeric:tabular-nums}
+.f input#code::placeholder{font-size:19px;font-weight:400;letter-spacing:-.01em}
+.lc-more{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
+.lc-more button{min-height:44px;padding:0;border:0;background:none;color:#7BE8CD;font:inherit;font-size:18px;font-weight:600;text-align:left;cursor:pointer;transition:color .25s var(--ease)}
+.lc-more button:hover,.lc-more button:focus-visible{color:#fff}
+.lc-more button:disabled{color:rgba(241,237,228,.56);font-weight:400;cursor:default;font-variant-numeric:tabular-nums}
+.lc-demo{font-size:16px;line-height:1.35;color:rgba(241,237,228,.62);text-wrap:balance}
 .lq-card[data-state=sent] .lf{display:none}
 .lq-card[data-state=sent] .sent{display:grid;gap:12px;animation:rowIn .45s var(--ease) both}
 .sent h3{font-size:28px;font-weight:400;line-height:1.12;letter-spacing:-.03em}

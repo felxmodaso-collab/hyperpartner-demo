@@ -28,12 +28,12 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="plex.css?v=1211-v24e">
-<link rel="stylesheet" href="onec.css?v=1211-v24e">
-<link rel="stylesheet" href="forms.css?v=1211-v24e">
-<link rel="stylesheet" href="module.css?v=1211-v24e">
-<link rel="stylesheet" href="phone.css?v=1211-v24e">
-<link rel="stylesheet" href="sections.css?v=1211-v24e">
+<link rel="stylesheet" href="plex.css?v=1211-v24f">
+<link rel="stylesheet" href="onec.css?v=1211-v24f">
+<link rel="stylesheet" href="forms.css?v=1211-v24f">
+<link rel="stylesheet" href="module.css?v=1211-v24f">
+<link rel="stylesheet" href="phone.css?v=1211-v24f">
+<link rel="stylesheet" href="sections.css?v=1211-v24f">
 </head>
 <body>
 
@@ -452,6 +452,19 @@
           <!-- a trap for bots: people never see it, /submit silently drops a request where it is filled -->
           <div class="trap" aria-hidden="true"><label>Не заполняйте <input type="text" name="company_extra" tabindex="-1" autocomplete="off"></label></div>
         </form>
+        <!-- v24, the second step: the code from the letter. The paid look-up by INN starts only after it (the gate, server/lead_gate.py) -->
+        <form class="lf lc" id="codeForm" action="javascript:void(0)" autocomplete="off">
+          <h3 class="lc-h" id="codeH" tabindex="-1">Введите код из&nbsp;письма</h3>
+          <p class="lc-p">Отправили шесть цифр на&nbsp;<b id="codeTo"></b></p>
+          <div class="f">
+            <label for="code">Код подтверждения</label>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6 цифр" enterkeyhint="done" aria-describedby="codeE">
+            <p class="f-err" id="codeE" role="alert"></p>
+          </div>
+          <button class="btn" type="submit"><span>Подтвердить</span></button>
+          <div class="lc-more"><button type="button" id="codeAgain" disabled>Отправить код ещё раз</button><button type="button" id="codeBack">Изменить почту</button></div>
+          <p class="lc-demo" id="codeDemo" hidden>Демо-режим: письмо не отправляется, подойдёт любой код</p>
+        </form>
         <div class="sent" id="sent" role="status"></div>
       </div>
     </div>
@@ -468,10 +481,10 @@
 </footer>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
-<script src="data.js?v=1211-v24e"></script>
-<script src="onec.js?v=1211-v24e"></script>
-<script src="forms.js?v=1211-v24e"></script>
-<script src="module.js?v=1211-v24e"></script>
-<script src="sections.js?v=1211-v24e"></script>
+<script src="data.js?v=1211-v24f"></script>
+<script src="onec.js?v=1211-v24f"></script>
+<script src="forms.js?v=1211-v24f"></script>
+<script src="module.js?v=1211-v24f"></script>
+<script src="sections.js?v=1211-v24f"></script>
 </body>
 </html>
