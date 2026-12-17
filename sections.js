@@ -245,7 +245,7 @@
     function done(num, email) {
       clearInterval(tick); show('sent');
       sent.innerHTML = '<h3 tabindex="-1">' + (num ? 'Запрос по' + NB + 'ИНН ' + esc(num) + ' принят' : 'Запрос подтверждён') + '</h3><p>Собираем сведения из' + NB + 'открытых источников и' + NB + 'готовим пять идей автоматизации</p>' +
-        '<p>Страницу можно закрыть: PDF придёт на' + NB + (email ? '<b>' + esc(email) + '</b>' : 'вашу почту') + '</p><button type="button" id="another">Отправить другой ИНН</button>';
+        '<p>Страницу можно закрыть: PDF придёт на' + NB + (email ? '<b>' + esc(email) + '</b>' : 'вашу почту') + ' в' + NB + 'течение рабочего дня</p><button type="button" id="another">Отправить другой ИНН</button>';
       $('h3', sent).focus({ preventScroll: true });
       $('#another').addEventListener('click', function () { show('ask'); inn.value = ''; upd(); inn.focus(); });
     }
