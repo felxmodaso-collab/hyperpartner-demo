@@ -63,7 +63,7 @@
     if (CFG.consentUrl) $$('[data-consent]').forEach(function (a) { a.href = CFG.consentUrl; });
     $('#codeDemo').hidden = !DEMO;
     var BAD = 'Проверьте цифры ИНН', MAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-    var TEXT = { temp: 'Временная почта не\u00A0подойдёт\u00A0— укажите рабочую', mail: 'Проверьте адрес почты', taken: 'На\u00A0эту почту уже запрошен PDF по\u00A0другому ИНН',
+    var TEXT = { temp: 'Временная почта не\u00A0подойдёт\u00A0— укажите корпоративную', mail: 'Проверьте адрес почты', taken: 'На\u00A0эту почту уже запрошен PDF по\u00A0другому ИНН',
       agree: 'Нужно ваше согласие', send: 'Не\u00A0удалось отправить', rate: 'Слишком много попыток\u00A0— попробуйте позже', robot: 'Не\u00A0удалось пройти проверку\u00A0— попробуйте ещё раз', again: 'Отправить код ещё раз' };
     function innCheck(v) {
       var s = v.replace(/\D/g, ''); if (s.length !== 10 && s.length !== 12) return { valid: false };
@@ -103,7 +103,19 @@
       for (var i = 0; i < p.length - 1; i++) if (TEMP[p.slice(i).join('.')]) return true;
       return false;
     }
-    function mailCheck() { var v = mail.value.trim(); if (MAIL_RE.test(v) && isTemp(v)) { err('mailE', mail, TEXT.temp); return false; } return true; }
+    /* public mail services (gmail, mail.ru…): the form asks for a mailbox on the company's own domain. The list is the gate's own
+       (COMMON_DOMAINS in lead_gate.py, a test of the gate keeps the two equal); the gate refuses the same on its side */
+    var PUBLIC = 'gmail.com googlemail.com yandex.ru ya.ru yandex.com yandex.by yandex.kz yandex.ua yandex.uz narod.ru mail.ru bk.ru inbox.ru list.ru internet.ru xmail.ru vk.com rambler.ru lenta.ru ro.ru autorambler.ru myrambler.ru rambler.ua outlook.com hotmail.com live.com live.ru msn.com icloud.com me.com mac.com yahoo.com ymail.com rocketmail.com aol.com proton.me protonmail.com pm.me tutanota.com tuta.io tuta.com tutamail.com gmx.com gmx.de gmx.net mail.com zoho.com qip.ru ukr.net';
+    var PUB = {}; PUBLIC.split(' ').forEach(function (d) { PUB[d] = 1; });
+    function mailDomain(email) { return (email.split('@')[1] || '').toLowerCase().replace(/\.$/, ''); }
+    function isPublic(email) { return PUB[mailDomain(email)] === 1; }
+    function pubText(email) { return 'Нужна корпоративная почта, не\u00A0' + mailDomain(email); }
+    function mailCheck() {
+      var v = mail.value.trim(); if (!MAIL_RE.test(v)) return true;
+      if (isPublic(v)) { err('mailE', mail, pubText(v)); return false; }
+      if (isTemp(v)) { err('mailE', mail, TEXT.temp); return false; }
+      return true;
+    }
     /* the moment the visitor first touched the form: the gate drops a request filled faster than a person can */
     var tSeen = 0;
     form.addEventListener('focusin', function () { if (!tSeen) tSeen = performance.now(); tempLoad(); });
@@ -143,7 +155,7 @@
       var keep = function () { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
       if (f.action === 'start') {
         var m = f.email.toLowerCase();
-        out = isTemp(m) ? { ok: false, error: 'email_temp' } : st[m] && st[m] !== f.inn ? { ok: false, error: 'email_taken' } : { ok: true, rid: 'demo', ttl: 600, resend_in: 60 };
+        out = isPublic(m) ? { ok: false, error: 'email_public' } : isTemp(m) ? { ok: false, error: 'email_temp' } : st[m] && st[m] !== f.inn ? { ok: false, error: 'email_taken' } : { ok: true, rid: 'demo', ttl: 600, resend_in: 60 };
         if (out.ok) { st['?'] = [m, f.inn]; keep(); }
       } else if (f.action === 'confirm') {
         out = /^\d{6}$/.test(f.code) ? { ok: true } : { ok: false, error: 'code_wrong', left: 4 };
@@ -251,13 +263,13 @@
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault(); if (btn.disabled) return;
-      var c = upd(), s = inn.value, email = mail.value.trim(), okMail = MAIL_RE.test(email), temp = okMail && isTemp(email), okAgree = agree.checked;
+      var c = upd(), s = inn.value, email = mail.value.trim(), okMail = MAIL_RE.test(email), pub = okMail && isPublic(email), temp = okMail && !pub && isTemp(email), okAgree = agree.checked;
       err('innE', inn, c.valid ? '' : s.length === 10 || s.length === 12 ? BAD : 'Введите 10 цифр ИНН');
-      err('mailE', mail, !okMail ? TEXT.mail : temp ? TEXT.temp : '');
+      err('mailE', mail, !okMail ? TEXT.mail : pub ? pubText(email) : temp ? TEXT.temp : '');
       err('agreeE', agree, okAgree ? '' : TEXT.agree);
       err('sendE', null, '');
       /* the first field with a remark gets the focus: the keyboard and a screen reader start where the fix is */
-      var first = !c.valid ? inn : !okMail || temp ? mail : !okAgree ? agree : null; if (first) { first.focus(); return; }
+      var first = !c.valid ? inn : !okMail || pub || temp ? mail : !okAgree ? agree : null; if (first) { first.focus(); return; }
       btn.disabled = true;
       /* the fields of the gate; name is kept for the customer's old /submit (it mails name and e-mail); consent_ads — 1 when the
          visitor has also agreed to advertising; company_extra is the trap for bots; t — how long the form was being filled */
@@ -272,7 +284,7 @@
           if (!j.ok && j.error === 'token' && !again) return send(true);
           btn.disabled = false;
           if (j.ok) { goal('hp_lead_start'); toCode(j); return; }
-          var m = { email_temp: ['mailE', mail, TEXT.temp], email_bad: ['mailE', mail, TEXT.mail], email_taken: ['mailE', mail, TEXT.taken], inn_bad: ['innE', inn, BAD], consent: ['agreeE', agree, TEXT.agree] }[j.error];
+          var m = { email_temp: ['mailE', mail, TEXT.temp], email_public: ['mailE', mail, pubText(email)], email_bad: ['mailE', mail, TEXT.mail], email_taken: ['mailE', mail, TEXT.taken], inn_bad: ['innE', inn, BAD], consent: ['agreeE', agree, TEXT.agree] }[j.error];
           if (m) { err(m[0], m[1], m[2]); m[1].focus(); } else err('sendE', null, j.error === 'rate' ? TEXT.rate : j.error === 'captcha' ? TEXT.robot : TEXT.send);
         });
       };

@@ -28,12 +28,12 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="plex.css?v=1217-v24j">
-<link rel="stylesheet" href="onec.css?v=1217-v24j">
-<link rel="stylesheet" href="forms.css?v=1217-v24j">
-<link rel="stylesheet" href="module.css?v=1217-v24j">
-<link rel="stylesheet" href="phone.css?v=1217-v24j">
-<link rel="stylesheet" href="sections.css?v=1217-v24j">
+<link rel="stylesheet" href="plex.css?v=1223-v24k">
+<link rel="stylesheet" href="onec.css?v=1223-v24k">
+<link rel="stylesheet" href="forms.css?v=1223-v24k">
+<link rel="stylesheet" href="module.css?v=1223-v24k">
+<link rel="stylesheet" href="phone.css?v=1223-v24k">
+<link rel="stylesheet" href="sections.css?v=1223-v24k">
 </head>
 <body>
 
@@ -404,7 +404,8 @@
         <p class="rv">Цифровые сотрудники соберут сведения из&nbsp;открытых источников&nbsp;— вакансии, отзывы, отчётность&nbsp;— и&nbsp;предложат пять идей автоматизации под ваши процессы.</p>
       </div>
 
-      <!-- a sample sheet of the PDF: the five ideas are real lines (v15), not placeholder bars -->
+      <!-- a sample sheet of the PDF: the ideas are real lines (v15), not placeholder bars; two are open, the other three
+           stand blurred under «Ещё 3 идеи» (the owner, 22.12.2026) and are closed to screen readers and to selection -->
       <figure class="pdf rv" aria-label="Пример PDF: точки роста компании">
         <div class="pdf-sheet">
           <p class="pdf-k"><b>Точки роста</b><span>пример</span></p>
@@ -418,10 +419,15 @@
           <ul class="pdf-ideas">
             <li>Первичные документы в&nbsp;1С без&nbsp;ручного ввода</li>
             <li>Сверка счетов поставщиков с&nbsp;заказами</li>
-            <li>Акты сверки: расхождения сразу видны</li>
-            <li>Заказы из&nbsp;писем клиентов&nbsp;— в&nbsp;1С</li>
-            <li>Проверка договоров по&nbsp;регламенту</li>
           </ul>
+          <div class="pdf-more">
+            <ul class="pdf-ideas" aria-hidden="true">
+              <li>Акты сверки: расхождения сразу видны</li>
+              <li>Заказы из&nbsp;писем клиентов&nbsp;— в&nbsp;1С</li>
+              <li>Проверка договоров по&nbsp;регламенту</li>
+            </ul>
+            <p class="pdf-lock"><svg viewBox="0 0 12 14" width="12" height="14" aria-hidden="true" focusable="false"><rect x="1" y="6" width="10" height="7" rx="1.6" fill="currentColor"/><path d="M3.4 6V4.1a2.6 2.6 0 0 1 5.2 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Ещё 3&nbsp;идеи</p>
+          </div>
         </div>
       </figure>
 
@@ -434,7 +440,7 @@
             <p class="f-err" id="innE"></p>
           </div>
           <div class="f">
-            <label for="mail">Рабочая почта</label>
+            <label for="mail">Корпоративная почта</label>
             <input id="mail" class="ym-disable-keys" name="email" type="email" required placeholder="name@company.ru" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-describedby="mailE">
             <p class="f-err" id="mailE"></p>
           </div>
@@ -481,10 +487,10 @@
 </footer>
 
 <div class="flies" id="flies" aria-hidden="true"></div>
-<script src="data.js?v=1217-v24j"></script>
-<script src="onec.js?v=1217-v24j"></script>
-<script src="forms.js?v=1217-v24j"></script>
-<script src="module.js?v=1217-v24j"></script>
-<script src="sections.js?v=1217-v24j"></script>
+<script src="data.js?v=1223-v24k"></script>
+<script src="onec.js?v=1223-v24k"></script>
+<script src="forms.js?v=1223-v24k"></script>
+<script src="module.js?v=1223-v24k"></script>
+<script src="sections.js?v=1223-v24k"></script>
 </body>
 </html>
