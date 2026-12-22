@@ -190,7 +190,7 @@
 .pdf-ideas li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:1.5px;background:var(--clay)}
 /* the closed ideas: the same lines out of focus, a plate with their number over them */
 .pdf-more{position:relative;margin-top:8px}
-.pdf-more .pdf-ideas{margin-top:0;filter:blur(3.4px);opacity:.9;-webkit-user-select:none;user-select:none;pointer-events:none}
+.pdf-more .pdf-ideas{margin-top:0;filter:blur(5px);opacity:.8;-webkit-user-select:none;user-select:none;pointer-events:none}
 .pdf-lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:7px 15px 8px;border:1px solid #DDD6CA;border-radius:999px;background:#FFFEFB;font-size:15px;font-weight:600;line-height:1.2;white-space:nowrap}
 .pdf-lock svg{flex:none;color:var(--clay)}
 

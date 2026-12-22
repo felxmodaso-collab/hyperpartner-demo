@@ -105,7 +105,7 @@
     }
     /* public mail services (gmail, mail.ru…): the form asks for a mailbox on the company's own domain. The list is the gate's own
        (COMMON_DOMAINS in lead_gate.py, a test of the gate keeps the two equal); the gate refuses the same on its side */
-    var PUBLIC = 'gmail.com googlemail.com yandex.ru ya.ru yandex.com yandex.by yandex.kz yandex.ua yandex.uz narod.ru mail.ru bk.ru inbox.ru list.ru internet.ru xmail.ru vk.com rambler.ru lenta.ru ro.ru autorambler.ru myrambler.ru rambler.ua outlook.com hotmail.com live.com live.ru msn.com icloud.com me.com mac.com yahoo.com ymail.com rocketmail.com aol.com proton.me protonmail.com pm.me tutanota.com tuta.io tuta.com tutamail.com gmx.com gmx.de gmx.net mail.com zoho.com qip.ru ukr.net';
+    var PUBLIC = 'gmail.com googlemail.com yandex.ru ya.ru yandex.com yandex.by yandex.kz yandex.ua yandex.uz narod.ru yandex.com.tr mail.ru bk.ru inbox.ru list.ru internet.ru xmail.ru vk.com rambler.ru lenta.ru ro.ru autorambler.ru myrambler.ru rambler.ua gmx.com gmx.de gmx.net mail.com zoho.com qip.ru ukr.net nm.ru hotmail.ru i.ua meta.ua bigmir.net mail.kz inbox.lv inbox.lt mail.ee outlook.com hotmail.com live.com live.ru msn.com icloud.com me.com mac.com hotmail.co.uk hotmail.fr hotmail.de outlook.de outlook.fr live.co.uk live.de yahoo.com ymail.com rocketmail.com aol.com yahoo.co.uk yahoo.fr yahoo.de yahoo.co.jp proton.me protonmail.com pm.me tutanota.com tuta.io tuta.com tutamail.com protonmail.ch zohomail.com zohomail.eu fastmail.com duck.com privaterelay.appleid.com web.de t-online.de gmx.at gmx.ch gmx.fr gmx.us seznam.cz wp.pl o2.pl interia.pl onet.pl libero.it laposte.net orange.fr free.fr qq.com 163.com 126.com naver.com';
     var PUB = {}; PUBLIC.split(' ').forEach(function (d) { PUB[d] = 1; });
     function mailDomain(email) { return (email.split('@')[1] || '').toLowerCase().replace(/\.$/, ''); }
     function isPublic(email) { return PUB[mailDomain(email)] === 1; }
@@ -120,7 +120,15 @@
     var tSeen = 0;
     form.addEventListener('focusin', function () { if (!tSeen) tSeen = performance.now(); tempLoad(); });
     mail.addEventListener('input', function () { err('mailE', mail, ''); });
-    mail.addEventListener('blur', mailCheck);
+    /* a remark that appears when the field is left must not move what is being pressed at that moment: on a phone a remark of
+       two lines moved the button 50 px from under the finger and the press missed it. While a press is going on, the remark
+       waits for its end (the click and the submit that follow the mouseup have been handled by then) */
+    var pressed = false, waiting = null;
+    function pressEnd() { pressed = false; var w = waiting; waiting = null; if (w) w(); }
+    document.addEventListener('mousedown', function () { pressed = true; }, true);
+    document.addEventListener('mouseup', function () { setTimeout(pressEnd, 0); }, true);
+    window.addEventListener('blur', pressEnd);
+    mail.addEventListener('blur', function () { if (pressed) waiting = mailCheck; else mailCheck(); });
     if (q.has('mail')) tempLoad();
 
     /* the two consents (the customer's lawyers, 11.12.2026): nothing is ticked beforehand; the consent to advertising can be

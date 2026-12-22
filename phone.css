@@ -17,12 +17,17 @@
   .engine{gap:var(--g)}
   /* the window of the stage */
   .stage{position:relative;display:block;height:460px;height:min(640px,max(460px,calc(100svh - 250px)));border-radius:16px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-sheet)}
-  .col-doc{display:block;height:100%;overflow:hidden;padding-bottom:70%;border-radius:0;box-shadow:none}
+  /* the room under the sheet (the lower lines rise above the robot's card) is the margin of the sheet, not the padding of the
+     window: a sticky strip is held inside the padding, so with a padding of 70% the fade of the lower edge (.col-doc::after)
+     stood in the middle of the window — a white band with a hard edge across the text and under the plate */
+  .col-doc{display:block;height:100%;overflow:hidden;border-radius:0;box-shadow:none}
+  .sheet-scroll{margin-bottom:70%}
   /* «Весь документ»: the card is lowered and the document is read by hand; at its end the gesture goes on to the page */
   .scene.peek .col-doc{overflow-y:auto;scrollbar-width:none}
   .scene.peek .col-doc::-webkit-scrollbar{display:none}
   .sheet{border-radius:0;box-shadow:none}
   .stage>.hud{top:40%;max-width:calc(100% - 20px)}
+  .stage>.hud:not(.done){background:#0D1F1B}   /* the plate lies on the text of the sheet: opaque, the lines do not show through */
   .cur,.sel{display:none}
   /* the robot's card: a sheet over the document. Over its title bar the document stays seen — the line of the finding and
      the line over it (120 px of the window) */
@@ -128,7 +133,9 @@
   .scene.peek[data-lay="duo"] .engine{transform:translateY(calc(100% - 48px))}
   /* 5 px over and under: a name in two lines (360–375 px, п. 3) keeps the handle at 48 px, the part of the lowered card
      that stays seen (.scene.peek above) */
-  .e-peek{min-height:48px;padding-top:5px;padding-bottom:5px}
+  /* the title may take two lines here («Сверка с источниками» at 360 px): the paper of the handle is solid under both, its fade
+     is the last 6 px — with a fade of a quarter of the height the list under the handle showed through the second line */
+  .e-peek{min-height:48px;padding-top:5px;padding-bottom:5px;background:linear-gradient(180deg,#1B3A33 calc(100% - 6px),rgba(27,58,51,0))}
   /* the name of the step goes to a second line rather than being cut: at 360 px «Сверка с источниками» stood as «Сверка с
      источн…» beside the button (TASK-FIX-V21 п. 3) */
   .e-peek b{font-size:16px;line-height:1.2;white-space:normal;text-overflow:clip}
